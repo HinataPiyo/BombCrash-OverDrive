@@ -17,3 +17,5 @@ MonoBehaviour:
   throwPower: 8
   throwDuration: 1
   bombPrefab: {fileID: 1325194240078632101, guid: 56cdfe063e9ee7c479208bec049c25c7, type: 3}
+  explosionPrefab: {fileID: 7484248082165353392, guid: 9b2886afa325b314fbbf920db15d8e11, type: 3}
+  explosionRadius: 0.7

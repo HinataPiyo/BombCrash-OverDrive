@@ -1,4 +1,3 @@
-using UnityEditor.ShaderGraph.Internal;
 using UnityEngine;
 
 public class BombController : MonoBehaviour
@@ -9,13 +8,18 @@ public class BombController : MonoBehaviour
     [SerializeField] float maxScale = 1f;
     [SerializeField] float defaultScale = 0.5f;
     float throwPower;
+    float explosionRadius;
     Vector3 explosionPoint;
+    GameObject explosionPrefab;
     float scaleProgress;
 
-    public void Initialize(Vector2 _explosionPoint, float _throwPower)
+    public void Initialize(Vector2 _explosionPoint, float _throwPower, GameObject _explosionPrefab, float _explosionRadius)
     {
         explosionPoint = _explosionPoint;
         throwPower = _throwPower;
+        explosionPrefab = _explosionPrefab;
+        explosionRadius = _explosionRadius;
+        scaleProgress = 0f;
         transform.localScale = new Vector3(defaultScale, defaultScale, 1f);
     }
 
@@ -59,7 +63,15 @@ public class BombController : MonoBehaviour
 
         if (scale <= defaultScale)
         {
+            Explosion();
             Destroy(gameObject);
         }
+    }
+
+    void Explosion()
+    {
+        GameObject explosion = Instantiate(explosionPrefab, transform.position, Quaternion.identity);
+        ExplosionEffect effect = explosion.GetComponent<ExplosionEffect>();
+        effect.Initialize(explosionRadius);
     }
 }

@@ -11,4 +11,6 @@ public class PlayerDataSO : ScriptableObject
     public float throwPower = 10f;
     public float throwDuration = 1f;
     public GameObject bombPrefab;
+    public GameObject explosionPrefab;
+    public float explosionRadius = 1f;
 }

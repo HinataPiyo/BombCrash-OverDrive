@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class PlayerMovement : MonoBehaviour, IPlayerModule
 {
-    [SerializeField] Transform[] moveRanges;
+    [SerializeField] Transform moveArea;
     SpriteRenderer spriteRenderer;
     float minX;
     float maxX;
@@ -19,13 +19,10 @@ public class PlayerMovement : MonoBehaviour, IPlayerModule
         spriteRenderer = GetComponentInChildren<SpriteRenderer>();
 
         // 移動範囲をあらかじめ計算
-        minX = Mathf.Min(moveRanges[0].position.x, moveRanges[1].position.x);
-        maxX = Mathf.Max(moveRanges[0].position.x, moveRanges[1].position.x);
-    }
-
-    void Start()
-    {
-
+        float halfWidth = moveArea.localScale.x / 2;
+        float offsetX = moveArea.position.x;
+        minX = offsetX - halfWidth;
+        maxX = offsetX + halfWidth;
     }
 
     void Update()

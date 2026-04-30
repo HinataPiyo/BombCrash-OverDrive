@@ -5,8 +5,18 @@ public class BombThrow : MonoBehaviour, IPlayerModule
     public PlayerDataSO DataSO { get; private set; }
     public bool IsThrowing { get; private set; } = false;
     [SerializeField] Transform throwPoint;
+    [SerializeField] Transform enemySpawnArea;
 
     float elapsed = 0f;      // 経過時間
+    float minY, maxY;
+
+    void Awake()
+    {
+        float y = enemySpawnArea.localScale.y / 2;
+        float offset = enemySpawnArea.position.y;
+        minY = offset - y;
+        maxY = offset + y;
+    }
 
     public void Initialize(PlayerDataSO data)
     {
@@ -16,8 +26,11 @@ public class BombThrow : MonoBehaviour, IPlayerModule
     void Update()
     {
         float ver = Input.GetAxisRaw("Vertical");
-        Vector3 point = new Vector3(0f, ver * DataSO.aimVerticalSpeed * Time.deltaTime, 0f);
-        throwPoint.position += point;
+        Vector3 point = new Vector3(0f, ver, 0f) * DataSO.aimVerticalSpeed * Time.deltaTime;
+        // 移動範囲を制限する
+        Vector3 nextPos = throwPoint.position + point;
+        nextPos.y = Mathf.Clamp(nextPos.y, minY, maxY);
+        throwPoint.position = nextPos;
 
         if (!IsThrowing)
         {
@@ -25,7 +38,7 @@ public class BombThrow : MonoBehaviour, IPlayerModule
             {
                 GameObject bomb = Instantiate(DataSO.bombPrefab, transform.position, Quaternion.identity);
                 BombController ctrl = bomb.GetComponent<BombController>();
-                ctrl.Initialize(throwPoint.position, DataSO.throwPower);
+                ctrl.Initialize(throwPoint.position, DataSO.throwPower, DataSO.explosionPrefab, DataSO.explosionRadius);
                 IsThrowing = true;
             }
         }
