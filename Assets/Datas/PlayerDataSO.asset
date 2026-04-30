@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: PlayerDataSO
   m_EditorClassIdentifier: Assembly-CSharp::PlayerDataSO
   moveSpeed: 5
-  aimVerticalSpeed: 8
+  aimVerticalSpeed: 5
   throwPower: 8
   throwDuration: 1
   bombPrefab: {fileID: 1325194240078632101, guid: 56cdfe063e9ee7c479208bec049c25c7, type: 3}

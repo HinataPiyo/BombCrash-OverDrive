@@ -13,17 +13,18 @@ public class PlayerController : MonoBehaviour
     PlayerMovement movement;
     BombThrow bombThrow;
 
+    Animator anim;
+
 
     void Awake()
     {
         movement = GetComponent<PlayerMovement>();
         bombThrow = GetComponent<BombThrow>();
+        anim = GetComponentInChildren<Animator>();
 
-        // 追加でmoduleを作成する場合ここに追加する
-        IPlayerModule[] modules = new IPlayerModule[] { movement, bombThrow };
-        foreach(IPlayerModule module in modules)
-        {
-            module.Initialize(data);
-        }
+        movement.Initialize(data);
+        bombThrow.Initialize(data, ThrowAnimation);
     }
+
+    public void ThrowAnimation() => anim.SetTrigger("Throw");
 }

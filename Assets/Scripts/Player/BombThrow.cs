@@ -7,6 +7,8 @@ public class BombThrow : MonoBehaviour, IPlayerModule
     [SerializeField] Transform throwPoint;
     [SerializeField] Transform enemySpawnArea;
 
+    System.Action throwAnim;
+
     float elapsed = 0f;      // 経過時間
     float minY, maxY;
 
@@ -23,6 +25,12 @@ public class BombThrow : MonoBehaviour, IPlayerModule
         DataSO = data;
     }
 
+    public void Initialize(PlayerDataSO data, System.Action _throwAnim)
+    {
+        DataSO = data;
+        throwAnim = _throwAnim;
+    }
+
     void Update()
     {
         float ver = Input.GetAxisRaw("Vertical");
@@ -36,6 +44,7 @@ public class BombThrow : MonoBehaviour, IPlayerModule
         {
             if (Input.GetKeyDown(KeyCode.Space))
             {
+                throwAnim.Invoke();     // 投擲アニメーションを再生
                 GameObject bomb = Instantiate(DataSO.bombPrefab, transform.position, Quaternion.identity);
                 BombController ctrl = bomb.GetComponent<BombController>();
                 ctrl.Initialize(throwPoint.position, DataSO.throwPower, DataSO.explosionPrefab, DataSO.explosionRadius);
