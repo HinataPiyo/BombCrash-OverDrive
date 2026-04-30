@@ -347,6 +347,8 @@ GameObject:
   m_Component:
   - component: {fileID: 257501255}
   - component: {fileID: 257501256}
+  - component: {fileID: 257501257}
+  - component: {fileID: 257501258}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -382,10 +384,34 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 92d7400a45e0f4f4f8f8b17c98cacb7c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
-  moveSpeed: 5
   moveRanges:
   - {fileID: 854074831}
   - {fileID: 555733511}
+--- !u!114 &257501257
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 257501254}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 51f4de21f58445f4e9c03c4fd6bc8d50, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BombThrow
+--- !u!114 &257501258
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 257501254}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e6d5ef83a47c2754bb94db3743c7a65e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerController
+  data: {fileID: 11400000, guid: be85946c3706db2488541de2012b90c5, type: 2}
 --- !u!1 &396006052
 GameObject:
   m_ObjectHideFlags: 0
