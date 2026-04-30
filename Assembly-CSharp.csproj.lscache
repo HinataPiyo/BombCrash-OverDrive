@@ -40,6 +40,7 @@ CommandLineArgsForDesignTimeEvaluation=-langversion:9.0 -define:UNITY_6000_3_13;
 [sourceFiles]
 Assets/Scripts/
  Bomb/BombController.cs
+ Explosion/ExplosionEffect.cs
  Interface/IPlayerModule.cs
  Player/
   BombThrow.cs

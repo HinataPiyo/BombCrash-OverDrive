@@ -4,7 +4,6 @@ using UnityEngine;
 public class BombController : MonoBehaviour
 {
     static readonly float HalfPoint = 0.3f;
-    static readonly float DestroyTargetToDistance = 0.1f;
 
     [SerializeField] float scaleUpSpeed = 2f;
     [SerializeField] float maxScale = 1f;
@@ -40,7 +39,6 @@ public class BombController : MonoBehaviour
     /// </summary>
     void UpdateScale()
     {
-        float currentDis = Vector3.Distance(transform.position, explosionPoint);
         scaleProgress = Mathf.Clamp01(scaleProgress + scaleUpSpeed * Time.deltaTime);
         float traveled = scaleProgress;
         float scale;
@@ -59,7 +57,7 @@ public class BombController : MonoBehaviour
 
         transform.localScale = new Vector3(scale, scale, 1f);
 
-        if (currentDis <= DestroyTargetToDistance)
+        if (scale <= defaultScale)
         {
             Destroy(gameObject);
         }
