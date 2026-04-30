@@ -38,7 +38,12 @@ CommandLineArgsForDesignTimeEvaluation=-langversion:9.0 -define:UNITY_6000_3_13;
 /warnaserror+:NU1605
 
 [sourceFiles]
-Assets/Scripts/Player/PlayerMovement.cs
+Assets/Scripts/
+ Interface/IPlayerModule.cs
+ Player/
+  PlayerController.cs
+  PlayerMovement.cs
+ ScritptableObjects/PlayerDataSO.cs
 Temp/obj/Assembly-CSharp/.NETStandard,Version=v2.1.AssemblyAttributes.cs
 
 [metadataReferences]
