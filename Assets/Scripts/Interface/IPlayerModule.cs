@@ -1,5 +1,5 @@
 public interface IPlayerModule
 {
-    PlayerDataSO DataSO { get; }
-    void Initialize(PlayerDataSO data);
+    UpgradeCalculator Status { get; }
+    void Initialize(UpgradeCalculator upgrader);
 }

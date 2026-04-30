@@ -2,13 +2,16 @@ using UnityEngine;
 
 public class BombThrow : MonoBehaviour, IPlayerModule
 {
-    public PlayerDataSO DataSO { get; private set; }
+    public UpgradeCalculator Status { get; private set; }
     public bool IsThrowing { get; private set; } = false;
     [SerializeField] Transform throwPoint;
     [SerializeField] Transform enemySpawnArea;
 
     System.Action throwAnim;
 
+    float m_aimVerticalSpeed;
+    GameObject bombPrefab;
+    GameObject explosionPrefab;
     float elapsed = 0f;      // 経過時間
     float minY, maxY;
 
@@ -19,22 +22,21 @@ public class BombThrow : MonoBehaviour, IPlayerModule
         minY = offset - y;
         maxY = offset + y;
     }
-
-    public void Initialize(PlayerDataSO data)
+    public void Initialize(UpgradeCalculator upgrader) { Status = upgrader; }
+    public void Initialize(UpgradeCalculator upgrader, GameObject bomb,
+        GameObject explosion, float aimVerticalSpeed, System.Action throwAnim)
     {
-        DataSO = data;
-    }
-
-    public void Initialize(PlayerDataSO data, System.Action _throwAnim)
-    {
-        DataSO = data;
-        throwAnim = _throwAnim;
+        Status = upgrader;
+        m_aimVerticalSpeed = aimVerticalSpeed;
+        bombPrefab = bomb;
+        explosionPrefab = explosion;
+        this.throwAnim = throwAnim;
     }
 
     void Update()
     {
         float ver = Input.GetAxisRaw("Vertical");
-        Vector3 point = new Vector3(0f, ver, 0f) * DataSO.aimVerticalSpeed * Time.deltaTime;
+        Vector3 point = new Vector3(0f, ver, 0f) * m_aimVerticalSpeed * Time.deltaTime;
         // 移動範囲を制限する
         Vector3 nextPos = throwPoint.position + point;
         nextPos.y = Mathf.Clamp(nextPos.y, minY, maxY);
@@ -45,9 +47,9 @@ public class BombThrow : MonoBehaviour, IPlayerModule
             if (Input.GetKeyDown(KeyCode.Space))
             {
                 throwAnim.Invoke();     // 投擲アニメーションを再生
-                GameObject bomb = Instantiate(DataSO.bombPrefab, transform.position, Quaternion.identity);
+                GameObject bomb = Instantiate(bombPrefab, transform.position, Quaternion.identity);
                 BombController ctrl = bomb.GetComponent<BombController>();
-                ctrl.Initialize(throwPoint.position, DataSO.throwPower, DataSO.explosionPrefab, DataSO.explosionRadius);
+                ctrl.Initialize(throwPoint.position, explosionPrefab, Status);
                 IsThrowing = true;
             }
         }
@@ -55,7 +57,7 @@ public class BombThrow : MonoBehaviour, IPlayerModule
         {
             elapsed += Time.deltaTime;
 
-            if (elapsed >= DataSO.throwDuration)
+            if (elapsed >= Status.GetThrowDuration())
             {
                 IsThrowing = false;
                 elapsed = 0f;

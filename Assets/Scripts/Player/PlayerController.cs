@@ -15,15 +15,19 @@ public class PlayerController : MonoBehaviour
 
     Animator anim;
 
+    public UpgradeCalculator Upgrader { get; private set; }
+
 
     void Awake()
     {
+        Upgrader = data.InitializeUpgrader();
+
         movement = GetComponent<PlayerMovement>();
         bombThrow = GetComponent<BombThrow>();
         anim = GetComponentInChildren<Animator>();
 
-        movement.Initialize(data);
-        bombThrow.Initialize(data, ThrowAnimation);
+        movement.Initialize(Upgrader);
+        bombThrow.Initialize(Upgrader, data.bombPrefab, data.explosionPrefab, data.aimVerticalSpeed, ThrowAnimation);
     }
 
     public void ThrowAnimation() => anim.SetTrigger("Throw");

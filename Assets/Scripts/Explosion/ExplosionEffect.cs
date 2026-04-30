@@ -5,7 +5,9 @@ using UnityEngine;
 public class ExplosionEffect : MonoBehaviour
 {
     List<ParticleSystem> particles = new List<ParticleSystem>();
-    float explosionRadius = 1f;
+    float m_explosionRadius = 1f;
+    float m_strength = 1f;
+
 
 
     void Awake()
@@ -13,15 +15,18 @@ public class ExplosionEffect : MonoBehaviour
         particles = GetComponentsInChildren<ParticleSystem>().ToList();
     }
 
-    public void Initialize(float _explosionRadius)
+    public void Initialize(float _explosionRadius, float strength)
     {
-        explosionRadius = _explosionRadius;
+        m_explosionRadius = _explosionRadius;
+        m_strength = strength;
 
         // 爆発範囲の大きさを調整
         foreach(ParticleSystem p in particles)
         {
-            p.transform.localScale = new Vector3(explosionRadius, explosionRadius, 1f);
+            p.transform.localScale = new Vector3(m_explosionRadius, m_explosionRadius, 1f);
         }
+
+        ApplyDamage(GetHitTarget());
     }
 
     void Update()
@@ -37,13 +42,21 @@ public class ExplosionEffect : MonoBehaviour
     /// </summary>
     Collider2D[] GetHitTarget()
     {
-        Collider2D[] col = Physics2D.OverlapCircleAll(transform.position, explosionRadius);
+        Collider2D[] col = Physics2D.OverlapCircleAll(transform.position, m_explosionRadius);
         return col;
+    }
+
+    void ApplyDamage(Collider2D[] col)
+    {
+        foreach(Collider2D c in col)
+        {
+            c.GetComponent<DamageHandler>().TakeDamage(m_strength);
+        }
     }
 
     void OnDrawGizmos()
     {
         Gizmos.color = Color.red;
-        Gizmos.DrawWireSphere(transform.position, explosionRadius);
+        Gizmos.DrawWireSphere(transform.position, m_explosionRadius);
     }
 }

@@ -7,11 +7,11 @@ public class PlayerMovement : MonoBehaviour, IPlayerModule
     float minX;
     float maxX;
 
-    public PlayerDataSO DataSO { get; private set; }
+    public UpgradeCalculator Status { get; private set; }
 
-    public void Initialize(PlayerDataSO data)
+    public void Initialize(UpgradeCalculator upgrader)
     {
-        DataSO = data;
+        Status = upgrader;
     }
 
     void Awake()
@@ -29,7 +29,7 @@ public class PlayerMovement : MonoBehaviour, IPlayerModule
     {
         // 入力方向取得
         float hor = Input.GetAxisRaw("Horizontal");
-        Vector3 dir = new Vector3(hor, 0f, 0f) * DataSO.moveSpeed * Time.deltaTime;
+        Vector3 dir = new Vector3(hor, 0f, 0f) * Status.GetMoveSpeed() * Time.deltaTime;
 
         // フリップ
         if (hor > 0) spriteRenderer.flipX = true;

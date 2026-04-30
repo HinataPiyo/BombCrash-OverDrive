@@ -1,0 +1,56 @@
+using UnityEngine;
+
+public class UpgradeCalculator
+{
+    float m_currentStrength;
+    float m_moveSpeed;
+
+
+    // 爆弾設定
+    float m_throwPower = 10f;          // 着弾速度
+    float m_throwDuration = 1f;        // 次が投擲できるまでの時間
+    float m_explosionRadius = 1f;      // 爆発範囲
+
+    // その他の係数があれば追加
+
+    public UpgradeCalculator(
+        float currentStrength,
+        float moveSpeed,
+        float throwPower,
+        float throwDuration,
+        float explosionRadius
+        
+    )
+    {
+        m_currentStrength = currentStrength;
+        m_moveSpeed = moveSpeed;
+        m_throwPower = throwPower;
+        m_throwDuration = throwDuration;
+        m_explosionRadius = explosionRadius;
+    }
+
+    public float GetMoveSpeed()
+    {
+        return m_moveSpeed;
+    }
+
+    public float GetStrength()
+    {
+        return m_currentStrength;
+    }
+
+    public float GetThrowPower()
+    {
+        return m_throwPower;
+    }
+
+    public float GetThrowDuration()
+    {
+        return m_throwDuration;
+    }
+
+    public float GetExplosionRadius()
+    {
+        return m_explosionRadius;
+    }
+}

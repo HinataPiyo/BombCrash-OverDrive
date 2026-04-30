@@ -7,18 +7,17 @@ public class BombController : MonoBehaviour
     [SerializeField] float scaleUpSpeed = 2f;
     [SerializeField] float maxScale = 1f;
     [SerializeField] float defaultScale = 0.5f;
-    float throwPower;
-    float explosionRadius;
     Vector3 explosionPoint;
     GameObject explosionPrefab;
     float scaleProgress;
 
-    public void Initialize(Vector2 _explosionPoint, float _throwPower, GameObject _explosionPrefab, float _explosionRadius)
+    public UpgradeCalculator Status { get; private set; }
+
+    public void Initialize(Vector2 _explosionPoint, GameObject _explosionPrefab, UpgradeCalculator upgrader)
     {
         explosionPoint = _explosionPoint;
-        throwPower = _throwPower;
         explosionPrefab = _explosionPrefab;
-        explosionRadius = _explosionRadius;
+        Status = upgrader;
         scaleProgress = 0f;
         transform.localScale = new Vector3(defaultScale, defaultScale, 1f);
     }
@@ -35,7 +34,7 @@ public class BombController : MonoBehaviour
     void Move()
     {
         Vector3 dis = explosionPoint - transform.position;
-        transform.position += dis * throwPower * Time.deltaTime;
+        transform.position += dis * Status.GetThrowPower() * Time.deltaTime;
     }
 
     /// <summary>
@@ -72,6 +71,6 @@ public class BombController : MonoBehaviour
     {
         GameObject explosion = Instantiate(explosionPrefab, transform.position, Quaternion.identity);
         ExplosionEffect effect = explosion.GetComponent<ExplosionEffect>();
-        effect.Initialize(explosionRadius);
+        effect.Initialize(Status.GetExplosionRadius(), Status.GetStrength());
     }
 }
