@@ -50,7 +50,7 @@ public class BombThrow : MonoBehaviour, IPlayerModule
                 GameObject bomb = Instantiate(bombPrefab, transform.position, Quaternion.identity);
                 BombController ctrl = bomb.GetComponent<BombController>();
                 ctrl.Initialize(throwPoint.position, explosionPrefab, Status);
-                IsThrowing = true;
+                // IsThrowing = true;
             }
         }
         else

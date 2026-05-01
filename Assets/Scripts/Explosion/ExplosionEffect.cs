@@ -4,6 +4,7 @@ using UnityEngine;
 
 public class ExplosionEffect : MonoBehaviour
 {
+    [SerializeField] LayerMask targetLayer;
     List<ParticleSystem> particles = new List<ParticleSystem>();
     float m_explosionRadius = 1f;
     float m_strength = 1f;
@@ -42,7 +43,7 @@ public class ExplosionEffect : MonoBehaviour
     /// </summary>
     Collider2D[] GetHitTarget()
     {
-        Collider2D[] col = Physics2D.OverlapCircleAll(transform.position, m_explosionRadius);
+        Collider2D[] col = Physics2D.OverlapCircleAll(transform.position, m_explosionRadius, targetLayer);
         return col;
     }
 

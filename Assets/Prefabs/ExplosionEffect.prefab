@@ -29352,7 +29352,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1724894743406887081}
   - component: {fileID: 5703557319302950415}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: ExplosionEffect
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -29395,6 +29395,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8482594cc68b83e4fa40b1ba3ec53917, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ExplosionEffect
+  targetLayer:
+    serializedVersion: 2
+    m_Bits: 8
 --- !u!1 &6103655059653925771
 GameObject:
   m_ObjectHideFlags: 0
