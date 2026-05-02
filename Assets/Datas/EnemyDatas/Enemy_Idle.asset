@@ -13,9 +13,11 @@ MonoBehaviour:
   m_Name: Enemy_Idle
   m_EditorClassIdentifier: Assembly-CSharp::EnemyDataSO
   type: 0
+  enemyType: 0
   expType: 0
   enemyBasePrefab: {fileID: 7286056155762153013, guid: c3ff83d023a86d144ac2e17c4beea50a, type: 3}
   sprite: {fileID: 21300000, guid: 5a6eeea8516f6464aaa474df84400515, type: 3}
   duration: 10
-  moveSpeed: 5
-  durability: 10
+  moveSpeedMin: 1
+  moveSpeedMax: 3
+  durability: 3

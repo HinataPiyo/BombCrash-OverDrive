@@ -2,13 +2,13 @@ using UnityEngine;
 
 public class BounceMovement : MonoBehaviour, IEnemyModule
 {
-    public EnemyDataSO DataSO { get; private set; }
+    public EnemyDataSO.CopyData DataSO { get; private set; }
 
-    public EnemyType Type { get; private set; } = EnemyType.Bounce;
+    public MovementType Type { get; private set; } = MovementType.Bounce;
     float moveSpeed;
     Vector2 direction;
 
-    public void Initialize(EnemyDataSO data, float _moveSpeed)
+    public void Initialize(EnemyDataSO.CopyData data, float _moveSpeed)
     {
         DataSO = data;
         moveSpeed = _moveSpeed;

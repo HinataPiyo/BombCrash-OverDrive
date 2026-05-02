@@ -14,12 +14,12 @@ public class EnemyController : MonoBehaviour
     [SerializeField] Animator anim;
     [SerializeField] SortingGroup sortingGroup;
     
-    EnemyDataSO data;
+    EnemyDataSO.CopyData data;
     List<IEnemyModule> modules = new List<IEnemyModule>();
     float elapsed = 0f;
     public bool IsTimeUp { get; private set; } = false;
 
-    public void Initialize(EnemyDataSO _data, int sortingOrder)
+    public void Initialize(EnemyDataSO.CopyData _data, int sortingOrder)
     {
         data = _data;
         sortingGroup.sortingOrder = sortingOrder;

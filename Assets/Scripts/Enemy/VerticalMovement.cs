@@ -2,14 +2,14 @@ using UnityEngine;
 
 public class VerticalMovement : MonoBehaviour, IEnemyModule
 {
-    public EnemyDataSO DataSO { get; private set; }
+    public EnemyDataSO.CopyData DataSO { get; private set; }
 
-    public EnemyType Type { get; private set; } = EnemyType.UpDown;
+    public MovementType Type { get; private set; } = MovementType.UpDown;
 
     float moveSpeed;
     bool isUp;
 
-    public void Initialize(EnemyDataSO data, float _moveSpeed)
+    public void Initialize(EnemyDataSO.CopyData data, float _moveSpeed)
     {
         DataSO = data;
         moveSpeed = _moveSpeed;

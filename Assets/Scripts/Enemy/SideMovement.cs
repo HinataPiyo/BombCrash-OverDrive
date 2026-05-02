@@ -2,13 +2,13 @@ using UnityEngine;
 
 public class SideMovement : MonoBehaviour, IEnemyModule
 {
-    public EnemyDataSO DataSO { get; private set; }
+    public EnemyDataSO.CopyData DataSO { get; private set; }
 
-    public EnemyType Type { get; private set; } = EnemyType.LeftRight;
+    public MovementType Type { get; private set; } = MovementType.LeftRight;
     float moveSpeed;
     bool isRight;
 
-    public void Initialize(EnemyDataSO data, float _moveSpeed)
+    public void Initialize(EnemyDataSO.CopyData data, float _moveSpeed)
     {
         DataSO = data;
         moveSpeed = _moveSpeed;

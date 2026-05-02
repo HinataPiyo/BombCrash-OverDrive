@@ -1,8 +1,8 @@
 public interface IEnemyModule
 {
-    EnemyDataSO DataSO { get; }
-    EnemyType Type { get; }
-    void Initialize(EnemyDataSO data, float moveSpeed);
+    EnemyDataSO.CopyData DataSO { get; }
+    MovementType Type { get; }
+    void Initialize(EnemyDataSO.CopyData data, float moveSpeed);
     void mUpdate(float deltaTime);
 
 }

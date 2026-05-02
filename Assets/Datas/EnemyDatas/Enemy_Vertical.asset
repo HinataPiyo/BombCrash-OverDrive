@@ -13,10 +13,11 @@ MonoBehaviour:
   m_Name: Enemy_Vertical
   m_EditorClassIdentifier: Assembly-CSharp::EnemyDataSO
   type: 1
+  enemyType: 0
   expType: 0
   enemyBasePrefab: {fileID: 7286056155762153013, guid: c3ff83d023a86d144ac2e17c4beea50a, type: 3}
   sprite: {fileID: 21300000, guid: d2adfa4ae7d5c31419a6bb72f3db8a55, type: 3}
   duration: 10
   moveSpeedMin: 1
   moveSpeedMax: 3
-  durability: 10
+  durability: 3

@@ -72,6 +72,7 @@ Assets/Scripts/
  ScritptableObjects/
   EnemyDataSO.cs
   PlayerDataSO.cs
+  SpawnScheduleSO.cs
  Upgrade/UpgradeCalculator.cs
 Temp/obj/Assembly-CSharp/.NETStandard,Version=v2.1.AssemblyAttributes.cs
 

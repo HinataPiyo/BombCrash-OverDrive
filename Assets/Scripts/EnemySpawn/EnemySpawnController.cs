@@ -1,18 +1,21 @@
 using System.Collections.Generic;
-using System.Data;
 using UnityEngine;
 
 public class EnemySpawnController : MonoBehaviour
 {
     public static EnemySpawnController I { get; private set; }
     [SerializeField] Transform enemySpawnArea;
-    [SerializeField] EnemyDataSO[] enemyDatas;
+    [SerializeField] SpawnScheduleSO spawnSchedule;
     public Area SpawnArea { get; private set; }
+    public float ElapsedTime { get; private set; } = 0f;
+    float m_elapsed;
+    int addedEnemyCount = 0;
 
     public class Area
     {
-        public float minX , maxX;
+        public float minX, maxX;
         public float minY, maxY;
+
         public Area(Transform area)
         {
             float y = area.localScale.y / 2;
@@ -23,25 +26,27 @@ public class EnemySpawnController : MonoBehaviour
             minY = offsetY - y; maxY = offsetY + y;
         }
     }
-    
 
     List<EnemyController> spawnedEnemies = new List<EnemyController>();
 
     void Awake()
     {
         if(I == null) I = this;
-
         SpawnArea = new Area(enemySpawnArea);
     }
 
-    void Start()
-    {
-        for(int i = 0; i < 3; i++) SpawnEnemy();
-    }
-
-
     void Update()
     {
+        ElapsedTime += Time.deltaTime;
+        m_elapsed += Time.deltaTime;
+        float spawnInterval = spawnSchedule.GetSpawnInterval(ElapsedTime);
+        if(m_elapsed >= spawnInterval)
+        {
+            spawnSchedule.AddCheckEnemy(out addedEnemyCount, ElapsedTime);
+            SpawnEnemy();       // 敵を生成する
+            m_elapsed = 0f;
+        }
+
         // Update処理は一元管理する（後ろから走査することでRemoveAt後のインデックス補正が不要）
         for(int i = spawnedEnemies.Count - 1; i >= 0; i--)
         {
@@ -65,13 +70,15 @@ public class EnemySpawnController : MonoBehaviour
     /// <summary>
     /// 敵を生成する
     /// </summary>
-    void SpawnEnemy()
+    void SpawnEnemy(EnemyType type = EnemyType.Normal)
     {
-        Vector2 spawnPos = new Vector2(Random.Range(SpawnArea.minX,SpawnArea.maxX), Random.Range(SpawnArea.minY, SpawnArea.maxY));
-        int randomIndex = Random.Range(0, enemyDatas.Length);
-        GameObject obj = Instantiate(enemyDatas[randomIndex].enemyBasePrefab, spawnPos, Quaternion.identity);
+        Vector2 spawnPos = new Vector2(Random.Range(SpawnArea.minX, SpawnArea.maxX), Random.Range(SpawnArea.minY, SpawnArea.maxY));
+        EnemyDataSO.CopyData data = new EnemyDataSO.CopyData(spawnSchedule.GetEnemyData(addedEnemyCount, type));
+        data.durability = spawnSchedule.GetIncrementedDurability(data.durability, ElapsedTime);     // 経過時間に応じて耐久力を増加させる
+
+        GameObject obj = Instantiate(data.enemyBasePrefab, spawnPos, Quaternion.identity);
         EnemyController ctrl = obj.GetComponent<EnemyController>();
-        ctrl.Initialize(enemyDatas[randomIndex], spawnedEnemies.Count); // ソートオーダーは生成順にする
+        ctrl.Initialize(data, spawnedEnemies.Count); // ソートオーダーは生成順にする
         spawnedEnemies.Add(ctrl);
     }
 }
