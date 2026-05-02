@@ -310,6 +310,8 @@ GameObject:
   - component: {fileID: 4091846483807794155}
   - component: {fileID: 1074175839758232664}
   - component: {fileID: 2516173789838386196}
+  - component: {fileID: 7519663659302211805}
+  - component: {fileID: 1377328800788669139}
   m_Layer: 3
   m_Name: Enemy
   m_TagString: Untagged
@@ -423,3 +425,27 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f234b9f144f512544ba7a913705cb445, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SideMovement
+--- !u!114 &7519663659302211805
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7286056155762153013}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b63a5c7c11a07c84fb41f168b385db95, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VerticalMovement
+--- !u!114 &1377328800788669139
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7286056155762153013}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 458bf4f7cc67a7a4fb7db7f49f06b603, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BounceMovement

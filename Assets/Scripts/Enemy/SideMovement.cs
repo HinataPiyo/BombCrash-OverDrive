@@ -5,12 +5,13 @@ public class SideMovement : MonoBehaviour, IEnemyModule
     public EnemyDataSO DataSO { get; private set; }
 
     public EnemyType Type { get; private set; } = EnemyType.LeftRight;
-    float moveSpeed = 2f;
+    float moveSpeed;
     bool isRight;
 
-    public void Initialize(EnemyDataSO data)
+    public void Initialize(EnemyDataSO data, float _moveSpeed)
     {
         DataSO = data;
+        moveSpeed = _moveSpeed;
         isRight = Random.Range(0, 2) == 0;
     }
 

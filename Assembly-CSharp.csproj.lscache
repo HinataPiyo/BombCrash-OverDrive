@@ -54,9 +54,11 @@ Assets/Scripts/
  Bomb/BombController.cs
  Camera/CameraShake.cs
  Enemy/
+  BounceMovement.cs
   DamageHandler.cs
   EnemyController.cs
   SideMovement.cs
+  VerticalMovement.cs
  EnemySpawn/EnemySpawnController.cs
  Exp/ExpManager.cs
  Explosion/ExplosionEffect.cs

@@ -948,6 +948,10 @@ MonoBehaviour:
   enemySpawnArea: {fileID: 1894912838}
   enemyDatas:
   - {fileID: 11400000, guid: dc0da17d2b5159d428cee92022673a52, type: 2}
+  - {fileID: 11400000, guid: 5bf9a2bdeb7c65744b7acc9cd4aaf90d, type: 2}
+  - {fileID: 11400000, guid: 3ae4e4409b660ac4eaa68906142363cf, type: 2}
+  - {fileID: 11400000, guid: f475c58674152da4c9c9c36b5063e131, type: 2}
+  - {fileID: 11400000, guid: 2429aa9552a89df4cbe9814e0aeeac9e, type: 2}
 --- !u!1 &1048451333
 GameObject:
   m_ObjectHideFlags: 0

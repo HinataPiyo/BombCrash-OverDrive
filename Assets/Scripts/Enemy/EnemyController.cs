@@ -28,8 +28,9 @@ public class EnemyController : MonoBehaviour
         DurationText(elapsed);
 
         // 敵の種類に応じたモジュールを取得して初期化する
-        modules = GetComponents<IEnemyModule>().Where(m => m.Type == _data.type).ToList();
-        modules.ForEach(m => m.Initialize(data));
+        // EnemyTypeが例えばEnemyType.UpDown | EnemyType.Bounceのように複数指定されている場合もあることにも対応
+        modules = GetComponents<IEnemyModule>().Where(m => _data.type.HasFlag(m.Type)).ToList();
+        modules.ForEach(m => m.Initialize(data, Random.Range(data.moveSpeedMin, data.moveSpeedMax)));
 
         damageHandler.Initialize(data.durability, HitAnimation, DieAction);
     }
