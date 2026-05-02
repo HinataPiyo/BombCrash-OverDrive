@@ -5,12 +5,15 @@ public class DamageHandler : MonoBehaviour
     float maxDurability;
     float currentDurability;
     System.Action m_hitAnim;
+    System.Action m_dieAction;
 
-    public void Initialize(float _maxDurability, System.Action hitAnim)
+
+    public void Initialize(float _maxDurability, System.Action hitAnim, System.Action dieAction)
     {
         maxDurability = _maxDurability;
         currentDurability = maxDurability;
         m_hitAnim = hitAnim;
+        m_dieAction = dieAction;
     }
 
     /// <summary>
@@ -25,7 +28,7 @@ public class DamageHandler : MonoBehaviour
 
         if(currentDurability <= 0f)
         {
-            Destroy(gameObject);
+            m_dieAction.Invoke();
             return;
         }
 

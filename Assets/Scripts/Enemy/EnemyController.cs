@@ -1,5 +1,6 @@
 using TMPro;
 using UnityEngine;
+using UnityEngine.Rendering;
 
 [RequireComponent(typeof(DamageHandler))]
 public class EnemyController : MonoBehaviour
@@ -9,20 +10,22 @@ public class EnemyController : MonoBehaviour
     [Header("その他")]
     [SerializeField] SpriteRenderer spriteRenderer;
     [SerializeField] Animator anim;
+    [SerializeField] SortingGroup sortingGroup;
     
     EnemyDataSO data;
     float elapsed = 0f;
     public bool IsTimeUp { get; private set; } = false;
 
 
-    public void Initialize(EnemyDataSO _data)
+    public void Initialize(EnemyDataSO _data, int sortingOrder)
     {
         data = _data;
+        sortingGroup.sortingOrder = sortingOrder;
         spriteRenderer.sprite = data.sprite;
         elapsed = data.duration;
         DurationText(elapsed);
 
-        damageHandler.Initialize(data.durability, HitAnimation);
+        damageHandler.Initialize(data.durability, HitAnimation, DieAction);
     }
 
     /// <summary>
@@ -56,6 +59,15 @@ public class EnemyController : MonoBehaviour
     {
         IsTimeUp = true;
         Debug.Log("TimeUp");
+    }
+
+    /// <summary>
+    /// 敵が破壊されたときの処理
+    /// </summary>
+    void DieAction()
+    {
+        ExpManager.I.SpawnExp(transform.position, data.expType);
+        Destroy(gameObject);
     }
 
     void HitAnimation() => anim.SetTrigger("Hit");

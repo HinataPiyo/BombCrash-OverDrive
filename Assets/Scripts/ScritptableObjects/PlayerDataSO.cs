@@ -1,14 +1,16 @@
+using TMPro;
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "PlayerDataSO", menuName = "Config/PlayerDataSO")]
 public class PlayerDataSO : ScriptableObject
 {
-    // プレイヤー自身の設定
+    [Header("プレイヤー自身の設定")]
     [SerializeField] float moveSpeed = 5f;
     public float aimVerticalSpeed = 8f;
     [SerializeField] float strength = 5f;
 
-    // 爆弾設定
+
+    [Header("爆弾設定")]
     [SerializeField] float throwPower = 10f;
     [SerializeField] float throwDuration = 1f;
     public GameObject bombPrefab;

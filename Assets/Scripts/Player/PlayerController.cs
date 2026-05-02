@@ -21,6 +21,7 @@ public class PlayerController : MonoBehaviour
     void Awake()
     {
         Upgrader = data.InitializeUpgrader();
+        ExpManager.I.Initialize(Upgrader);
 
         movement = GetComponent<PlayerMovement>();
         bombThrow = GetComponent<BombThrow>();

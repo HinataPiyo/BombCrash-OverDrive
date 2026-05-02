@@ -308,6 +308,7 @@ GameObject:
   - component: {fileID: 7563561299204225080}
   - component: {fileID: 8848012819882891066}
   - component: {fileID: 4091846483807794155}
+  - component: {fileID: 1074175839758232664}
   m_Layer: 3
   m_Name: Enemy
   m_TagString: Untagged
@@ -395,3 +396,17 @@ MonoBehaviour:
   durationText: {fileID: 966019907189783441}
   spriteRenderer: {fileID: 8724036770208892311}
   anim: {fileID: 7052373368450283800}
+  sortingGroup: {fileID: 1074175839758232664}
+--- !u!210 &1074175839758232664
+SortingGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7286056155762153013}
+  m_Enabled: 1
+  m_SortingLayerID: 118501879
+  m_SortingLayer: 1
+  m_SortingOrder: 0
+  m_SortAtRoot: 1
+  m_Sort3DAs2D: 0

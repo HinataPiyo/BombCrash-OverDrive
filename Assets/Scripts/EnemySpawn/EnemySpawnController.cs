@@ -29,8 +29,24 @@ public class EnemySpawnController : MonoBehaviour
 
     void Update()
     {
-        // Update処理は一元管理する
-        spawnedEnemies.ForEach(enemy => enemy.DeltaTimeUpdate(Time.deltaTime));
+        // Update処理は一元管理する（後ろから走査することでRemoveAt後のインデックス補正が不要）
+        for(int i = spawnedEnemies.Count - 1; i >= 0; i--)
+        {
+            EnemyController enemy = spawnedEnemies[i];
+            if (enemy == null)
+            {
+                spawnedEnemies.RemoveAt(i);
+                continue;
+            }
+
+            enemy.DeltaTimeUpdate(Time.deltaTime);
+
+            if (enemy.IsTimeUp)
+            {
+                // 時間切れの敵をリストから削除する
+                spawnedEnemies.RemoveAt(i);
+            }
+        }
     }
 
     /// <summary>
@@ -41,7 +57,7 @@ public class EnemySpawnController : MonoBehaviour
         Vector2 spawnPos = new Vector2(Random.Range(minX, maxX), Random.Range(minY, maxY));
         GameObject obj = Instantiate(enemyDatas[0].enemyBasePrefab, spawnPos, Quaternion.identity);
         EnemyController ctrl = obj.GetComponent<EnemyController>();
-        ctrl.Initialize(enemyDatas[0]);
+        ctrl.Initialize(enemyDatas[0], spawnedEnemies.Count); // ソートオーダーは生成順にする
         spawnedEnemies.Add(ctrl);
     }
 }

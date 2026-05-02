@@ -1,7 +1,9 @@
+using Unity.Collections.LowLevel.Unsafe;
 using UnityEngine;
 
 public class UpgradeCalculator
 {
+    public int CurrentLevel { get; private set; } = 1;
     float m_currentStrength;
     float m_moveSpeed;
 
@@ -19,7 +21,7 @@ public class UpgradeCalculator
         float throwPower,
         float throwDuration,
         float explosionRadius
-        
+
     )
     {
         m_currentStrength = currentStrength;
@@ -52,5 +54,13 @@ public class UpgradeCalculator
     public float GetExplosionRadius()
     {
         return m_explosionRadius;
+    }
+
+    /// <summary>
+    /// レベルアップ処理
+    /// </summary>
+    public void LevelUp()
+    {
+        CurrentLevel++;
     }
 }

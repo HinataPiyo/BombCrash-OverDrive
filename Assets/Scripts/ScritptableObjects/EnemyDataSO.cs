@@ -6,6 +6,7 @@ public enum EnemyType { Idle, UpDown, LeftRight, Diagonal, Bounce }
 public class EnemyDataSO : ScriptableObject
 {
     public EnemyType type = EnemyType.Idle;
+    public ExpType expType = ExpType.Normal;
     public GameObject enemyBasePrefab;
     public Sprite sprite;
     public float duration = 5f;

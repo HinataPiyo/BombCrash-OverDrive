@@ -56,6 +56,7 @@ Assets/Scripts/
   DamageHandler.cs
   EnemyController.cs
  EnemySpawn/EnemySpawnController.cs
+ Exp/ExpManager.cs
  Explosion/ExplosionEffect.cs
  Interface/IPlayerModule.cs
  Player/
