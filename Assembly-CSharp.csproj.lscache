@@ -56,10 +56,13 @@ Assets/Scripts/
  Enemy/
   DamageHandler.cs
   EnemyController.cs
+  SideMovement.cs
  EnemySpawn/EnemySpawnController.cs
  Exp/ExpManager.cs
  Explosion/ExplosionEffect.cs
- Interface/IPlayerModule.cs
+ Interface/
+  IEnemyModule.cs
+  IPlayerModule.cs
  Player/
   BombThrow.cs
   PlayerController.cs

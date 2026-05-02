@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using System.Linq;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Rendering;
@@ -13,9 +15,9 @@ public class EnemyController : MonoBehaviour
     [SerializeField] SortingGroup sortingGroup;
     
     EnemyDataSO data;
+    List<IEnemyModule> modules = new List<IEnemyModule>();
     float elapsed = 0f;
     public bool IsTimeUp { get; private set; } = false;
-
 
     public void Initialize(EnemyDataSO _data, int sortingOrder)
     {
@@ -24,6 +26,10 @@ public class EnemyController : MonoBehaviour
         spriteRenderer.sprite = data.sprite;
         elapsed = data.duration;
         DurationText(elapsed);
+
+        // 敵の種類に応じたモジュールを取得して初期化する
+        modules = GetComponents<IEnemyModule>().Where(m => m.Type == _data.type).ToList();
+        modules.ForEach(m => m.Initialize(data));
 
         damageHandler.Initialize(data.durability, HitAnimation, DieAction);
     }
@@ -36,6 +42,7 @@ public class EnemyController : MonoBehaviour
     {
         elapsed -= deltaTime;
         DurationText(elapsed);
+        modules.ForEach(m => m.mUpdate(deltaTime));
 
         if(elapsed <= 0)
         {

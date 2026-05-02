@@ -1,29 +1,42 @@
 using System.Collections.Generic;
+using System.Data;
 using UnityEngine;
 
 public class EnemySpawnController : MonoBehaviour
 {
+    public static EnemySpawnController I { get; private set; }
     [SerializeField] Transform enemySpawnArea;
     [SerializeField] EnemyDataSO[] enemyDatas;
-    float minX, maxX;
-    float minY, maxY;
+    public Area SpawnArea { get; private set; }
+
+    public class Area
+    {
+        public float minX , maxX;
+        public float minY, maxY;
+        public Area(Transform area)
+        {
+            float y = area.localScale.y / 2;
+            float x = area.localScale.x / 2;
+            float offsetX = area.position.x;
+            float offsetY = area.position.y;
+            minX = offsetX - x; maxX = offsetX + x;
+            minY = offsetY - y; maxY = offsetY + y;
+        }
+    }
+    
 
     List<EnemyController> spawnedEnemies = new List<EnemyController>();
 
-
     void Awake()
     {
-        float y = enemySpawnArea.localScale.y / 2;
-        float x = enemySpawnArea.localScale.x / 2;
-        float offsetX = enemySpawnArea.position.x;
-        float offsetY = enemySpawnArea.position.y;
-        minX = offsetX - x; maxX = offsetX + x;
-        minY = offsetY - y; maxY = offsetY + y;
+        if(I == null) I = this;
+
+        SpawnArea = new Area(enemySpawnArea);
     }
 
     void Start()
     {
-        for(int i = 0; i < 100; i++) SpawnEnemy();
+        for(int i = 0; i < 3; i++) SpawnEnemy();
     }
 
 
@@ -54,10 +67,11 @@ public class EnemySpawnController : MonoBehaviour
     /// </summary>
     void SpawnEnemy()
     {
-        Vector2 spawnPos = new Vector2(Random.Range(minX, maxX), Random.Range(minY, maxY));
-        GameObject obj = Instantiate(enemyDatas[0].enemyBasePrefab, spawnPos, Quaternion.identity);
+        Vector2 spawnPos = new Vector2(Random.Range(SpawnArea.minX,SpawnArea.maxX), Random.Range(SpawnArea.minY, SpawnArea.maxY));
+        int randomIndex = Random.Range(0, enemyDatas.Length);
+        GameObject obj = Instantiate(enemyDatas[randomIndex].enemyBasePrefab, spawnPos, Quaternion.identity);
         EnemyController ctrl = obj.GetComponent<EnemyController>();
-        ctrl.Initialize(enemyDatas[0], spawnedEnemies.Count); // ソートオーダーは生成順にする
+        ctrl.Initialize(enemyDatas[randomIndex], spawnedEnemies.Count); // ソートオーダーは生成順にする
         spawnedEnemies.Add(ctrl);
     }
 }

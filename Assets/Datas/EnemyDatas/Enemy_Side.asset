@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 053092986e59d0449ab52c13884c4b93, type: 3}
+  m_Name: Enemy_Side
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyDataSO
+  type: 2
+  expType: 0
+  enemyBasePrefab: {fileID: 7286056155762153013, guid: c3ff83d023a86d144ac2e17c4beea50a, type: 3}
+  sprite: {fileID: 21300000, guid: f1d94bee78dc9b54e839e67b5074aa33, type: 3}
+  duration: 5
+  moveSpeed: 5
+  durability: 10
