@@ -67,10 +67,14 @@ public class BombController : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// 爆発処理
+    /// </summary>
     void Explosion()
     {
         GameObject explosion = Instantiate(explosionPrefab, transform.position, Quaternion.identity);
         ExplosionEffect effect = explosion.GetComponent<ExplosionEffect>();
         effect.Initialize(Status.GetExplosionRadius(), Status.GetStrength());
+        CameraShake.I.Shake(0.1f, 1f, 1f);
     }
 }

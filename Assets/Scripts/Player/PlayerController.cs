@@ -21,7 +21,6 @@ public class PlayerController : MonoBehaviour
     void Awake()
     {
         Upgrader = data.InitializeUpgrader();
-        ExpManager.I.Initialize(Upgrader);
 
         movement = GetComponent<PlayerMovement>();
         bombThrow = GetComponent<BombThrow>();
@@ -29,6 +28,11 @@ public class PlayerController : MonoBehaviour
 
         movement.Initialize(Upgrader);
         bombThrow.Initialize(Upgrader, data.bombPrefab, data.explosionPrefab, data.aimVerticalSpeed, ThrowAnimation);
+    }
+
+    void Start()
+    {
+        ExpManager.I.Initialize(Upgrader);
     }
 
     public void ThrowAnimation() => anim.SetTrigger("Throw");
