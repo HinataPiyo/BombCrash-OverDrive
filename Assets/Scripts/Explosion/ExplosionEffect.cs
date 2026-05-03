@@ -9,7 +9,7 @@ public class ExplosionEffect : MonoBehaviour
     float m_explosionRadius = 1f;
     float m_strength = 1f;
     bool m_isAttakable = true;
-
+    Collider2D[] hits;
 
 
     void Awake()
@@ -56,13 +56,22 @@ public class ExplosionEffect : MonoBehaviour
         if(particles.Count == 0) Destroy(gameObject);
     }
 
+    public Collider2D GetFirstHitTarget()
+    {
+        if(hits != null && hits.Length > 0)
+        {
+            return hits[0];
+        }
+        return null;
+    }
+
     /// <summary>
     /// ターゲットにヒットした情報を取得する
     /// </summary>
     Collider2D[] GetHitTarget()
     {
-        Collider2D[] col = Physics2D.OverlapCircleAll(transform.position, m_explosionRadius, targetLayer);
-        return col;
+        hits = Physics2D.OverlapCircleAll(transform.position, m_explosionRadius, targetLayer);
+        return hits;
     }
 
     void ApplyDamage(Collider2D[] col)

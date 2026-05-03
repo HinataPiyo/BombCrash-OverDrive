@@ -30,7 +30,7 @@ public class ChainBomb : MonoBehaviour, IBomb
             DamageHandler damageHandler = hit.GetComponent<DamageHandler>();
             if (line == null)
             {
-                line = Instantiate(chainLine, transform.position, Quaternion.identity);
+                line = Instantiate(chainLine, position, Quaternion.identity);
                 line.Initialize(ChainMaxCount[Upgrader.CurrentPlayerSkillLevel], position);
             }
 

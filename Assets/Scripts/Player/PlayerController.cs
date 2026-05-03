@@ -33,6 +33,7 @@ public class PlayerController : MonoBehaviour
     void Start()
     {
         ExpManager.I.Initialize(Upgrader);
+        AudioManager.I.PlayBGM("Battle");
     }
 
     public void ThrowAnimation() => anim.SetTrigger("Throw");
