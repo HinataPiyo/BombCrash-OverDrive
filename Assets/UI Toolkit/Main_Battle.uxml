@@ -1,0 +1,7 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <Style src="project://database/Assets/UI%20Toolkit/text_style.uss?fileID=7433441132597879392&amp;guid=4a97e3238253ed740aaee30efd77f9d2&amp;type=3#text_style"/>
+    <ui:VisualElement name="root" style="flex-grow: 1;">
+        <ui:Label text="time:9999s" name="elapsed-time-text" class="default-text" style="-unity-text-align: middle-center;"/>
+        <ui:Label text="score:2000000" name="score-text" class="default-text" style="color: rgb(255, 218, 0); -unity-text-align: middle-center; font-size: 32px; margin-top: -15px;"/>
+    </ui:VisualElement>
+</ui:UXML>

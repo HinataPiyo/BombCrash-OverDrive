@@ -37,7 +37,11 @@ public class EnemySpawnController : MonoBehaviour
 
     void Update()
     {
+        // ゲーム開始からの経過時間を更新する
         ElapsedTime += Time.deltaTime;
+        BattleUIManager.I.TimerUI(ElapsedTime);
+
+        // 経過時間に応じて敵を生成する
         m_elapsed += Time.deltaTime;
         float spawnInterval = spawnSchedule.GetSpawnInterval(ElapsedTime);
         if(m_elapsed >= spawnInterval)

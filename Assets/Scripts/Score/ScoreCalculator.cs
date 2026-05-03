@@ -25,6 +25,7 @@ public class ScoreCalculator : MonoBehaviour
         ScorePopup popup = Instantiate(scorePopupPrefab, position, Quaternion.identity, displayCanvas.transform);
         popup.Initialize(scoreToAdd);
         Score += scoreToAdd;
+        BattleUIManager.I.ScoreUI(Score);
     }
 
     /// <summary>
