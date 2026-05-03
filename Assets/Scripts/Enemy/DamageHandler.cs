@@ -4,8 +4,10 @@ public class DamageHandler : MonoBehaviour
 {
     float maxDurability;
     float currentDurability;
+
     System.Action m_hitAnim;
     System.Action m_dieAction;
+
 
 
     public void Initialize(float _maxDurability, System.Action hitAnim, System.Action dieAction)
@@ -23,8 +25,6 @@ public class DamageHandler : MonoBehaviour
     public void TakeDamage(float damage)
     {
         currentDurability = Mathf.Clamp(currentDurability - damage, 0f, maxDurability);
-
-        Debug.Log("Durability: " + currentDurability);
 
         if(currentDurability <= 0f)
         {

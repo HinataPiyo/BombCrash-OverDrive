@@ -16,7 +16,7 @@ public class EnemyController : MonoBehaviour
     
     EnemyDataSO.CopyData data;
     List<IEnemyModule> modules = new List<IEnemyModule>();
-    float elapsed = 0f;
+    public float ElapsedTime { get; private set; } = 0f;
     public bool IsTimeUp { get; private set; } = false;
 
     public void Initialize(EnemyDataSO.CopyData _data, int sortingOrder)
@@ -24,8 +24,8 @@ public class EnemyController : MonoBehaviour
         data = _data;
         sortingGroup.sortingOrder = sortingOrder;
         spriteRenderer.sprite = data.sprite;
-        elapsed = data.duration;
-        DurationText(elapsed);
+        ElapsedTime = data.duration;
+        DurationText(ElapsedTime);
 
         // 敵の種類に応じたモジュールを取得して初期化する
         // EnemyTypeが例えばEnemyType.UpDown | EnemyType.Bounceのように複数指定されている場合もあることにも対応
@@ -41,11 +41,11 @@ public class EnemyController : MonoBehaviour
     /// <param name="deltaTime">Time.deltaTime</param>
     public void DeltaTimeUpdate(float deltaTime)
     {
-        elapsed -= deltaTime;
-        DurationText(elapsed);
+        ElapsedTime -= deltaTime;
+        DurationText(ElapsedTime);
         modules.ForEach(m => m.mUpdate(deltaTime));
 
-        if(elapsed <= 0)
+        if(ElapsedTime <= 0)
         {
             TimeUp();
         }
@@ -75,9 +75,9 @@ public class EnemyController : MonoBehaviour
     void DieAction()
     {
         ExpManager.I.SpawnExp(transform.position, data.expType);
+        ScoreCalculator.I.AddScore(transform.position, data.duration, Mathf.CeilToInt(ElapsedTime));
         Destroy(gameObject);
     }
 
     void HitAnimation() => anim.SetTrigger("Hit");
-
 }
