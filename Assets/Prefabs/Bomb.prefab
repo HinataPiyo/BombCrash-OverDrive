@@ -121,7 +121,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ChainBomb
   chainRadius: 1.5
-  chainDamage: 1
   enemyLayer:
     serializedVersion: 2
     m_Bits: 8
+  chainLine: {fileID: 6064471525377579396, guid: df5aafedb64858745b745818f10d23e6, type: 3}
+  explosionEffectPrefab: {fileID: 7484248082165353392, guid: 9b2886afa325b314fbbf920db15d8e11, type: 3}

@@ -55,6 +55,7 @@ Assets/Scripts/
  Bomb/
   BombController.cs
   ChainBomb.cs
+  ChainLine.cs
  Camera/CameraShake.cs
  Enemy/
   BounceMovement.cs

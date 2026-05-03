@@ -38,7 +38,7 @@ public class EnemySpawnController : MonoBehaviour
     void Start()
     {
         // test
-        for(int i = 0; i < 10; i++)
+        for(int i = 0; i < 50; i++)
         {
             SpawnEnemy();
         }

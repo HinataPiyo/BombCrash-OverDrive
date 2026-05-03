@@ -4,7 +4,7 @@ using UnityEngine;
 public class UpgradeCalculator
 {
     public int CurrentLevel { get; private set; } = 0;
-    public int CurrentPlayerSkillLevel { get; private set; } = 0;
+    public int CurrentPlayerSkillLevel { get; private set; } = 4;
     float m_currentStrength;
     float m_moveSpeed;
     public PlayerSkill m_playerSkill { get; private set; }
