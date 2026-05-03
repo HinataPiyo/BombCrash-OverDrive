@@ -70,6 +70,7 @@ Assets/Scripts/
   BombThrow.cs
   PlayerController.cs
   PlayerMovement.cs
+  PlayerSkill.cs
  Score/
   ScoreCalculator.cs
   ScorePopup.cs

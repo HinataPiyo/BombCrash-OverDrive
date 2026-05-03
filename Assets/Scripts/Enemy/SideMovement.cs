@@ -25,4 +25,9 @@ public class SideMovement : MonoBehaviour, IEnemyModule
         else if (transform.position.x < EnemySpawnController.I.SpawnArea.minX) isRight = true;
     }
 
+    public void SetEnabled(bool enabled)
+    {
+        this.enabled = enabled;
+    }
+
 }

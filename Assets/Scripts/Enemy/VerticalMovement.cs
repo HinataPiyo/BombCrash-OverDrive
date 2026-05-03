@@ -26,4 +26,8 @@ public class VerticalMovement : MonoBehaviour, IEnemyModule
         else if (transform.position.y < EnemySpawnController.I.SpawnArea.minY) isUp = true;
     }
 
+    public void SetEnabled(bool enabled)
+    {
+        this.enabled = enabled;
+    }
 }

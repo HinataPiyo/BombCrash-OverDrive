@@ -27,9 +27,16 @@ public class EnemyController : MonoBehaviour
         ElapsedTime = data.duration;
         DurationText(ElapsedTime);
 
-        // 敵の種類に応じたモジュールを取得して初期化する
-        // EnemyTypeが例えばEnemyType.UpDown | EnemyType.Bounceのように複数指定されている場合もあることにも対応
-        modules = GetComponents<IEnemyModule>().Where(m => _data.type.HasFlag(m.Type)).ToList();
+        // 移動タイプに応じてモジュールを有効/無効化し、有効なものだけを更新対象にする
+        var allModules = GetComponents<IEnemyModule>().ToList();
+        foreach(IEnemyModule module in allModules)
+        {
+            bool isActive = data.type.HasFlag(module.Type);
+            module.SetEnabled(isActive);
+        }
+
+        // 有効なモジュールだけをリストに追加する
+        modules = allModules.Where(m => data.type.HasFlag(m.Type)).ToList();
         modules.ForEach(m => m.Initialize(data, Random.Range(data.moveSpeedMin, data.moveSpeedMax)));
 
         damageHandler.Initialize(data.durability, HitAnimation, DieAction);

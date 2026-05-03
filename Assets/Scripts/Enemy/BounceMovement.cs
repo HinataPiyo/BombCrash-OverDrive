@@ -25,4 +25,9 @@ public class BounceMovement : MonoBehaviour, IEnemyModule
         if (transform.position.y > EnemySpawnController.I.SpawnArea.maxY || transform.position.y < EnemySpawnController.I.SpawnArea.minY)
             direction.y = -direction.y;
     }
+
+    public void SetEnabled(bool enabled)
+    {
+        this.enabled = enabled;
+    }
 }
