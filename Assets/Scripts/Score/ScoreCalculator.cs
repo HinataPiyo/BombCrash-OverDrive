@@ -6,8 +6,7 @@ public class ScoreCalculator : MonoBehaviour
     public int Score { get; private set; } = 0;
     [SerializeField] ScorePopup scorePopupPrefab;
     [SerializeField] Canvas displayCanvas;
-
-    [SerializeField] Vector2 offsetY = new Vector2(0, 10f);     // スコアポップアップの表示位置のオフセット
+    public static readonly int MaxScore = 100;    // 最大スコア
 
     void Awake()
     {
@@ -39,7 +38,7 @@ public class ScoreCalculator : MonoBehaviour
         if (defaultDuration <= 0f) return 0;
 
         float ratio = Mathf.Clamp01(brakeDuration / defaultDuration);   // 継続時間の比率を計算し、0から1の範囲にクランプする
-        int score = Mathf.RoundToInt(ratio * 100);    // 比率に基づいてスコアを計算（最大100点）
+        int score = Mathf.RoundToInt(ratio * MaxScore);    // 比率に基づいてスコアを計算（最大100点）
         return score;
     }
 }
