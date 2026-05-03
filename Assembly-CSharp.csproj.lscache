@@ -52,6 +52,7 @@ TemporaryDependencyNodeTargetIdentifier=netstandard2.1
 [sourceFiles]
 Assets/Scripts/
  Animation/AnimationEndDestroy.cs
+ Audio/AudioManager.cs
  Bomb/
   BombController.cs
   ChainBomb.cs
@@ -78,6 +79,7 @@ Assets/Scripts/
   ScoreCalculator.cs
   ScorePopup.cs
  ScritptableObjects/
+  AudioDataSO.cs
   EnemyDataSO.cs
   PlayerDataSO.cs
   SpawnScheduleSO.cs
