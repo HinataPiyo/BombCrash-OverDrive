@@ -3,10 +3,11 @@ using UnityEngine;
 
 public class UpgradeCalculator
 {
-    public int CurrentLevel { get; private set; } = 1;
+    public int CurrentLevel { get; private set; } = 0;
+    public int CurrentPlayerSkillLevel { get; private set; } = 0;
     float m_currentStrength;
     float m_moveSpeed;
-
+    public PlayerSkill m_playerSkill { get; private set; }
 
     // 爆弾設定
     float m_throwPower = 10f;          // 着弾速度
@@ -20,8 +21,8 @@ public class UpgradeCalculator
         float moveSpeed,
         float throwPower,
         float throwDuration,
-        float explosionRadius
-
+        float explosionRadius,
+        PlayerSkill playerSkill
     )
     {
         m_currentStrength = currentStrength;
@@ -29,6 +30,7 @@ public class UpgradeCalculator
         m_throwPower = throwPower;
         m_throwDuration = throwDuration;
         m_explosionRadius = explosionRadius;
+        m_playerSkill = playerSkill;
     }
 
     public float GetMoveSpeed()

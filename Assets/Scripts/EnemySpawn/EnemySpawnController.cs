@@ -35,6 +35,15 @@ public class EnemySpawnController : MonoBehaviour
         SpawnArea = new Area(enemySpawnArea);
     }
 
+    void Start()
+    {
+        // test
+        for(int i = 0; i < 10; i++)
+        {
+            SpawnEnemy();
+        }
+    }
+
     void Update()
     {
         // ゲーム開始からの経過時間を更新する

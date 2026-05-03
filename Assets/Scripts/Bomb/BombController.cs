@@ -1,3 +1,4 @@
+using System.Linq;
 using UnityEngine;
 
 public class BombController : MonoBehaviour
@@ -10,7 +11,8 @@ public class BombController : MonoBehaviour
     Vector3 explosionPoint;
     GameObject explosionPrefab;
     float scaleProgress;
-
+    bool isPlayerSkillActive = false;
+    IBomb useSkill;
     public UpgradeCalculator Status { get; private set; }
 
     public void Initialize(Vector2 _explosionPoint, GameObject _explosionPrefab, UpgradeCalculator upgrader)
@@ -20,6 +22,10 @@ public class BombController : MonoBehaviour
         Status = upgrader;
         scaleProgress = 0f;
         transform.localScale = new Vector3(defaultScale, defaultScale, 1f);
+        
+        // プレイヤーのスキルに対応するIBombを取得して初期化する
+        useSkill = GetComponents<IBomb>().FirstOrDefault(b => b.SkillType == Status.m_playerSkill);
+        useSkill?.Initialize(upgrader);
     }
 
     void Update()
@@ -76,5 +82,7 @@ public class BombController : MonoBehaviour
         ExplosionEffect effect = explosion.GetComponent<ExplosionEffect>();
         effect.Initialize(Status.GetExplosionRadius(), Status.GetStrength());
         CameraShake.I.Shake(0.1f, 1f, 1f);
+
+        useSkill?.Detonate(transform.position);
     }
 }
