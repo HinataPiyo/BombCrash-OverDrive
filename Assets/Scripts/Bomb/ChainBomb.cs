@@ -6,7 +6,7 @@ public class ChainBomb : MonoBehaviour, IBomb
     [SerializeField] LayerMask enemyLayer;
     [SerializeField] ChainLine chainLine;
     [SerializeField] GameObject explosionEffectPrefab;
-    public static readonly int[] ChainMaxCount = { 1, 3, 5, 8, 12 };
+    public static readonly int[] ChainMaxCount = { 1, 5, 10, 16, 24 };
     int currentChainCount = 0;
     ChainLine line;
     public PlayerSkill SkillType { get; private set; } = PlayerSkill.Chain;
@@ -36,7 +36,7 @@ public class ChainBomb : MonoBehaviour, IBomb
 
             if (damageHandler != null)
             {
-                damageHandler.TakeDamage(Upgrader.GetStrength() * 0.75f);       // チェーン爆発のダメージは通常の75%とする例
+                damageHandler.TakeDamage(Upgrader.GetStrength() * 0.5f);       // チェーン爆発のダメージは通常の75%とする例
                 currentChainCount++;
                 line.SetLinePosition(currentChainCount, hit.transform.position);
                 Detonate(hit.transform.position); // 再帰的にチェーン爆発を発生させる
