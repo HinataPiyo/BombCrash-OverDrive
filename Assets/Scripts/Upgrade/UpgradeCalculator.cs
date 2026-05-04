@@ -4,7 +4,8 @@ using UnityEngine;
 public class UpgradeCalculator
 {
     public int CurrentLevel { get; private set; } = 0;
-    public int CurrentPlayerSkillLevel { get; private set; } = 4;
+    public int CurrentPlayerSkillLevel { get; private set; } = 0;
+    static readonly int PlayerSkillLevelUpInterval = 5;    // プレイヤースキルのレベルアップ間隔
     float m_currentStrength;
     float m_moveSpeed;
     public PlayerSkill m_playerSkill { get; private set; }
@@ -64,5 +65,20 @@ public class UpgradeCalculator
     public void LevelUp()
     {
         CurrentLevel++;
+        PlayerSkillLevelUp();
+        Debug.Log("Level Up! Current Level: " + CurrentLevel + " | Player Skill Level: " + CurrentPlayerSkillLevel);
+    }
+
+    /// <summary>
+    /// プレイヤースキルのレベルアップ処理
+    /// </summary>
+    public void PlayerSkillLevelUp()
+    {
+        // プレイヤースキルのレベルアップは、CurrentLevelがPlayerSkillLevelUpIntervalの倍数になるたびに行う
+        if(CurrentLevel % PlayerSkillLevelUpInterval == 0)
+        {
+            // プレイヤースキルのレベルを上げる
+            CurrentPlayerSkillLevel++;
+        }
     }
 }

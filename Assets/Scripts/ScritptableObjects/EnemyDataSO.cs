@@ -8,7 +8,6 @@ public class EnemyDataSO : ScriptableObject
 {
     public MovementType type = MovementType.Idle;
     public EnemyType enemyType = EnemyType.Normal;
-    public ExpType expType = ExpType.Normal;
     public GameObject enemyBasePrefab;
     public Sprite sprite;
     public float duration = 5f;
@@ -21,7 +20,6 @@ public class EnemyDataSO : ScriptableObject
     {
         public MovementType type;
         public EnemyType enemyType;
-        public ExpType expType;
         public GameObject enemyBasePrefab;
         public Sprite sprite;
         public float duration;
@@ -34,7 +32,6 @@ public class EnemyDataSO : ScriptableObject
         {
             type = data.type;
             enemyType = data.enemyType;
-            expType = data.expType;
             enemyBasePrefab = data.enemyBasePrefab;
             sprite = data.sprite;
             duration = data.duration;

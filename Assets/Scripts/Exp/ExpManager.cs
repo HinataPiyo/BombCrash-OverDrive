@@ -34,6 +34,13 @@ public class ExpManager : MonoBehaviour
         { ExpType.Rare, 3 },
         { ExpType.Epic, 5 }
     };
+
+    Dictionary<ExpType, float> getExpProbabilityByType = new()
+    {
+        { ExpType.Normal, 0.7f },
+        { ExpType.Rare, 0.25f },
+        { ExpType.Epic, 0.05f }
+    };
     UpgradeCalculator upgrader;
 
     public void Initialize(UpgradeCalculator _upgrader)
@@ -96,12 +103,30 @@ public class ExpManager : MonoBehaviour
         }
     }
 
+    ExpType GetRandomExpType()
+    {
+        float rand = Random.value;
+        float cumulative = 0f;
+
+        foreach (var kvp in getExpProbabilityByType)
+        {
+            cumulative += kvp.Value;
+            if (rand < cumulative)
+            {
+                return kvp.Key;
+            }
+        }
+
+        return ExpType.Normal; // 万が一のためのデフォルト
+    }
+
     /// <summary>
     /// 経験値を生成する
     /// タイプによって経験値の収得量を変える
     /// </summary>
-    public void SpawnExp(Vector3 spawnPosition, ExpType type)
+    public void SpawnExp(Vector3 spawnPosition)
     {
+        ExpType type = GetRandomExpType();
         GameObject exp = Instantiate(expPrefabs[(int)type] , spawnPosition, Quaternion.identity);
         exps.Add(exp);
         expDataDict[exp] = new ExpData
@@ -137,7 +162,7 @@ public class ExpManager : MonoBehaviour
         {
             currentExpAmount = 0;
             upgrader.LevelUp();
-            Debug.Log("Level Up! Current Level: " + upgrader.CurrentLevel);
+            Debug.Log("Required Exp for next level: " + GetRequiredExp(upgrader.CurrentLevel));
         }
     }
 }

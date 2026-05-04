@@ -120,7 +120,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b4c6c3d8fa63f1b4b83deeac07584c0e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ChainBomb
-  chainRadius: 1.5
+  chainRadius: 3
   enemyLayer:
     serializedVersion: 2
     m_Bits: 8

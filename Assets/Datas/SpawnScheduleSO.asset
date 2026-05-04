@@ -19,7 +19,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: f475c58674152da4c9c9c36b5063e131, type: 2}
   - {fileID: 11400000, guid: 2429aa9552a89df4cbe9814e0aeeac9e, type: 2}
   addNewEnemyInterval: 10
+  durabilityIncrement: 0.1
   defaultSpawnInterval: 3
   spawnIntervalDecrement: 0.1
-  minimumSpawnInterval: 0.3
+  minimumSpawnInterval: 0.1
   difficultyIncreaseInterval: 10

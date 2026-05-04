@@ -81,7 +81,7 @@ public class EnemyController : MonoBehaviour
     /// </summary>
     void DieAction()
     {
-        ExpManager.I.SpawnExp(transform.position, data.expType);
+        ExpManager.I.SpawnExp(transform.position);
         ScoreCalculator.I.AddScore(transform.position, data.duration, Mathf.CeilToInt(ElapsedTime));
         Destroy(gameObject);
     }

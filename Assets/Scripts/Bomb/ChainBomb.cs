@@ -6,7 +6,7 @@ public class ChainBomb : MonoBehaviour, IBomb
     [SerializeField] LayerMask enemyLayer;
     [SerializeField] ChainLine chainLine;
     [SerializeField] GameObject explosionEffectPrefab;
-    public static readonly int[] ChainMaxCount = { 1, 5, 10, 16, 24 };
+    public static readonly int[] ChainMaxCount = { 0, 3, 5, 10, 16, 24 };
     int currentChainCount = 0;
     ChainLine line;
     public PlayerSkill SkillType { get; private set; } = PlayerSkill.Chain;
@@ -44,8 +44,13 @@ public class ChainBomb : MonoBehaviour, IBomb
                 effect.Initialize(chainRadius * 0.25f, false); // チェーン爆発のエフェクトを生成（攻撃判定なし）
 
                 Debug.DrawLine(position, hit.transform.position, Color.green, 1f); // デバッグ用の線を描画
-                Debug.Log("ChainBomb detonated at: " + hit.transform.position + " | Current Chain Count: " + currentChainCount);
             }
         }
+    }
+
+    void OnDrawGizmos()
+    {
+        Gizmos.color = Color.red;
+        Gizmos.DrawWireSphere(transform.position, chainRadius);
     }
 }
