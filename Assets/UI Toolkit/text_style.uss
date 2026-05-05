@@ -13,3 +13,20 @@
     padding-bottom: 0;
     padding-left: 0;
 }
+
+.default-text-jp {
+    -unity-font-definition: url("project://database/Assets/Fonts/Kosugi-Regular.ttf?fileID=12800000&guid=e9fc421c995df1d41b21f1b19ad378f2&type=3#Kosugi-Regular");
+    font-size: 32px;
+    -unity-text-align: upper-center;
+    white-space: normal;
+    padding-top: 10px;
+    padding-right: 10px;
+    padding-bottom: 10px;
+    padding-left: 10px;
+}
+
+
+
+
+
+

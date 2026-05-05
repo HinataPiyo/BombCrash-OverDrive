@@ -1,0 +1,22 @@
+:root {
+}
+
+.button {
+    transition-duration: 0.3s;
+    background-color: rgb(255, 255, 255);
+}
+
+.button:hover {
+    transition-duration: 0.3s;
+    background-color: rgb(255, 210, 210);
+    translate: 0 -20px;
+    transition-timing-function: ease-out;
+}
+
+.button:active {
+    transition-duration: 0.2s;
+    background-color: rgb(255, 245, 210);
+    translate: 0 -20px;
+    transition-timing-function: ease-out-elastic;
+    scale: 0.98 0.98;
+}

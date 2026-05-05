@@ -1,0 +1,11 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <ui:Template name="Temp_Icon" src="project://database/Assets/UI%20Toolkit/Temp_Icon.uxml?fileID=9197481963319205126&amp;guid=1150b132dc6fd3643bc23e2fa6a7f0a5&amp;type=3#Temp_Icon"/>
+    <Style src="project://database/Assets/UI%20Toolkit/text_style.uss?fileID=7433441132597879392&amp;guid=4a97e3238253ed740aaee30efd77f9d2&amp;type=3#text_style"/>
+    <Style src="project://database/Assets/UI%20Toolkit/button_style.uss?fileID=7433441132597879392&amp;guid=cb8c3a6cd1aa2d540800e15cf4b64805&amp;type=3#button_style"/>
+    <ui:Button class="button" style="border-left-color: rgb(10, 41, 94); border-right-color: rgb(10, 41, 94); border-top-color: rgb(10, 41, 94); border-bottom-color: rgb(10, 41, 94); height: 380px; margin-top: 20px; margin-right: 20px; margin-bottom: 20px; margin-left: 20px; padding-top: 10px; padding-right: 10px; padding-bottom: 10px; padding-left: 10px; align-items: center; border-top-width: 3px; border-right-width: 3px; border-bottom-width: 3px; border-left-width: 3px; border-top-left-radius: 10px; border-top-right-radius: 10px; border-bottom-right-radius: 10px; border-bottom-left-radius: 10px; justify-content: space-between; width: 285px;">
+        <ui:Label text="マルチバースト" name="name-value" picking-mode="Ignore" class="default-text-jp"/>
+        <ui:Instance template="Temp_Icon" name="icon"/>
+        <ui:Label text="レベル 10" name="level-value" picking-mode="Ignore" class="default-text-jp" style="flex-grow: 0; -unity-text-align: middle-center;"/>
+        <ui:Label text="爆発半径が2倍になり、3連続で爆発する。" name="discription-value" picking-mode="Ignore" class="default-text-jp" style="margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0; font-size: 24px; -unity-text-align: middle-center;"/>
+    </ui:Button>
+</ui:UXML>
