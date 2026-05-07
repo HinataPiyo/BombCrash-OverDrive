@@ -58,6 +58,7 @@ Assets/Scripts/
   ChainBomb.cs
   ChainLine.cs
  Camera/CameraShake.cs
+ Constants/GlobalConstants.cs
  Enemy/
   BounceMovement.cs
   DamageHandler.cs
@@ -82,8 +83,19 @@ Assets/Scripts/
   AudioDataSO.cs
   EnemyDataSO.cs
   PlayerDataSO.cs
+  SkillBaseSO.cs
   SpawnScheduleSO.cs
- UIToolkit/BattleUIManager.cs
+ Skill/ChainVoltex/
+  Data.cs
+  Effect.cs
+  Logic.cs
+ Skill/
+  EffectBase.cs
+  SkillBase.cs
+ UIToolkit/
+  BattleUIManager.cs
+  SkillSelect/SkillSelectCard.cs
+  SkillSelectSceneUIManager.cs
  Upgrade/UpgradeCalculator.cs
 Temp/obj/Assembly-CSharp/.NETStandard,Version=v2.1.AssemblyAttributes.cs
 
