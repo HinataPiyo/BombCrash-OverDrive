@@ -1,25 +1,33 @@
 using UnityEngine;
 
-public interface ICircleTargetable {
-    LayerMask TargetLayer { get; }
-    float Radius { get; }
-}
-
-public interface IDurationable {
-    float Duration { get; }
-}
-public interface IPowerable {
-    float Power { get; }
-}
-
 public interface IEffectSpawnMarginable {   // エフェクトのスポーン位置にマージンを設ける必要があるか
     float SpawnMargin { get; }
 }
-public abstract class SkillBaseSO : ScriptableObject
+
+public interface ISkillTypeable {
+    SkillType SkillType { get; }
+}
+
+public enum SkillType { ChainVoltex, }
+public abstract class SkillBaseSO : ScriptableObject, ISkillTypeable
 {
     public static readonly int MaxLevel = 5;
     public string skillName;
     public Sprite icon;
     public float cooldown;
+    public abstract SkillType SkillType { get; }
+    public abstract void SetUp(int skillLevel = 0);
     public abstract string GetDescription();
+}
+
+/// <summary>
+/// スキルを構築するうえで必要になるInterfaceを実装するための基底クラス。
+/// スキルのレベルを管理するクラスを実装。
+/// </summary>
+public class SkillInterfaceBase
+{
+    public int Level { get; private set; } = 0;
+    public void SetLevel(int level)    {
+        Level = level;
+    }
 }

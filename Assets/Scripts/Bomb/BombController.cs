@@ -11,7 +11,6 @@ public class BombController : MonoBehaviour
     Vector3 explosionPoint;
     GameObject explosionPrefab;
     float scaleProgress;
-    bool isPlayerSkillActive = false;
     IBomb useSkill;
     public UpgradeCalculator Status { get; private set; }
 
@@ -80,7 +79,7 @@ public class BombController : MonoBehaviour
     void Explosion()
     {
         GameObject explosion = Instantiate(explosionPrefab, transform.position, Quaternion.identity);
-        ExplosionEffect effect = explosion.GetComponent<ExplosionEffect>();
+        Bomb.ExplosionEffect effect = explosion.GetComponent<Bomb.ExplosionEffect>();
         effect.Initialize(Status.GetExplosionRadius(), Status.GetStrength());
         CameraShake.I.Shake(0.1f, 1f, 1f);
         AudioManager.I.PlaySE("Explosion");

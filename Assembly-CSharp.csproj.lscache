@@ -72,6 +72,11 @@ Assets/Scripts/
   IBomb.cs
   IEnemyModule.cs
   IPlayerModule.cs
+  SkillDataInterface/
+   ICircleTargetable.cs
+   IDurationable.cs
+   IExplosionable.cs
+   IPowerable.cs
  Player/
   BombThrow.cs
   PlayerController.cs
@@ -89,6 +94,7 @@ Assets/Scripts/
   Data.cs
   Effect.cs
   Logic.cs
+  SubEffect.cs
  Skill/
   EffectBase.cs
   LogicBase.cs

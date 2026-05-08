@@ -3,8 +3,9 @@ namespace Skill.ChainVoltex
     using System.Collections.Generic;
     using UnityEngine;
 
-    public class Effect : EffectBase, ICircleDamageable, ISAdjustScaleable
+    public class Effect : EffectBase, ICircleDamageable, IAdjustScaleable, ISubEffectable
     {
+        [SerializeField] SubEffect subEffectPrefab;
         Data m_data;
         bool isActivate = false;
         List<Collider2D> m_targets = new List<Collider2D>();
@@ -17,7 +18,7 @@ namespace Skill.ChainVoltex
             m_data = data;
             CenterPosition = center;
             transform.position = CenterPosition;
-            AdjustScale(m_data.Radius * 2f);   // 円の直径に合わせてスケールを調整
+            AdjustScale(m_data.CircleTarget.ModifiedRadius() * 2f);   // 円の直径に合わせてスケールを調整
             Activate();
         }
 
@@ -32,7 +33,7 @@ namespace Skill.ChainVoltex
         void Update()
         {
             elapsedTime += Time.deltaTime;
-            if(elapsedTime >= m_data.Duration)
+            if(elapsedTime >= m_data.Duration.ModifiedDuration())
             {
                 if(isActivate) Deactivate();       // 一定時間経過で非アクティブ化
                 return;
@@ -55,7 +56,7 @@ namespace Skill.ChainVoltex
                     if(target == null) continue;   // 破壊された敵がnullになる可能性があるため、nullチェックを行う
                     // 吸い寄せる処理
                     // DataのPowerに従って吸い寄せる強さを調整する
-                    target.transform.position = Vector2.MoveTowards(target.transform.position, CenterPosition, m_data.Power * Time.deltaTime);
+                    target.transform.position = Vector2.MoveTowards(target.transform.position, CenterPosition, m_data.Power.ModifiedPower() * Time.deltaTime);
                     target.GetComponent<IPlayerAffectable>().SetAffectedByPlayer(true);   // 対象がプレイヤーに影響を受ける場合はフラグを立てる
                 }
             }
@@ -71,7 +72,7 @@ namespace Skill.ChainVoltex
         /// </summary>
         public Collider2D[] GetCircleAllColliders()
         {
-            return Physics2D.OverlapCircleAll(CenterPosition, m_data.Radius, m_data.TargetLayer);
+            return Physics2D.OverlapCircleAll(CenterPosition, m_data.CircleTarget.ModifiedRadius(), m_data.CircleTarget.TargetLayer);
         }
 
         /// <summary>
@@ -97,6 +98,16 @@ namespace Skill.ChainVoltex
 
             isActivate = false;
             base_Anim.SetTrigger("Close");
+            CreateSubEffect();
+        }
+
+        /// <summary>
+        /// サブエフェクトの生成処理
+        /// </summary>
+        public void CreateSubEffect()
+        {
+            SubEffect subEffect = Instantiate(subEffectPrefab);
+            subEffect.Initialize(m_data, CenterPosition);
         }
 
         void OnDrawGizmos()
@@ -104,7 +115,7 @@ namespace Skill.ChainVoltex
             if(m_data != null)
             {
                 Gizmos.color = Color.red;
-                Gizmos.DrawWireSphere(CenterPosition, m_data.Radius);
+                Gizmos.DrawWireSphere(CenterPosition, m_data.CircleTarget.ModifiedRadius());   // スキルレベル0の半径を表示
             }
         }
     }

@@ -10,10 +10,9 @@ namespace Skill.ChainVoltex
         [SerializeField] Effect effectPrefab;
         [SerializeField] Data data;
 
-        void Initialize()
-        {
-            
-        }
+        public override SkillType GetSkillType() => data.SkillType;     // データSOからスキルタイプを取得して返す
+
+        void Start() => data.SetUp();  // データの初期化
 
         /// <summary>
         /// クールダウンの更新処理
@@ -27,10 +26,16 @@ namespace Skill.ChainVoltex
         {
             // マージンを考慮してスポーン位置を取得(なるべく内側に生成したいから)
             Vector2 spawnPos = EnemySpawnController.I.SpawnArea.GetRandomPositionWithMargin(data.SpawnMargin);
-            Debug.Log($"Spawning Chain Voltex effect at {spawnPos}");
             // エフェクトの生成と初期化
             Effect effect = Instantiate(effectPrefab);
             effect.Initialize(data, spawnPos);     // データを渡して初期化
+        }
+
+        public override void LevelUp()
+        {
+            if(Level >= SkillBaseSO.MaxLevel) return;   // 既に最大レベルの場合はこれ以上レベルアップできないようにする
+            Level++;
+            data.SetUp(Level);  // レベルアップに伴うデータの成長を反映させるため、再度SetUp()を呼び出す
         }
     }
 }

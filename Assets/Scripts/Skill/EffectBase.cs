@@ -2,8 +2,12 @@ using UnityEngine;
 
 
 // 効果範囲とSpriteのサイズを合わせるためにスケールを調整する
-public interface ISAdjustScaleable {
+public interface IAdjustScaleable {
     void AdjustScale(float scale);
+}
+
+public interface ISubEffectable {
+    void CreateSubEffect();
 }
 
 namespace Skill

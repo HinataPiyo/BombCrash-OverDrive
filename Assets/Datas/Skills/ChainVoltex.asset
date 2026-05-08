@@ -15,10 +15,24 @@ MonoBehaviour:
   skillName: "\u30C1\u30A7\u30A4\u30F3\u30DC\u30EB\u30C6\u30C3\u30AF\u30B9"
   icon: {fileID: 0}
   cooldown: 5
-  targetLayer:
-    serializedVersion: 2
-    m_Bits: 8
-  radius: 2
-  duration: 2
-  power: 0.5
-  spawnMargin: 1
+  explosion:
+    <DetonateCount>k__BackingField: 3
+    <Prefab>k__BackingField: {fileID: 8771362013544979817, guid: 9b2886afa325b314fbbf920db15d8e11, type: 3}
+    <Radius>k__BackingField: 0.3
+    <Strength>k__BackingField: 2
+    <ExplosionDelay>k__BackingField: 0.5
+    <RadiusGrowthRate>k__BackingField: 0.5
+    <StrengthGrowthRate>k__BackingField: 0.5
+  circleTarget:
+    <TargetLayer>k__BackingField:
+      serializedVersion: 2
+      m_Bits: 8
+    <BaseRadius>k__BackingField: 1.5
+    <RadiusGrowthRate>k__BackingField: 0.1
+  duration:
+    <BaseDuration>k__BackingField: 2
+    <DurationGrowthRate>k__BackingField: 0.2
+  power:
+    <BasePower>k__BackingField: 0.5
+    <PowerGrowthRate>k__BackingField: 0.5
+  base_SpawnMargin: 1

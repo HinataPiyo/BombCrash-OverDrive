@@ -40,7 +40,7 @@ public class ChainBomb : MonoBehaviour, IBomb
                 currentChainCount++;
                 line.SetLinePosition(currentChainCount, hit.transform.position);
                 Detonate(hit.transform.position); // 再帰的にチェーン爆発を発生させる
-                ExplosionEffect effect = Instantiate(explosionEffectPrefab, hit.transform.position, Quaternion.identity).GetComponent<ExplosionEffect>();
+                Bomb.ExplosionEffect effect = Instantiate(explosionEffectPrefab, hit.transform.position, Quaternion.identity).GetComponent<Bomb.ExplosionEffect>();
                 effect.Initialize(chainRadius * 0.25f, false); // チェーン爆発のエフェクトを生成（攻撃判定なし）
 
                 Debug.DrawLine(position, hit.transform.position, Color.green, 1f); // デバッグ用の線を描画

@@ -47,6 +47,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Skill.ChainVoltex.Effect
   base_Anim: {fileID: 190579095698371348}
   base_Sprite: {fileID: 4653070432520879936}
+  subEffectPrefab: {fileID: 7240764284676160233, guid: d8b23233efc0ed74090f0d0a3455f050, type: 3}
 --- !u!1 &3528513073748903868
 GameObject:
   m_ObjectHideFlags: 0
