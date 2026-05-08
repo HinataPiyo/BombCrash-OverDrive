@@ -2,7 +2,7 @@ namespace Skill.ChainVoltex
 {
     using UnityEngine;
 
-    public class Effect : EffectBase, ICircleDamageable
+    public class Effect : EffectBase, ICircleDamageable, ISAdjustScaleable
     {
         Data m_data;
         bool isActivate = false;
@@ -15,7 +15,17 @@ namespace Skill.ChainVoltex
         {
             m_data = data;
             CenterPosition = center;
+            transform.position = CenterPosition;
+            AdjustScale(m_data.Radius * 2f);   // 円の直径に合わせてスケールを調整
             Activate();
+        }
+
+        /// <summary>
+        /// 効果範囲とSpriteのサイズを合わせるためにスケールを調整する
+        /// </summary>
+        public void AdjustScale(float scale)
+        {
+            base_Sprite.localScale = new Vector3(scale, scale, 1f);
         }
 
         void Update()
@@ -71,11 +81,12 @@ namespace Skill.ChainVoltex
         {
             // 対象のプレイヤーへの影響を解除
             // 敵が途中で破壊された場合など、m_targetsがnullの可能性があるため、nullチェックを行う
-            foreach (var target in m_targets) target?.GetComponent<IPlayerAffectable>().SetAffectedByPlayer(false);
+            if(m_targets != null)
+                foreach (var target in m_targets) target?.GetComponent<IPlayerAffectable>().SetAffectedByPlayer(false);
 
             isActivate = false;
             m_targets = null;
-            Destroy(gameObject);     // エフェクトオブジェクトを破壊する
+            base_Anim.SetTrigger("Close");
         }
 
         void OnDrawGizmos()

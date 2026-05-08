@@ -1,12 +1,13 @@
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "ChainVoltex", menuName = "SkillData/ChainVoltex")]
-public class Data : SkillBaseSO, ICircleTargetable, IDurationable, IPowerable
+public class Data : SkillBaseSO, ICircleTargetable, IDurationable, IPowerable, IEffectSpawnMarginable
 {
     [SerializeField] LayerMask targetLayer;
     [SerializeField] float radius;
     [SerializeField] float duration;
     [SerializeField] float power;       // 吸い寄せる力
+    [SerializeField] float spawnMargin;    // エフェクトのスポーン位置にマージンを設ける
 
     public LayerMask TargetLayer => targetLayer;
     public float Radius => radius;
@@ -14,6 +15,7 @@ public class Data : SkillBaseSO, ICircleTargetable, IDurationable, IPowerable
     public float Duration => duration;
 
     public float Power => power;
+    public float SpawnMargin => spawnMargin;
 
 
     public override string GetDescription()

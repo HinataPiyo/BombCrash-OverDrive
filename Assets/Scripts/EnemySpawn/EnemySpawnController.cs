@@ -26,9 +26,21 @@ public class EnemySpawnController : MonoBehaviour
             minY = offsetY - y; maxY = offsetY + y;
         }
 
+        /// <summary>
+        /// マージンなしのランダムな位置を取得する
+        /// </summary>
         public Vector2 GetRandomPosition()
         {
             return new Vector2(Random.Range(minX, maxX), Random.Range(minY, maxY));
+        }
+
+        /// <summary>
+        /// マージンを考慮したランダムな位置を取得する
+        /// </summary>
+        /// <param name="margin">マージンの値。エリアの端からこの距離だけ内側の範囲でランダムな位置が生成される</param>
+        public Vector2 GetRandomPositionWithMargin(float margin)
+        {
+            return new Vector2(Random.Range(minX + margin, maxX - margin), Random.Range(minY + margin, maxY - margin));
         }
     }
 

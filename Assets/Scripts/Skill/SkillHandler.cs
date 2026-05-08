@@ -1,24 +1,25 @@
-using UnityEngine;
-
-public class SkillHandler : MonoBehaviour
+namespace Skill
 {
-    [SerializeField] Transform otomo;
-    [SerializeField] Skill.LogicBase[] skillLogic;
+    using System.Collections.Generic;
+    using UnityEngine;
 
-    [ContextMenu("Test Fire Skill")]
-    void TestFireSkill()
+    public class SkillHandler : MonoBehaviour
     {
-        foreach(Skill.LogicBase logic in skillLogic)
+        [SerializeField] Transform otomo;
+        [SerializeField] LogicBase[] skillLogic;
+        List<LogicBase> hasSkill = new List<LogicBase>();
+
+        void Start()
         {
-            logic.FireSkill();
+            // テスト: 本来はUIでスキルを選択する
+            hasSkill.Add(skillLogic[0]);
+        }
+
+        void Update()
+        {
+            // クールダウン終了後スキルを自動で発動する処理
+            foreach(LogicBase skill in hasSkill) skill.UpdateCooldown();
         }
     }
 
-    void Update()
-    {
-        if(Input.GetKeyDown(KeyCode.Space))
-        {
-            TestFireSkill();
-        }
-    }
 }

@@ -16,11 +16,17 @@ namespace Skill.ChainVoltex
         }
 
         /// <summary>
+        /// クールダウンの更新処理
+        /// </summary>
+        public override void UpdateCooldown() => Cooldown(data);
+
+        /// <summary>
         /// スキルを発動する処理
         /// </summary>
         public override void FireSkill()
         {
-            Vector2 spawnPos = EnemySpawnController.I.SpawnArea.GetRandomPosition();
+            // マージンを考慮してスポーン位置を取得(なるべく内側に生成したいから)
+            Vector2 spawnPos = EnemySpawnController.I.SpawnArea.GetRandomPositionWithMargin(data.SpawnMargin);
             Debug.Log($"Spawning Chain Voltex effect at {spawnPos}");
             // エフェクトの生成と初期化
             Effect effect = Instantiate(effectPrefab);
