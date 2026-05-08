@@ -2,7 +2,6 @@ using UnityEngine;
 
 public interface ICircleTargetable {
     LayerMask TargetLayer { get; }
-    Vector2 Center { get; }
     float Radius { get; }
 }
 

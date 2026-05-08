@@ -4,13 +4,11 @@ using UnityEngine;
 public class Data : SkillBaseSO, ICircleTargetable, IDurationable, IPowerable
 {
     [SerializeField] LayerMask targetLayer;
-    [SerializeField] Vector2 center;
     [SerializeField] float radius;
     [SerializeField] float duration;
     [SerializeField] float power;       // 吸い寄せる力
 
     public LayerMask TargetLayer => targetLayer;
-    public Vector2 Center => center;
     public float Radius => radius;
 
     public float Duration => duration;

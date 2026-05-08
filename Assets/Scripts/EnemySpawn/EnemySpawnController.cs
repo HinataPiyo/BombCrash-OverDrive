@@ -25,6 +25,11 @@ public class EnemySpawnController : MonoBehaviour
             minX = offsetX - x; maxX = offsetX + x;
             minY = offsetY - y; maxY = offsetY + y;
         }
+
+        public Vector2 GetRandomPosition()
+        {
+            return new Vector2(Random.Range(minX, maxX), Random.Range(minY, maxY));
+        }
     }
 
     List<EnemyController> spawnedEnemies = new List<EnemyController>();
@@ -85,7 +90,7 @@ public class EnemySpawnController : MonoBehaviour
     /// </summary>
     void SpawnEnemy(EnemyType type = EnemyType.Normal)
     {
-        Vector2 spawnPos = new Vector2(Random.Range(SpawnArea.minX, SpawnArea.maxX), Random.Range(SpawnArea.minY, SpawnArea.maxY));
+        Vector2 spawnPos = SpawnArea.GetRandomPosition();
         EnemyDataSO.CopyData data = new EnemyDataSO.CopyData(spawnSchedule.GetEnemyData(addedEnemyCount, type));
         data.durability = spawnSchedule.GetIncrementedDurability(data.durability, ElapsedTime);     // 経過時間に応じて耐久力を増加させる
 

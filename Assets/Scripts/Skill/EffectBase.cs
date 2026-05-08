@@ -1,8 +1,10 @@
-using Unity.IO.LowLevel.Unsafe;
-using UnityEngine;
-
-public class EffectBase : MonoBehaviour
+namespace Skill
 {
-    protected virtual void Activate() { }
-    protected virtual void Deactivate() { }
+    using UnityEngine;
+
+    public class EffectBase : MonoBehaviour
+    {
+        protected virtual void Activate() { }
+        protected virtual void Deactivate() { }
+    }
 }

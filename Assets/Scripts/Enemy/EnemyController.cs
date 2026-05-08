@@ -5,7 +5,7 @@ using UnityEngine;
 using UnityEngine.Rendering;
 
 [RequireComponent(typeof(DamageHandler))]
-public class EnemyController : MonoBehaviour
+public class EnemyController : MonoBehaviour, IPlayerAffectable
 {
     [Header("ダメージの受け取り担当"), SerializeField] DamageHandler damageHandler;
     [Header("時間を表示するテキスト"), SerializeField] TextMeshPro durationText;
@@ -18,6 +18,11 @@ public class EnemyController : MonoBehaviour
     List<IEnemyModule> modules = new List<IEnemyModule>();
     public float ElapsedTime { get; private set; } = 0f;
     public bool IsTimeUp { get; private set; } = false;
+
+    // 敵がプレイヤーから影響を受けているかのフラグとセッター ---
+    public bool IsAffectedByPlayer { get; private set; } = false;
+    public void SetAffectedByPlayer(bool affected) => IsAffectedByPlayer = affected;
+    // ---
 
     public void Initialize(EnemyDataSO.CopyData _data, int sortingOrder)
     {
@@ -50,7 +55,10 @@ public class EnemyController : MonoBehaviour
     {
         ElapsedTime -= deltaTime;
         DurationText(ElapsedTime);
-        modules.ForEach(m => m.mUpdate(deltaTime));
+
+        // プレイヤーから影響を受けていないときだけモジュールの更新を行う
+        if(!IsAffectedByPlayer)
+            modules.ForEach(m => m.mUpdate(deltaTime));
 
         if(ElapsedTime <= 0)
         {

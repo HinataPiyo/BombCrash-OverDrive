@@ -5,5 +5,13 @@ public interface IEnemyModule
     void Initialize(EnemyDataSO.CopyData data, float moveSpeed);
     void mUpdate(float deltaTime);
     void SetEnabled(bool enabled);
+}
 
+/// <summary>
+/// 敵がプレイヤーから影響を受けているかを確認するためのインターフェース
+/// </summary>
+public interface IPlayerAffectable
+{
+    bool IsAffectedByPlayer { get; }
+    void SetAffectedByPlayer(bool affected);
 }

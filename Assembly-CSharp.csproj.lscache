@@ -91,7 +91,8 @@ Assets/Scripts/
   Logic.cs
  Skill/
   EffectBase.cs
-  SkillBase.cs
+  LogicBase.cs
+  SkillHandler.cs
  UIToolkit/
   BattleUIManager.cs
   SkillSelect/SkillSelectCard.cs

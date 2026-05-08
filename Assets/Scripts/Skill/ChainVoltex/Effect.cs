@@ -5,14 +5,16 @@ namespace Skill.ChainVoltex
     public class Effect : EffectBase, ICircleDamageable
     {
         Data m_data;
-
         bool isActivate = false;
         Collider2D[] m_targets;
         float elapsedTime = 0f;
 
-        public void Initialize(Data data)
+        public Vector2 CenterPosition { get; private set;}
+
+        public void Initialize(Data data, Vector2 center)
         {
             m_data = data;
+            CenterPosition = center;
             Activate();
         }
 
@@ -31,7 +33,9 @@ namespace Skill.ChainVoltex
                 foreach (Collider2D target in m_targets)
                 {
                     // 吸い寄せる処理
-                    target.transform.position = Vector2.MoveTowards(target.transform.position, m_data.Center, 0.1f);
+                    // DataのPowerに従って吸い寄せる強さを調整する
+                    target.transform.position = Vector2.MoveTowards(target.transform.position, CenterPosition, m_data.Power * Time.deltaTime);
+                    target.GetComponent<IPlayerAffectable>().SetAffectedByPlayer(true);   // 対象がプレイヤーに影響を受ける場合はフラグを立てる
                 }
             }
         }
@@ -41,11 +45,17 @@ namespace Skill.ChainVoltex
             return null;
         }
 
+        /// <summary>
+        /// 中心点を基準とした円形の範囲内にある全てのCollider2Dを取得する
+        /// </summary>
         public Collider2D[] GetCircleAllColliders()
         {
-            return Physics2D.OverlapCircleAll(m_data.Center, m_data.Radius, m_data.TargetLayer);
+            return Physics2D.OverlapCircleAll(CenterPosition, m_data.Radius, m_data.TargetLayer);
         }
 
+        /// <summary>
+        /// エフェクトのアクティブ化処理
+        /// </summary>
         protected override void Activate()
         {
             Collider2D[] targets = GetCircleAllColliders();
@@ -53,10 +63,28 @@ namespace Skill.ChainVoltex
             m_targets = targets;
         }
 
+        /// <summary>
+        /// エフェクトの非アクティブ化処理
+        /// 対象への影響を解除し、エフェクトオブジェクトを破壊する
+        /// </summary>
         protected override void Deactivate()
         {
+            // 対象のプレイヤーへの影響を解除
+            // 敵が途中で破壊された場合など、m_targetsがnullの可能性があるため、nullチェックを行う
+            foreach (var target in m_targets) target?.GetComponent<IPlayerAffectable>().SetAffectedByPlayer(false);
+
             isActivate = false;
             m_targets = null;
+            Destroy(gameObject);     // エフェクトオブジェクトを破壊する
+        }
+
+        void OnDrawGizmos()
+        {
+            if(m_data != null)
+            {
+                Gizmos.color = Color.red;
+                Gizmos.DrawWireSphere(CenterPosition, m_data.Radius);
+            }
         }
     }
 }
