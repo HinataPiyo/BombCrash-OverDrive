@@ -1,12 +1,13 @@
 namespace Skill.ChainVoltex
 {
+    using System.Collections.Generic;
     using UnityEngine;
 
     public class Effect : EffectBase, ICircleDamageable, ISAdjustScaleable
     {
         Data m_data;
         bool isActivate = false;
-        Collider2D[] m_targets;
+        List<Collider2D> m_targets = new List<Collider2D>();
         float elapsedTime = 0f;
 
         public Vector2 CenterPosition { get; private set;}
@@ -33,15 +34,25 @@ namespace Skill.ChainVoltex
             elapsedTime += Time.deltaTime;
             if(elapsedTime >= m_data.Duration)
             {
-                Deactivate();       // 一定時間経過で非アクティブ化
+                if(isActivate) Deactivate();       // 一定時間経過で非アクティブ化
                 return;
             }
 
             // アクティブな間、対象を吸い寄せる
+            // もしAcrive中に他の敵が範囲内に入ってきた場合も吸い寄せる対象に加える
             if(isActivate)
             {
-                foreach (Collider2D target in m_targets)
+                Collider2D[] currentTargets = GetCircleAllColliders();
+                // 新たに範囲内に入った対象をm_targetsに追加
+                foreach (var target in currentTargets)
                 {
+                    if(target == null) continue;   // 破壊された敵がnullになる可能性があるため、nullチェックを行う
+                    if(!m_targets.Contains(target)) m_targets.Add(target);
+                }
+
+                foreach (var target in m_targets)
+                {
+                    if(target == null) continue;   // 破壊された敵がnullになる可能性があるため、nullチェックを行う
                     // 吸い寄せる処理
                     // DataのPowerに従って吸い寄せる強さを調整する
                     target.transform.position = Vector2.MoveTowards(target.transform.position, CenterPosition, m_data.Power * Time.deltaTime);
@@ -68,9 +79,7 @@ namespace Skill.ChainVoltex
         /// </summary>
         protected override void Activate()
         {
-            Collider2D[] targets = GetCircleAllColliders();
             isActivate = true;
-            m_targets = targets;
         }
 
         /// <summary>
@@ -80,12 +89,13 @@ namespace Skill.ChainVoltex
         protected override void Deactivate()
         {
             // 対象のプレイヤーへの影響を解除
-            // 敵が途中で破壊された場合など、m_targetsがnullの可能性があるため、nullチェックを行う
-            if(m_targets != null)
-                foreach (var target in m_targets) target?.GetComponent<IPlayerAffectable>().SetAffectedByPlayer(false);
+            foreach (var target in m_targets)
+            {
+                if(target == null) continue;   // 破壊された敵がnullになる可能性があるため、nullチェックを行う
+                target.GetComponent<IPlayerAffectable>().SetAffectedByPlayer(false);
+            }
 
             isActivate = false;
-            m_targets = null;
             base_Anim.SetTrigger("Close");
         }
 
