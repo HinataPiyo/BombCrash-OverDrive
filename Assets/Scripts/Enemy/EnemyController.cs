@@ -18,6 +18,7 @@ public class EnemyController : MonoBehaviour, IPlayerAffectable
     List<IEnemyModule> modules = new List<IEnemyModule>();
     public float ElapsedTime { get; private set; } = 0f;
     public bool IsTimeUp { get; private set; } = false;
+    public float Durability => data.durability;   // 耐久値を外部から参照できるようにするプロパティ
 
     // 敵がプレイヤーから影響を受けているかのフラグとセッター ---
     public bool IsAffectedByPlayer { get; private set; } = false;

@@ -20,7 +20,7 @@ namespace Skill
         void Start()
         {
             // テスト: 本来はUIでスキルを選択する
-            AcquireSkill(SkillType.ChainVoltex);
+            AcquireSkill(SkillType.DeadlineSniper);
         }
 
         /// <summary>
@@ -47,7 +47,7 @@ namespace Skill
             // クールダウン終了後スキルを自動で発動する処理
             foreach(var kvp in ownedSkills) kvp.Value.UpdateCooldown();
 
-            if(Input.GetKeyDown(KeyCode.Alpha1)) AcquireSkill(SkillType.ChainVoltex);
+            if(Input.GetKeyDown(KeyCode.Alpha1)) AcquireSkill(SkillType.DeadlineSniper);
         }
     }
 

@@ -44,8 +44,14 @@ TagManager:
   - name: Default
     uniqueID: 0
     locked: 0
+  - name: BackEffect
+    uniqueID: 3668056029
+    locked: 0
   - name: Enemy
     uniqueID: 118501879
+    locked: 0
+  - name: FrontEffect
+    uniqueID: 350030193
     locked: 0
   - name: Bomb
     uniqueID: 4095420011

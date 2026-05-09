@@ -67,5 +67,18 @@
         "*.sln": "*.csproj",
         "*.slnx": "*.csproj"
     },
-    "dotnet.defaultSolution": "BombCrash-OverDrive.slnx"
+    "dotnet.defaultSolution": "BombCrash-OverDrive.slnx",
+    "background.fullscreen": {
+        // `images` supports online and local images, as well as folders.
+        "images": [
+        "C:/Users/tairo/VSCode_Background/Hiyoko_Sleep.png"
+        ],
+        "opacity": 0.05,
+        "size": "cover",
+        "position": "center",
+        "interval": 0,
+        "random": false
+    },
+    "background.sidebar": {},
+    "background.panel": {}
 }

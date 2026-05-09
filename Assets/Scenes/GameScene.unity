@@ -1279,6 +1279,52 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &724979911
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 724979912}
+  - component: {fileID: 724979913}
+  m_Layer: 0
+  m_Name: DeadlineSniper_Logic
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &724979912
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 724979911}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 834119375}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &724979913
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 724979911}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1f54e6d9bedbf1e4296164a6467ce7a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Skill.DeadlineSniper.Logic
+  effectPrefab: {fileID: -2586879787288757710, guid: 72fdf7c4dc68b1147a5b4165eca90bf9, type: 3}
+  data: {fileID: 11400000, guid: 8e13ee1b229ea5c4dae0bd3fd5258de9, type: 2}
 --- !u!1 &747321779
 GameObject:
   m_ObjectHideFlags: 0
@@ -1356,6 +1402,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 2128757759}
+  - {fileID: 724979912}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &834119376
@@ -1373,6 +1420,7 @@ MonoBehaviour:
   otomo: {fileID: 563669650}
   skillLogic:
   - {fileID: 2128757760}
+  - {fileID: 724979913}
 --- !u!1 &948145337
 GameObject:
   m_ObjectHideFlags: 0
@@ -2154,7 +2202,7 @@ GameObject:
   - component: {fileID: 2128757759}
   - component: {fileID: 2128757760}
   m_Layer: 0
-  m_Name: ChainVoltex_Logic
+  m_Name: GravityNova_Logic
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

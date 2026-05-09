@@ -8,7 +8,7 @@ public interface ISkillTypeable {
     SkillType SkillType { get; }
 }
 
-public enum SkillType { ChainVoltex, }
+public enum SkillType { ChainVoltex, DeadlineSniper }
 public abstract class SkillBaseSO : ScriptableObject, ISkillTypeable
 {
     public static readonly int MaxLevel = 5;
@@ -27,7 +27,7 @@ public abstract class SkillBaseSO : ScriptableObject, ISkillTypeable
 public class SkillInterfaceBase
 {
     public int Level { get; private set; } = 0;
-    public void SetLevel(int level)    {
+    public void SetLevel(int level) {
         Level = level;
     }
 }

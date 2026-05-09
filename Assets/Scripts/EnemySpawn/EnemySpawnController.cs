@@ -55,10 +55,10 @@ public class EnemySpawnController : MonoBehaviour
     void Start()
     {
         // test
-        // for(int i = 0; i < 50; i++)
-        // {
-        //     SpawnEnemy();
-        // }
+        for(int i = 0; i < 50; i++)
+        {
+            SpawnEnemy();
+        }
     }
 
     void Update()
@@ -110,5 +110,24 @@ public class EnemySpawnController : MonoBehaviour
         EnemyController ctrl = obj.GetComponent<EnemyController>();
         ctrl.Initialize(data, spawnedEnemies.Count); // ソートオーダーは生成順にする
         spawnedEnemies.Add(ctrl);
+    }
+
+    /// <summary>
+    /// 耐久力の低い敵を指定した数だけ取得する
+    /// </summary>
+    /// <param name="getEnemyAmount">取得したい敵の数</param>
+    /// <returns></returns>
+    public List<EnemyController> GetLowerDurabilityEnemies(int getEnemyAmount)
+    {
+        List<EnemyController> lowerDurabilityEnemies = new List<EnemyController>();
+        // 耐久力の低い順に敵をソートする
+        spawnedEnemies.Sort((a, b) => a.Durability.CompareTo(b.Durability));
+        // ソートされたリストから指定された数だけ耐久力の低い敵を取得する
+        // Mathf.Minの使用方法：取得したい敵の数とスポーンされている敵の数を比較して、少ない方を上限としてループする
+        for(int i = 0; i < Mathf.Min(getEnemyAmount, spawnedEnemies.Count); i++)
+        {
+            lowerDurabilityEnemies.Add(spawnedEnemies[i]);
+        }
+        return lowerDurabilityEnemies;
     }
 }

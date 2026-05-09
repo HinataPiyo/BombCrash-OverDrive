@@ -76,6 +76,7 @@ Assets/Scripts/
    ICircleTargetable.cs
    IDurationable.cs
    IExplosionable.cs
+   IMultiable.cs
    IPowerable.cs
  Player/
   BombThrow.cs
@@ -90,13 +91,14 @@ Assets/Scripts/
   PlayerDataSO.cs
   SkillBaseSO.cs
   SpawnScheduleSO.cs
- Skill/ChainVoltex/
-  Data.cs
-  Effect.cs
-  Logic.cs
-  SubEffect.cs
  Skill/
+  DeadlineSniper/Data.cs
   EffectBase.cs
+  GravityNova/
+   Data.cs
+   Effect.cs
+   Logic.cs
+   SubEffect.cs
   LogicBase.cs
   SkillHandler.cs
  UIToolkit/
