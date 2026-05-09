@@ -24,5 +24,10 @@ namespace Skill.Constants
         public float ModifiedStrength() {
             return Strength * (1f + StrengthGrowthRate * Level);
         }
+
+        public int ModifiedDetonateCount() {
+            if(Level < SkillBaseSO.MaxLevel) return 1;
+            return DetonateCount;
+        }
     }
 }

@@ -33,8 +33,22 @@ public class Data : SkillBaseSO, ICircleTargetable, IDurationable, IPowerable, I
 
     public float SpawnMargin => base_SpawnMargin;
 
-    public override string GetDescription()
+    public override string GetDescription(int skillLevel)
     {
-        return "敵を吸い寄せ、破壊時に周囲を巻き込む連鎖爆発を起こす。";
+        switch(skillLevel)
+        {
+            case 0:
+                return $"ランダムな位置に極小規模な渦を発生させ敵を引き寄せる。渦が消滅後に極小爆発を起こす。";
+            case 1:
+                return $"ランダムな位置に小規模な渦を発生させ敵を引き寄せる。渦が消滅後に小爆発を起こす。";
+            case 2:
+                return $"ランダムな位置に中規模な渦を発生させ敵を引き寄せる。渦が消滅後に中爆発を起こす。";
+            case 3:
+                return $"ランダムな位置に大規模な渦を発生させ敵を引き寄せる。渦が消滅後に大爆発を起こす。";
+            case 4:
+                return $"ランダムな位置に大規模な渦を発生させ敵を引き寄せる。渦が消滅後に数回大爆発起こす。";
+            default:
+                return null;
+        }
     }
 }

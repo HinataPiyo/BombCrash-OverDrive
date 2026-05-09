@@ -17,7 +17,7 @@ public abstract class SkillBaseSO : ScriptableObject, ISkillTypeable
     public float cooldown;
     public abstract SkillType SkillType { get; }
     public abstract void SetUp(int skillLevel = 0);
-    public abstract string GetDescription();
+    public abstract string GetDescription(int skillLevel);
 }
 
 /// <summary>

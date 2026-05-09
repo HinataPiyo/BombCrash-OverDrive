@@ -25,13 +25,16 @@ namespace Skill.ChainVoltex
             {
                 Detonate();
                 elapsedTime = 0f;   // 爆発の遅延時間ごとに爆発させるため、経過時間をリセット
-                if(detonateCount >= m_data.Explosion.DetonateCount)
+                if(detonateCount >= m_data.Explosion.ModifiedDetonateCount())
                 {
                     Destroy(gameObject);   // 一定回数爆発させたらオブジェクトを破壊
                 }
             }
         }
 
+        /// <summary>
+        /// 爆発させる処理
+        /// </summary>
         void Detonate()
         {
             detonateCount++;
