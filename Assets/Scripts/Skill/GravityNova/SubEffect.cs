@@ -40,6 +40,7 @@ namespace Skill.GravityNova
             detonateCount++;
             Bomb.ExplosionEffect explosion = Instantiate(m_data.Explosion.Prefab, CenterPosition, Quaternion.identity);
             explosion.Initialize(m_data.Explosion.ModifiedRadius(), m_data.Explosion.ModifiedStrength());
+            CameraShake.I.Shake(0.1f, 0.5f);
         }
     }
 }
