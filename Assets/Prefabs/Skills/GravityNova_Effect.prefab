@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 8289391771826534183}
   - component: {fileID: 2129527268777159655}
   m_Layer: 0
-  m_Name: ChainVoltex_Effect
+  m_Name: GravityNova_Effect
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

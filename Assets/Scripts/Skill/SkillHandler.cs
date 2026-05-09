@@ -1,7 +1,7 @@
 namespace Skill
 {
     using System.Collections.Generic;
-    using Skill.ChainVoltex;
+    using Skill.GravityNova;
     using UnityEngine;
 
     public class SkillHandler : MonoBehaviour

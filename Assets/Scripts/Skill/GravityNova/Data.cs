@@ -1,7 +1,7 @@
 using UnityEngine;
 using Skill.Constants;
 
-[CreateAssetMenu(fileName = "ChainVoltex", menuName = "SkillData/ChainVoltex")]
+[CreateAssetMenu(fileName = "GravityNova", menuName = "SkillData/GravityNova")]
 public class Data : SkillBaseSO, ICircleTargetable, IDurationable, IPowerable, IEffectSpawnMarginable, IExplosionable
 {
     // ベースとなる値

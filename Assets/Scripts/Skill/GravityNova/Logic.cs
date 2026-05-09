@@ -1,4 +1,4 @@
-namespace Skill.ChainVoltex
+namespace Skill.GravityNova
 {
     using UnityEngine;
     

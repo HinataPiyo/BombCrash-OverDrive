@@ -1,5 +1,5 @@
 using UnityEngine;
-namespace Skill.ChainVoltex
+namespace Skill.GravityNova
 {
     /// <summary>
     /// GameObject_Prefabにアタッチ
