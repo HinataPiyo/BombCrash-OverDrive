@@ -50,6 +50,8 @@ public class EnemySpawnController : MonoBehaviour
     {
         if(I == null) I = this;
         SpawnArea = new Area(enemySpawnArea);
+        // !テスト用に経過時間を進めておく（これにより開始直後から敵がスポーンする）
+        ElapsedTime = 200f;
     }
 
     void Start()

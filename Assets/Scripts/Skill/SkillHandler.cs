@@ -1,7 +1,6 @@
 namespace Skill
 {
     using System.Collections.Generic;
-    using Skill.GravityNova;
     using UnityEngine;
 
     public class SkillHandler : MonoBehaviour
@@ -20,6 +19,7 @@ namespace Skill
         void Start()
         {
             // テスト: 本来はUIでスキルを選択する
+            AcquireSkill(SkillType.ChainVoltex);
             AcquireSkill(SkillType.DeadlineSniper);
         }
 
@@ -47,7 +47,11 @@ namespace Skill
             // クールダウン終了後スキルを自動で発動する処理
             foreach(var kvp in ownedSkills) kvp.Value.UpdateCooldown();
 
-            if(Input.GetKeyDown(KeyCode.Alpha1)) AcquireSkill(SkillType.DeadlineSniper);
+            if(Input.GetKeyDown(KeyCode.Alpha1)) 
+            {
+                AcquireSkill(SkillType.ChainVoltex);
+                AcquireSkill(SkillType.DeadlineSniper);
+            }
         }
     }
 
