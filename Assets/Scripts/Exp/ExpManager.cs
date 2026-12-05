@@ -46,6 +46,7 @@ public class ExpManager : MonoBehaviour
     public void Initialize(UpgradeCalculator _upgrader)
     {
         upgrader = _upgrader;
+        Debug.Log("Current level: " + upgrader.CurrentLevel);
     }
 
     void Awake()
@@ -57,7 +58,6 @@ public class ExpManager : MonoBehaviour
     {
         // テスト: 経験値を大量に追加してレベルアップを確認 
         for(int i = 0; i < 100; i++) AddExp(ExpType.Epic);
-        Debug.Log("Current level: " + upgrader.CurrentLevel);
     }
 
     void Update()

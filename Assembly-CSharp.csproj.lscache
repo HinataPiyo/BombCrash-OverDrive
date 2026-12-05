@@ -18,6 +18,7 @@ AssemblyName=Assembly-CSharp
 BaseIntermediateOutputPath=Temp/obj/Assembly-CSharp/
 BaseOutputPath=bin/
 DebugSymbols=true
+EnableHotReloadInRuntimeConfigDevFile=true
 HotReloadBrowserToolsEnabled=false
 IntermediateOutputPath=Temp/obj/Assembly-CSharp/
 MaxSupportedLangVersion=8.0
@@ -38,7 +39,7 @@ TemporaryDependencyNodeTargetIdentifier=netstandard2.1
 /fullpaths
 /nostdlib+
 /errorreport:prompt
-/define:UNITY_6000_6_11;UNITY_6000_6;UNITY_6000;UNITY_5_3_OR_NEWER;UNITY_5_4_OR_NEWER;UNITY_5_5_OR_NEWER;UNITY_5_6_OR_NEWER;UNITY_2017_1_OR_NEWER;UNITY_2017_2_OR_NEWER;UNITY_2017_3_OR_NEWER;UNITY_2017_4_OR_NEWER;UNITY_2018_1_OR_NEWER;UNITY_2018_2_OR_NEWER;UNITY_2018_3_OR_NEWER;UNITY_2018_4_OR_NEWER;UNITY_2019_1_OR_NEWER;UNITY_2019_2_OR_NEWER;UNITY_2019_3_OR_NEWER;UNITY_2019_4_OR_NEWER;UNITY_2020_1_OR_NEWER;UNITY_2020_2_OR_NEWER;UNITY_2020_3_OR_NEWER;UNITY_2021_1_OR_NEWER;UNITY_2021_2_OR_NEWER;UNITY_2021_3_OR_NEWER;UNITY_2022_1_OR_NEWER;UNITY_2022_2_OR_NEWER;UNITY_2022_3_OR_NEWER;UNITY_2023_1_OR_NEWER;UNITY_2023_2_OR_NEWER;UNITY_2023_3_OR_NEWER;UNITY_6000_0_OR_NEWER;UNITY_6000_1_OR_NEWER;UNITY_6000_2_OR_NEWER;UNITY_6000_3_OR_NEWER;UNITY_6000_4_OR_NEWER;UNITY_6000_5_OR_NEWER;UNITY_6000_6_OR_NEWER;PLATFORM_ARCH_64;UNITY_64;UNITY_INCLUDE_TESTS;UNITY_ENABLE_CLOUD_SERVICES_ENGINE_DIAGNOSTICS_MANAGED;ENABLE_AR;ENABLE_AUDIO;ENABLE_AUDIO_SCRIPTABLE_PIPELINE;ENABLE_BURST;ENABLE_CACHING;ENABLE_CLOTH;ENABLE_EVENT_QUEUE;ENABLE_MICROPHONE;ENABLE_MULTIPLE_DISPLAYS;ENABLE_PHYSICS;ENABLE_TEXTURE_STREAMING;ENABLE_VIRTUALTEXTURING;ENABLE_LZMA;ENABLE_UNITYEVENTS;ENABLE_VR;ENABLE_WEBCAM;ENABLE_UNITYWEBREQUEST;ENABLE_WWW;ENABLE_CLOUD_SERVICES;ENABLE_CLOUD_SERVICES_ADS;ENABLE_CLOUD_SERVICES_USE_WEBREQUEST;ENABLE_UNITY_CONSENT;ENABLE_UNITY_CLOUD_IDENTIFIERS;ENABLE_CLOUD_SERVICES_CRASH_REPORTING;ENABLE_CLOUD_SERVICES_NATIVE_CRASH_REPORTING;ENABLE_CLOUD_SERVICES_PURCHASING;ENABLE_CLOUD_SERVICES_ANALYTICS;ENABLE_CLOUD_SERVICES_BUILD;ENABLE_EDITOR_GAME_SERVICES;ENABLE_UNITY_GAME_SERVICES_ANALYTICS_SUPPORT;ENABLE_CLOUD_LICENSE;ENABLE_EDITOR_HUB_LICENSE;ENABLE_WEBSOCKET_CLIENT;ENABLE_GENERATE_NATIVE_PLUGINS_FOR_ASSEMBLIES_API;ENABLE_DIRECTOR_AUDIO;ENABLE_DIRECTOR_TEXTURE;ENABLE_MANAGED_JOBS;ENABLE_MANAGED_TRANSFORM_JOBS;ENABLE_MANAGED_ANIMATION_JOBS;ENABLE_MANAGED_AUDIO_JOBS;ENABLE_MANAGED_UNITYTLS;INCLUDE_DYNAMIC_GI;ENABLE_SCRIPTING_GC_WBARRIERS;PLATFORM_SUPPORTS_MONO;RENDER_SOFTWARE_CURSOR;ENABLE_MARSHALLING_TESTS;ENABLE_VIDEO;ENABLE_NAVIGATION_OFFMESHLINK_TO_NAVMESHLINK;ENABLE_ACCELERATOR_CLIENT_DEBUGGING;ENABLE_ACCESSIBILITY_SCREEN_READER;TEXTCORE_1_0_OR_NEWER;EDITOR_ONLY_NAVMESH_BUILDER_DEPRECATED;INCLUDE_UNIFIED_RAYTRACING_COMPUTE_BACKEND;INCLUDE_UNIFIED_RAYTRACING_HARDWARE_BACKEND;PLATFORM_STANDALONE_WIN;PLATFORM_STANDALONE;UNITY_STANDALONE_WIN;UNITY_STANDALONE;ENABLE_RUNTIME_GI;ENABLE_MOVIES;ENABLE_NETWORK;ENABLE_NVIDIA;ENABLE_AMD;ENABLE_CRUNCH_TEXTURE_COMPRESSION;ENABLE_CLOUD_SERVICES_ENGINE_DIAGNOSTICS;ENABLE_OUT_OF_PROCESS_CRASH_HANDLER;ENABLE_CLUSTER_SYNC;ENABLE_CLUSTERINPUT;PLATFORM_UPDATES_TIME_OUTSIDE_OF_PLAYER_LOOP;GFXDEVICE_WAITFOREVENT_MESSAGEPUMP;PLATFORM_USES_EXPLICIT_MEMORY_MANAGER_INITIALIZER;PLATFORM_SUPPORTS_WAIT_FOR_PRESENTATION;PLATFORM_SUPPORTS_SPLIT_GRAPHICS_JOBS;UNITY_SUPPORTS_GRAPHICS_API_VALIDATION;PLATFORM_USES_VULKAN_OLD_SWAPCHAIN;USE_READ_ASYNC_MANAGED_API;ENABLE_MONO;NET_STANDARD_2_0;NET_STANDARD;NET_STANDARD_2_1;NETSTANDARD;NETSTANDARD2_1;ENABLE_PROFILER;UNITY_INCLUDE_INSTRUMENTATION;DEBUG;TRACE;UNITY_ASSERTIONS;UNITY_ENABLE_CHECKS;UNITY_EDITOR;UNITY_EDITOR_64;UNITY_EDITOR_WIN;ENABLE_UNITY_COLLECTIONS_CHECKS;ENABLE_BURST_AOT;UNITY_TEAM_LICENSE;ENABLE_CUSTOM_RENDER_TEXTURE;ENABLE_DIRECTOR;ENABLE_LOCALIZATION;ENABLE_SPRITES;ENABLE_TERRAIN;ENABLE_TILEMAP;ENABLE_TIMELINE;ENABLE_INPUT_SYSTEM;ENABLE_LEGACY_INPUT_MANAGER;TEXTCORE_FONT_ENGINE_1_5_OR_NEWER;TEXTCORE_TEXT_ENGINE_1_5_OR_NEWER;TEXTCORE_FONT_ENGINE_1_6_OR_NEWER;CSHARP_7_OR_LATER;CSHARP_7_3_OR_NEWER;DEBUG;NETSTANDARD;NETSTANDARD2_1;NETSTANDARD1_0_OR_GREATER;NETSTANDARD1_1_OR_GREATER;NETSTANDARD1_2_OR_GREATER;NETSTANDARD1_3_OR_GREATER;NETSTANDARD1_4_OR_GREATER;NETSTANDARD1_5_OR_GREATER;NETSTANDARD1_6_OR_GREATER;NETSTANDARD2_0_OR_GREATER;NETSTANDARD2_1_OR_GREATER
+/define:UNITY_6000_6_11;UNITY_6000_6;UNITY_6000;UNITY_5_3_OR_NEWER;UNITY_5_4_OR_NEWER;UNITY_5_5_OR_NEWER;UNITY_5_6_OR_NEWER;UNITY_2017_1_OR_NEWER;UNITY_2017_2_OR_NEWER;UNITY_2017_3_OR_NEWER;UNITY_2017_4_OR_NEWER;UNITY_2018_1_OR_NEWER;UNITY_2018_2_OR_NEWER;UNITY_2018_3_OR_NEWER;UNITY_2018_4_OR_NEWER;UNITY_2019_1_OR_NEWER;UNITY_2019_2_OR_NEWER;UNITY_2019_3_OR_NEWER;UNITY_2019_4_OR_NEWER;UNITY_2020_1_OR_NEWER;UNITY_2020_2_OR_NEWER;UNITY_2020_3_OR_NEWER;UNITY_2021_1_OR_NEWER;UNITY_2021_2_OR_NEWER;UNITY_2021_3_OR_NEWER;UNITY_2022_1_OR_NEWER;UNITY_2022_2_OR_NEWER;UNITY_2022_3_OR_NEWER;UNITY_2023_1_OR_NEWER;UNITY_2023_2_OR_NEWER;UNITY_2023_3_OR_NEWER;UNITY_6000_0_OR_NEWER;UNITY_6000_1_OR_NEWER;UNITY_6000_2_OR_NEWER;UNITY_6000_3_OR_NEWER;UNITY_6000_4_OR_NEWER;UNITY_6000_5_OR_NEWER;UNITY_6000_6_OR_NEWER;PLATFORM_ARCH_64;UNITY_64;UNITY_INCLUDE_TESTS;UNITY_ENABLE_CLOUD_SERVICES_ENGINE_DIAGNOSTICS_MANAGED;ENABLE_AR;ENABLE_AUDIO;ENABLE_AUDIO_SCRIPTABLE_PIPELINE;ENABLE_BURST;ENABLE_CACHING;ENABLE_CLOTH;ENABLE_EVENT_QUEUE;ENABLE_MICROPHONE;ENABLE_MULTIPLE_DISPLAYS;ENABLE_PHYSICS;ENABLE_TEXTURE_STREAMING;ENABLE_VIRTUALTEXTURING;ENABLE_LZMA;ENABLE_UNITYEVENTS;ENABLE_VR;ENABLE_WEBCAM;ENABLE_UNITYWEBREQUEST;ENABLE_WWW;ENABLE_CLOUD_SERVICES;ENABLE_CLOUD_SERVICES_ADS;ENABLE_CLOUD_SERVICES_USE_WEBREQUEST;ENABLE_UNITY_CONSENT;ENABLE_UNITY_CLOUD_IDENTIFIERS;ENABLE_CLOUD_SERVICES_CRASH_REPORTING;ENABLE_CLOUD_SERVICES_NATIVE_CRASH_REPORTING;ENABLE_CLOUD_SERVICES_PURCHASING;ENABLE_CLOUD_SERVICES_ANALYTICS;ENABLE_CLOUD_SERVICES_BUILD;ENABLE_EDITOR_GAME_SERVICES;ENABLE_UNITY_GAME_SERVICES_ANALYTICS_SUPPORT;ENABLE_CLOUD_LICENSE;ENABLE_EDITOR_HUB_LICENSE;ENABLE_WEBSOCKET_CLIENT;ENABLE_GENERATE_NATIVE_PLUGINS_FOR_ASSEMBLIES_API;ENABLE_DIRECTOR_AUDIO;ENABLE_DIRECTOR_TEXTURE;ENABLE_MANAGED_JOBS;ENABLE_MANAGED_TRANSFORM_JOBS;ENABLE_MANAGED_ANIMATION_JOBS;ENABLE_MANAGED_AUDIO_JOBS;ENABLE_MANAGED_UNITYTLS;INCLUDE_DYNAMIC_GI;ENABLE_SCRIPTING_GC_WBARRIERS;PLATFORM_SUPPORTS_MONO;RENDER_SOFTWARE_CURSOR;ENABLE_MARSHALLING_TESTS;ENABLE_VIDEO;ENABLE_NAVIGATION_OFFMESHLINK_TO_NAVMESHLINK;ENABLE_ACCELERATOR_CLIENT_DEBUGGING;ENABLE_ACCESSIBILITY_SCREEN_READER;TEXTCORE_1_0_OR_NEWER;EDITOR_ONLY_NAVMESH_BUILDER_DEPRECATED;INCLUDE_UNIFIED_RAYTRACING_COMPUTE_BACKEND;INCLUDE_UNIFIED_RAYTRACING_HARDWARE_BACKEND;PLATFORM_STANDALONE_WIN;PLATFORM_STANDALONE;UNITY_STANDALONE_WIN;UNITY_STANDALONE;ENABLE_RUNTIME_GI;ENABLE_MOVIES;ENABLE_NETWORK;ENABLE_NVIDIA;ENABLE_AMD;ENABLE_CRUNCH_TEXTURE_COMPRESSION;ENABLE_CLOUD_SERVICES_ENGINE_DIAGNOSTICS;ENABLE_OUT_OF_PROCESS_CRASH_HANDLER;ENABLE_CLUSTER_SYNC;ENABLE_CLUSTERINPUT;PLATFORM_UPDATES_TIME_OUTSIDE_OF_PLAYER_LOOP;GFXDEVICE_WAITFOREVENT_MESSAGEPUMP;PLATFORM_USES_EXPLICIT_MEMORY_MANAGER_INITIALIZER;PLATFORM_SUPPORTS_WAIT_FOR_PRESENTATION;PLATFORM_SUPPORTS_SPLIT_GRAPHICS_JOBS;UNITY_SUPPORTS_GRAPHICS_API_VALIDATION;PLATFORM_USES_VULKAN_OLD_SWAPCHAIN;USE_READ_ASYNC_MANAGED_API;ENABLE_MONO;NET_STANDARD_2_0;NET_STANDARD;NET_STANDARD_2_1;NETSTANDARD;NETSTANDARD2_1;ENABLE_PROFILER;UNITY_INCLUDE_INSTRUMENTATION;DEBUG;TRACE;UNITY_ASSERTIONS;UNITY_ENABLE_CHECKS;UNITY_EDITOR;UNITY_EDITOR_64;UNITY_EDITOR_WIN;ENABLE_UNITY_COLLECTIONS_CHECKS;ENABLE_BURST_AOT;UNITY_TEAM_LICENSE;ENABLE_CUSTOM_RENDER_TEXTURE;ENABLE_DIRECTOR;ENABLE_LOCALIZATION;ENABLE_SPRITES;ENABLE_TERRAIN;ENABLE_TILEMAP;ENABLE_TIMELINE;ENABLE_INPUT_SYSTEM;TEXTCORE_FONT_ENGINE_1_5_OR_NEWER;TEXTCORE_TEXT_ENGINE_1_5_OR_NEWER;TEXTCORE_FONT_ENGINE_1_6_OR_NEWER;CSHARP_7_OR_LATER;CSHARP_7_3_OR_NEWER;DEBUG;NETSTANDARD;NETSTANDARD2_1;NETSTANDARD1_0_OR_GREATER;NETSTANDARD1_1_OR_GREATER;NETSTANDARD1_2_OR_GREATER;NETSTANDARD1_3_OR_GREATER;NETSTANDARD1_4_OR_GREATER;NETSTANDARD1_5_OR_GREATER;NETSTANDARD1_6_OR_GREATER;NETSTANDARD2_0_OR_GREATER;NETSTANDARD2_1_OR_GREATER
 /highentropyva+
 /debug+
 /debug:portable
@@ -409,99 +410,102 @@ Temp/obj/Assembly-CSharp/.NETStandard,Version=v2.1.AssemblyAttributes.cs
     System.Xml.XPath.XDocument.dll
   Extensions/2.0.0/System.Runtime.InteropServices.WindowsRuntime.dll
   ref/2.1.0/netstandard.dll
-Library/
- PackageCache/
-  com.unity.collections@c70d71c1212e/Unity.Collections.LowLevel.ILSupport/Unity.Collections.LowLevel.ILSupport.dll
-  com.unity.ext.nunit@0198eae3b53e/net472/unity-custom/nunit.framework.dll
-  com.unity.nuget.mono-cecil@ecb9724e46ff/Mono.Cecil.dll
-  com.unity.visualscripting@f7fc8a0b602c/Runtime/VisualScripting.Flow/Dependencies/NCalc/Unity.VisualScripting.Antlr3.Runtime.dll
- ScriptAssemblies/
-  PsdPlugin.dll
-  Unity.2D.Animation.Editor.dll
-  Unity.2D.Animation.Profiler.dll
-  Unity.2D.Animation.Profiler.Editor.dll
-  Unity.2D.Animation.Runtime.dll
-  Unity.2D.Aseprite.Common.dll
-  Unity.2D.Aseprite.Editor.dll
-  Unity.2D.Common.Editor.dll
-  Unity.2D.Common.Path.Editor.dll
-  Unity.2D.Common.Runtime.dll
-  Unity.2D.IK.Editor.dll
-  Unity.2D.IK.Runtime.dll
-  Unity.2D.Psdimporter.Editor.dll
-  Unity.2D.Sprite.Editor.dll
-  Unity.2D.SpriteShape.Editor.dll
-  Unity.2D.SpriteShape.Runtime.dll
-  Unity.2D.Tilemap.Editor.dll
-  Unity.2D.Tilemap.Extras.dll
-  Unity.2D.Tilemap.Extras.Editor.dll
-  Unity.2D.Tooling.Editor.dll
-  Unity.Burst.dll
-  Unity.Cinemachine.dll
-  Unity.Cinemachine.Editor.dll
-  Unity.Collections.dll
-  Unity.Collections.Editor.dll
-  Unity.Collections.Tests.CoreCLR.InternalJobNestedPrivate.dll
-  Unity.Collections.Tests.CoreCLR.PrivateJobNested.dll
-  Unity.Collections.Tests.CoreCLR.ProtectedJobNested.dll
-  Unity.Collections.Tests.CoreCLR.PublicJobPrivateGeneric.dll
-  Unity.GraphAuthoring.Editor.dll
-  Unity.InputSystem.dll
-  Unity.InputSystem.ForUI.dll
-  Unity.InputSystem.ForUI.Editor.dll
-  Unity.InternalAPIEditorBridge.001.dll
-  Unity.InternalAPIEditorBridge.ShaderGraph.Editor.dll
-  Unity.InternalAPIEngineBridge.001.dll
-  Unity.InternalAPIEngineBridge.004.dll
-  Unity.InternalAPIEngineBridge.ObjectDispatcher.Runtime.dll
-  Unity.InternalAPIEngineBridge.RenderPipelines.Core.Editor.dll
-  Unity.InternalAPIEngineBridge.RenderPipelines.Core.Runtime.Shared.dll
-  Unity.Mathematics.dll
-  Unity.Multiplayer.Center.Common.dll
-  Unity.Multiplayer.Center.Editor.dll
-  Unity.PathTracing.Editor.dll
-  Unity.PathTracing.Runtime.dll
-  Unity.PlasticSCM.Editor.Assistant.dll
-  Unity.PlasticSCM.Editor.dll
-  Unity.Profiling.Core.dll
-  Unity.Rendering.LightTransport.Editor.dll
-  Unity.RenderPipeline.Universal.ShaderLibrary.dll
-  Unity.RenderPipelines.Core.Editor.dll
-  Unity.RenderPipelines.Core.Editor.Shared.dll
-  Unity.RenderPipelines.Core.Runtime.dll
-  Unity.RenderPipelines.Core.Runtime.Shared.dll
-  Unity.RenderPipelines.Core.ShaderLibrary.dll
-  Unity.RenderPipelines.GPUDriven.Runtime.dll
-  Unity.RenderPipelines.ShaderGraph.ShaderGraphLibrary.dll
-  Unity.RenderPipelines.Universal.2D.Editor.Overrides.dll
-  Unity.RenderPipelines.Universal.2D.Runtime.dll
-  Unity.RenderPipelines.Universal.Config.Runtime.dll
-  Unity.RenderPipelines.Universal.Editor.dll
-  Unity.RenderPipelines.Universal.Runtime.dll
-  Unity.RenderPipelines.Universal.Shaders.dll
-  Unity.Searcher.Editor.dll
-  Unity.Settings.Editor.dll
-  Unity.ShaderGraph.Editor.dll
-  Unity.Splines.dll
-  Unity.Splines.Editor.dll
-  Unity.SurfaceCache.Runtime.dll
-  Unity.TextMeshPro.dll
-  Unity.TextMeshPro.Editor.dll
-  Unity.Timeline.dll
-  Unity.Timeline.Editor.dll
-  Unity.UnifiedRayTracing.Runtime.dll
-  Unity.VisualScripting.Core.dll
-  Unity.VisualScripting.Core.Editor.dll
-  Unity.VisualScripting.Flow.dll
-  Unity.VisualScripting.Flow.Editor.dll
-  Unity.VisualScripting.SettingsProvider.Editor.dll
-  Unity.VisualScripting.Shared.Editor.dll
-  Unity.VisualScripting.State.dll
-  Unity.VisualScripting.State.Editor.dll
-  Unity.VisualStudio.Editor.dll
-  UnityEditor.UI.Analytics.dll
-  UnityEditor.UI.dll
-  UnityEngine.UI.dll
+Library/PackageCache/
+ com.unity.collections@c70d71c1212e/Unity.Collections.LowLevel.ILSupport/Unity.Collections.LowLevel.ILSupport.dll
+ com.unity.ext.nunit@0198eae3b53e/net472/unity-custom/nunit.framework.dll
+ com.unity.nuget.mono-cecil@ecb9724e46ff/Mono.Cecil.dll
+ com.unity.visualscripting@f7fc8a0b602c/Runtime/VisualScripting.Flow/Dependencies/NCalc/Unity.VisualScripting.Antlr3.Runtime.dll
+Temp/bin/Debug/
+ PsdPlugin.dll
+ Unity.2D.Animation.Editor.dll
+ Unity.2D.Animation.Profiler.dll
+ Unity.2D.Animation.Profiler.Editor.dll
+ Unity.2D.Animation.Runtime.dll
+ Unity.2D.Aseprite.Common.dll
+ Unity.2D.Aseprite.Editor.dll
+ Unity.2D.Common.Editor.dll
+ Unity.2D.Common.Path.Editor.dll
+ Unity.2D.Common.Runtime.dll
+ Unity.2D.IK.Editor.dll
+ Unity.2D.IK.Runtime.dll
+ Unity.2D.Psdimporter.Editor.dll
+ Unity.2D.Sprite.Editor.dll
+ Unity.2D.SpriteShape.Editor.dll
+ Unity.2D.SpriteShape.Runtime.dll
+ Unity.2D.Tilemap.Editor.dll
+ Unity.2D.Tilemap.Extras.dll
+ Unity.2D.Tilemap.Extras.Editor.dll
+ Unity.2D.Tooling.Editor.dll
+ Unity.2D.Triangulation.Runtime.dll
+ Unity.Burst.dll
+ Unity.Cinemachine.dll
+ Unity.Cinemachine.Editor.dll
+ Unity.Collections.dll
+ Unity.Collections.Editor.dll
+ Unity.Collections.Tests.CoreCLR.InternalJobNestedPrivate.dll
+ Unity.Collections.Tests.CoreCLR.PrivateJobNested.dll
+ Unity.Collections.Tests.CoreCLR.ProtectedJobNested.dll
+ Unity.Collections.Tests.CoreCLR.PublicJobPrivateGeneric.dll
+ Unity.GraphAuthoring.Editor.dll
+ Unity.InputSystem.dll
+ Unity.InputSystem.ForUI.dll
+ Unity.InputSystem.ForUI.Editor.dll
+ Unity.InternalAPIEditorBridge.001.dll
+ Unity.InternalAPIEditorBridge.ShaderGraph.Editor.dll
+ Unity.InternalAPIEngineBridge.001.dll
+ Unity.InternalAPIEngineBridge.004.dll
+ Unity.InternalAPIEngineBridge.ObjectDispatcher.Runtime.dll
+ Unity.InternalAPIEngineBridge.RenderPipelines.Core.Editor.dll
+ Unity.InternalAPIEngineBridge.RenderPipelines.Core.Runtime.Shared.dll
+ Unity.Mathematics.dll
+ Unity.Multiplayer.Center.Common.dll
+ Unity.Multiplayer.Center.Editor.dll
+ Unity.PathTracing.Editor.dll
+ Unity.PathTracing.Runtime.dll
+ Unity.PlasticSCM.Editor.Assistant.dll
+ Unity.PlasticSCM.Editor.dll
+ Unity.Profiling.Core.dll
+ Unity.Rendering.LightTransport.Editor.dll
+ Unity.RenderPipeline.Universal.ShaderLibrary.dll
+ Unity.RenderPipelines.Core.Editor.dll
+ Unity.RenderPipelines.Core.Editor.Shared.dll
+ Unity.RenderPipelines.Core.Runtime.dll
+ Unity.RenderPipelines.Core.Runtime.Shared.dll
+ Unity.RenderPipelines.Core.ShaderLibrary.dll
+ Unity.RenderPipelines.GPUDriven.Runtime.dll
+ Unity.RenderPipelines.ShaderGraph.ShaderGraphLibrary.dll
+ Unity.RenderPipelines.Universal.2D.Editor.Overrides.dll
+ Unity.RenderPipelines.Universal.2D.Runtime.dll
+ Unity.RenderPipelines.Universal.Config.Runtime.dll
+ Unity.RenderPipelines.Universal.Editor.dll
+ Unity.RenderPipelines.Universal.Runtime.dll
+ Unity.RenderPipelines.Universal.Shaders.dll
+ Unity.Searcher.Editor.dll
+ Unity.Settings.Editor.dll
+ Unity.ShaderGraph.Editor.dll
+ Unity.ShaderGraph.Utilities.dll
+ Unity.Splines.dll
+ Unity.Splines.Editor.dll
+ Unity.SurfaceCache.Runtime.dll
+ Unity.TextMeshPro.dll
+ Unity.TextMeshPro.Editor.dll
+ Unity.Timeline.dll
+ Unity.Timeline.Editor.dll
+ Unity.UnifiedRayTracing.Runtime.dll
+ Unity.VisualScripting.Core.dll
+ Unity.VisualScripting.Core.Editor.dll
+ Unity.VisualScripting.Flow.dll
+ Unity.VisualScripting.Flow.Editor.dll
+ Unity.VisualScripting.SettingsProvider.Editor.dll
+ Unity.VisualScripting.Shared.Editor.dll
+ Unity.VisualScripting.State.dll
+ Unity.VisualScripting.State.Editor.dll
+ Unity.VisualStudio.Editor.dll
+ UnityEditor.TestRunner.dll
+ UnityEditor.UI.Analytics.dll
+ UnityEditor.UI.dll
+ UnityEngine.TestRunner.dll
+ UnityEngine.UI.dll
 
 [analyzerReferences]
 ../../../C:/
@@ -523,6 +527,96 @@ Library/
 Temp/obj/Assembly-CSharp/Assembly-CSharp.GeneratedMSBuildEditorConfig.editorconfig
 
 [projectReferences]
+PsdPlugin.csproj
+Unity.2D.Animation.Editor.csproj
+Unity.2D.Animation.Profiler.csproj
+Unity.2D.Animation.Profiler.Editor.csproj
+Unity.2D.Animation.Runtime.csproj
+Unity.2D.Aseprite.Common.csproj
+Unity.2D.Aseprite.Editor.csproj
+Unity.2D.Common.Editor.csproj
+Unity.2D.Common.Path.Editor.csproj
+Unity.2D.Common.Runtime.csproj
+Unity.2D.IK.Editor.csproj
+Unity.2D.IK.Runtime.csproj
+Unity.2D.Psdimporter.Editor.csproj
+Unity.2D.Sprite.Editor.csproj
+Unity.2D.SpriteShape.Editor.csproj
+Unity.2D.SpriteShape.Runtime.csproj
+Unity.2D.Tilemap.Editor.csproj
+Unity.2D.Tilemap.Extras.csproj
+Unity.2D.Tilemap.Extras.Editor.csproj
+Unity.2D.Tooling.Editor.csproj
+Unity.2D.Triangulation.Runtime.csproj
+Unity.Burst.csproj
+Unity.Cinemachine.csproj
+Unity.Cinemachine.Editor.csproj
+Unity.Collections.csproj
+Unity.Collections.Editor.csproj
+Unity.Collections.Tests.CoreCLR.InternalJobNestedPrivate.csproj
+Unity.Collections.Tests.CoreCLR.PrivateJobNested.csproj
+Unity.Collections.Tests.CoreCLR.ProtectedJobNested.csproj
+Unity.Collections.Tests.CoreCLR.PublicJobPrivateGeneric.csproj
+Unity.GraphAuthoring.Editor.csproj
+Unity.InputSystem.csproj
+Unity.InputSystem.ForUI.csproj
+Unity.InputSystem.ForUI.Editor.csproj
+Unity.InternalAPIEditorBridge.001.csproj
+Unity.InternalAPIEditorBridge.ShaderGraph.Editor.csproj
+Unity.InternalAPIEngineBridge.001.csproj
+Unity.InternalAPIEngineBridge.004.csproj
+Unity.InternalAPIEngineBridge.ObjectDispatcher.Runtime.csproj
+Unity.InternalAPIEngineBridge.RenderPipelines.Core.Editor.csproj
+Unity.InternalAPIEngineBridge.RenderPipelines.Core.Runtime.Shared.csproj
+Unity.Mathematics.csproj
+Unity.Multiplayer.Center.Common.csproj
+Unity.Multiplayer.Center.Editor.csproj
+Unity.PathTracing.Editor.csproj
+Unity.PathTracing.Runtime.csproj
+Unity.PlasticSCM.Editor.Assistant.csproj
+Unity.PlasticSCM.Editor.csproj
+Unity.Profiling.Core.csproj
+Unity.Rendering.LightTransport.Editor.csproj
+Unity.RenderPipeline.Universal.ShaderLibrary.csproj
+Unity.RenderPipelines.Core.Editor.csproj
+Unity.RenderPipelines.Core.Editor.Shared.csproj
+Unity.RenderPipelines.Core.Runtime.csproj
+Unity.RenderPipelines.Core.Runtime.Shared.csproj
+Unity.RenderPipelines.Core.ShaderLibrary.csproj
+Unity.RenderPipelines.GPUDriven.Runtime.csproj
+Unity.RenderPipelines.ShaderGraph.ShaderGraphLibrary.csproj
+Unity.RenderPipelines.Universal.2D.Editor.Overrides.csproj
+Unity.RenderPipelines.Universal.2D.Runtime.csproj
+Unity.RenderPipelines.Universal.Config.Runtime.csproj
+Unity.RenderPipelines.Universal.Editor.csproj
+Unity.RenderPipelines.Universal.Runtime.csproj
+Unity.RenderPipelines.Universal.Shaders.csproj
+Unity.Searcher.Editor.csproj
+Unity.Settings.Editor.csproj
+Unity.ShaderGraph.Editor.csproj
+Unity.ShaderGraph.Utilities.csproj
+Unity.Splines.csproj
+Unity.Splines.Editor.csproj
+Unity.SurfaceCache.Runtime.csproj
+Unity.TextMeshPro.csproj
+Unity.TextMeshPro.Editor.csproj
+Unity.Timeline.csproj
+Unity.Timeline.Editor.csproj
+Unity.UnifiedRayTracing.Runtime.csproj
+Unity.VisualScripting.Core.csproj
+Unity.VisualScripting.Core.Editor.csproj
+Unity.VisualScripting.Flow.csproj
+Unity.VisualScripting.Flow.Editor.csproj
+Unity.VisualScripting.SettingsProvider.Editor.csproj
+Unity.VisualScripting.Shared.Editor.csproj
+Unity.VisualScripting.State.csproj
+Unity.VisualScripting.State.Editor.csproj
+Unity.VisualStudio.Editor.csproj
+UnityEditor.TestRunner.csproj
+UnityEditor.UI.Analytics.csproj
+UnityEditor.UI.csproj
+UnityEngine.TestRunner.csproj
+UnityEngine.UI.csproj
 
 [capabilities]
 EnableOnDemandExcludedFolderLoading

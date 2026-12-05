@@ -24,6 +24,7 @@ public abstract class SkillBaseSO : ScriptableObject, ISkillTypeable
 /// スキルを構築するうえで必要になるInterfaceを実装するための基底クラス。
 /// スキルのレベルを管理するクラスを実装。
 /// </summary>
+[System.Serializable]
 public class SkillInterfaceBase
 {
     public int Level { get; private set; } = 0;

@@ -2,6 +2,7 @@ namespace Skill
 {
     using System.Collections.Generic;
     using UnityEngine;
+    using UnityEngine.InputSystem;
 
     public class SkillHandler : MonoBehaviour
     {
@@ -47,7 +48,7 @@ namespace Skill
             // クールダウン終了後スキルを自動で発動する処理
             foreach(var kvp in ownedSkills) kvp.Value.UpdateCooldown();
 
-            if(Input.GetKeyDown(KeyCode.Alpha1)) 
+            if(Keyboard.current.digit1Key.isPressed) 
             {
                 AcquireSkill(SkillType.ChainVoltex);
                 AcquireSkill(SkillType.DeadlineSniper);

@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class PlayerMovement : MonoBehaviour, IPlayerModule
 {
@@ -28,7 +29,7 @@ public class PlayerMovement : MonoBehaviour, IPlayerModule
     void Update()
     {
         // 入力方向取得
-        float hor = Input.GetAxisRaw("Horizontal");
+        float hor = Keyboard.current.leftArrowKey.isPressed ? -1 : Keyboard.current.rightArrowKey.isPressed ? 1 : 0;
         Vector3 dir = new Vector3(hor, 0f, 0f) * Status.GetMoveSpeed() * Time.deltaTime;
 
         // フリップ
