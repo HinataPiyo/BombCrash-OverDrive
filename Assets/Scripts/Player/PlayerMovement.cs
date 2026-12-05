@@ -4,6 +4,9 @@ using UnityEngine.InputSystem;
 public class PlayerMovement : MonoBehaviour, IPlayerModule
 {
     [SerializeField] Transform moveArea;
+    [SerializeField] Transform otomo;
+    [SerializeField] float otomoMoveSpeed;
+    [SerializeField] float otomoOffsetY = 0.2f;
     SpriteRenderer spriteRenderer;
     float minX;
     float maxX;
@@ -42,5 +45,7 @@ public class PlayerMovement : MonoBehaviour, IPlayerModule
 
         // 移動を反映
         transform.position = nextPos;
+
+        otomo.position = Vector3.Lerp(otomo.position, nextPos + Vector3.up * otomoOffsetY, otomoMoveSpeed * Time.deltaTime);
     }
 }

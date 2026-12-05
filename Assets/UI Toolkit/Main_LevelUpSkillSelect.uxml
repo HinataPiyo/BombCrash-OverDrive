@@ -22,6 +22,6 @@
                 <ui:Instance template="Temp_Icon" name="has-skill-icon"/>
             </ui:VisualElement>
         </ui:VisualElement>
-        <ui:Label text="プレイヤーのスキル解放まであと「レベル５」" name="player-skill-release-level-text" class="default-text-jp" style="color: rgb(245, 245, 245); font-size: 42px; -unity-text-align: middle-center; top: 25px;"/>
+        <ui:Label text="プレイヤーのスキル解放まであと「レベル５」" name="player-skill-release-level-text" class="default-text-jp" style="color: rgb(245, 245, 245); font-size: 42px; -unity-text-align: middle-center; top: 25px; display: none;"/>
     </ui:VisualElement>
 </ui:UXML>

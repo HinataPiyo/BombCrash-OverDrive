@@ -593,6 +593,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
   moveArea: {fileID: 99473257}
+  otomo: {fileID: 563669650}
+  otomoMoveSpeed: 0.8
+  otomoOffsetY: -0.5
 --- !u!114 &257501257
 MonoBehaviour:
   m_ObjectHideFlags: 0
