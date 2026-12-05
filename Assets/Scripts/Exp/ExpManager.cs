@@ -14,6 +14,8 @@ public class ExpManager : MonoBehaviour
     [SerializeField] float speedAcceleration = 2f; // 加速度（1.0が等速、2.0で2倍まで加速）
     [SerializeField] GameObject[] expPrefabs;
 
+    [SerializeField] SkillSelectPanel skillPanel;
+
     int currentExpAmount = 0;
 
     /// <summary>
@@ -169,6 +171,7 @@ public class ExpManager : MonoBehaviour
         {
             currentExpAmount = 0;
             upgrader.LevelUp();
+            skillPanel.Show();
             Debug.Log("Required Exp for next level: " + GetRequiredExp(upgrader.CurrentLevel));
         }
     }

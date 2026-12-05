@@ -2183,6 +2183,7 @@ MonoBehaviour:
   - {fileID: 632192891306503855, guid: 4eed46a6b5c4ff64bab857ef964ea13c, type: 3}
   - {fileID: 632192891306503855, guid: 55ea027300ca9d948af749d990c7804c, type: 3}
   - {fileID: 632192891306503855, guid: 45ee6770dcfa8a842a2dcf6088693670, type: 3}
+  skillPanel: {fileID: 421553213}
 --- !u!1 &2035960200
 GameObject:
   m_ObjectHideFlags: 0

@@ -28,9 +28,12 @@ namespace Skill.DeadlineSniper
             {
                 // ここでtargetに対してダメージを与える処理を実装する
                 // ダメージ量は、targetのカウントが低いほど増加するようにdataから計算して取得する
-                float damage = CalculateDamage(target);
-                Effect effect = Instantiate(effectPrefab, target.transform.position, Quaternion.identity);
-                effect.Inicialize(data, target.transform, damage);     // データとダメージを渡して初期化
+                if(target != null)
+                {
+                    float damage = CalculateDamage(target);
+                    Effect effect = Instantiate(effectPrefab, target.transform.position, Quaternion.identity);
+                    effect.Inicialize(data, target.transform, damage);     // データとダメージを渡して初期化
+                }
                 count++;
             }
             Debug.Log($"Fired {data.SkillType} at {count} targets.");
