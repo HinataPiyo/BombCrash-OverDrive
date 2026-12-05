@@ -27,7 +27,7 @@ namespace Skill.DeadlineSniper
             }
         }
 
-        public override string GetDescription(int skillLevel)
+        public override string GetDescriptionByLevel(int skillLevel)
         {
             return $"カウントが低い敵を{multiEffect.MultiCount[skillLevel]}体狙い、カウントが低いほどダメージが増加する。";
         }

@@ -23,7 +23,7 @@ namespace Skill
         float elapsedTime = 0f;
         public int Level { get; protected set; } = 0;
 
-        public abstract SkillType GetSkillType();
+        public abstract SkillBaseSO GetSkillData();
         // 派生クラスで実装しCooldown()を呼び出し、HnadlerでUpdateCooldown()を呼び出す形にする
         public abstract void UpdateCooldown();
 

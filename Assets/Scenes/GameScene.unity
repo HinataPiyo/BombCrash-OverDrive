@@ -854,8 +854,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 421553210}
-  - component: {fileID: 421553211}
   - component: {fileID: 421553212}
+  - component: {fileID: 421553213}
   m_Layer: 5
   m_Name: Overlay_UIDocument
   m_TagString: Untagged
@@ -878,18 +878,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &421553211
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 421553208}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b20501e8035b4e249bfd1cb9b661e32d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SkillSelectSceneUIManager
 --- !u!1931382934 &421553212
 PanelRenderer:
   m_ObjectHideFlags: 0
@@ -948,6 +936,19 @@ PanelRenderer:
   m_PivotReferenceSize: 0
   m_Pivot: 0
   m_Position: 0
+--- !u!114 &421553213
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 421553208}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 15f7abcac80a3604784ee5632ff8e1ed, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SkillSelectPanel
+  skillHandler: {fileID: 834119376}
 --- !u!1 &519420028
 GameObject:
   m_ObjectHideFlags: 0

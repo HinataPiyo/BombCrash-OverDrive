@@ -3,14 +3,14 @@ namespace Skill.GravityNova
     using UnityEngine;
     
     /// <summary>
-    /// チェイン・ボルテックス： 敵を吸い寄せ、破壊時に周囲を巻き込む連鎖爆発を起こす。
+    /// グラビティノヴァ: 敵を引き寄せるスキル
     /// </summary>
     public class Logic : LogicBase
     {
         [SerializeField] Effect effectPrefab;
         [SerializeField] Data data;
 
-        public override SkillType GetSkillType() => data.SkillType;     // データSOからスキルタイプを取得して返す
+        public override SkillBaseSO GetSkillData() => data;
 
         void Start() => data.SetUp();  // データの初期化
 

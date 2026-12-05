@@ -8,7 +8,7 @@ namespace Skill.DeadlineSniper
         [SerializeField] Effect effectPrefab;
         [SerializeField] Data data;
 
-        public override SkillType GetSkillType() => data.SkillType;     // データSOからスキルタイプを取得して返す
+        public override SkillBaseSO GetSkillData() => data;
         void Start() => data.SetUp();  // データの初期化
 
         /// <summary>

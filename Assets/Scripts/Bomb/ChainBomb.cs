@@ -1,5 +1,6 @@
 using UnityEngine;
 
+// チェーン爆弾の処理
 public class ChainBomb : MonoBehaviour, IBomb
 {
     [SerializeField] float chainRadius = 1f;

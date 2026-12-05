@@ -1,0 +1,96 @@
+using System.Collections.Generic;
+using Skill;
+using UnityEngine;
+using UnityEngine.UIElements;
+using System.Linq;
+
+public class SkillSelectPanel : MonoBehaviour
+{
+    [SerializeField] SkillHandler skillHandler;
+    VisualElement root;
+    List<SkillSelectCard> cards = new List<SkillSelectCard>();
+    List<VisualElement> hasSkillIcons = new List<VisualElement>();
+
+    public static readonly int MaxSkillCards = 3;
+
+    void OnEnable()
+    {
+        GetComponent<PanelRenderer>().RegisterUIReloadCallback(OnUIReload);
+    }
+
+    void OnDisable()
+    {
+        GetComponent<PanelRenderer>().UnregisterUIReloadCallback(OnUIReload);
+    }
+
+    void OnUIReload(PanelRenderer panel, VisualElement root, int version)
+    {
+        this.root = root;
+        Reset();
+    }
+
+    void Start()
+    {
+        Show();
+    }
+
+    void Reset()
+    {
+        VisualElement skillCardContainer = root.Q<VisualElement>("skill-selects-container");
+
+        cards.Clear();
+        hasSkillIcons.Clear();
+
+        List<Button> buttons = skillCardContainer.Query<Button>().ToList();
+        hasSkillIcons = root.Query("has-skill-icon").ToList();
+        foreach (var button in buttons)
+        {
+            SkillSelectCard card = new SkillSelectCard();
+
+            button.clicked += () =>
+            {
+                Hide();
+                SkillType type = card.Logic.GetSkillData().SkillType;
+                skillHandler.AcquireSkill(type);
+            };
+
+            card.OnUIReload(button);
+            cards.Add(card);
+        }
+
+        foreach (var icon in hasSkillIcons)
+        {
+            icon.style.display = DisplayStyle.None;
+        }
+    }
+
+    public void Show()
+    {
+        root.style.display = DisplayStyle.Flex;
+        LogicBase[] logic = skillHandler.GetRandomSkills();
+
+        for (int i = 0; i < cards.Count; i++)
+        {
+            if(logic.Count() > i) cards[i].SetSkillData(logic[i]);
+            else cards[i].SetSkillData(null);
+        }
+
+        LogicBase[] owneds = skillHandler.OwnedSkills.Values.ToArray();
+
+        // 所持中のスキルアイコン表示
+        for (int i = 0; i < hasSkillIcons.Count; i++)
+        {
+            if (i < owneds.Length)
+            {
+                hasSkillIcons[i].style.display = DisplayStyle.Flex;
+                hasSkillIcons[i].Q<Image>().sprite = owneds[i].GetSkillData().icon;
+            }
+            else hasSkillIcons[i].style.display = DisplayStyle.None;
+        }
+    }
+
+    public void Hide()
+    {
+        root.style.display = DisplayStyle.None;
+    }
+}

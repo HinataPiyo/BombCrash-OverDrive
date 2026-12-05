@@ -12,7 +12,7 @@ public class Data : SkillBaseSO, ICircleTargetable, IDurationable, IPowerable, I
     [SerializeField] float base_SpawnMargin;    // エフェクトのスポーン位置にマージンを設ける
 
     // ISkillTypeableの実装
-    public override SkillType SkillType => SkillType.ChainVoltex;
+    public override SkillType SkillType => SkillType.GravityNova;
 
     // インターフェースの実装
     public CircleTarget CircleTarget => circleTarget;
@@ -33,7 +33,7 @@ public class Data : SkillBaseSO, ICircleTargetable, IDurationable, IPowerable, I
 
     public float SpawnMargin => base_SpawnMargin;
 
-    public override string GetDescription(int skillLevel)
+    public override string GetDescriptionByLevel(int skillLevel)
     {
         switch(skillLevel)
         {

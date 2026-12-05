@@ -8,7 +8,7 @@ public interface ISkillTypeable {
     SkillType SkillType { get; }
 }
 
-public enum SkillType { ChainVoltex, DeadlineSniper }
+public enum SkillType { ChainVoltex, DeadlineSniper, GravityNova }
 public abstract class SkillBaseSO : ScriptableObject, ISkillTypeable
 {
     public static readonly int MaxLevel = 5;
@@ -17,11 +17,10 @@ public abstract class SkillBaseSO : ScriptableObject, ISkillTypeable
     public float cooldown;
     public abstract SkillType SkillType { get; }
     public abstract void SetUp(int skillLevel = 0);
-    public abstract string GetDescription(int skillLevel);
+    public abstract string GetDescriptionByLevel(int skillLevel);
 }
 
 /// <summary>
-/// スキルを構築するうえで必要になるInterfaceを実装するための基底クラス。
 /// スキルのレベルを管理するクラスを実装。
 /// </summary>
 [System.Serializable]

@@ -12,7 +12,7 @@
             <ui:Instance template="Temp_SkillSelect"/>
         </ui:VisualElement>
         <ui:Label text="所持中" name="has-skill-text" class="default-text-jp" style="color: rgb(245, 245, 245);"/>
-        <ui:VisualElement name="has-skill-container" style="flex-direction: row; width: 80%; background-color: rgba(84, 78, 152, 0.5); padding-top: 20px; padding-right: 20px; padding-bottom: 20px; padding-left: 20px; border-left-color: rgb(106, 97, 204); border-right-color: rgb(106, 97, 204); border-top-color: rgb(106, 97, 204); border-bottom-color: rgb(106, 97, 204); border-top-width: 5px; border-right-width: 5px; border-bottom-width: 5px; border-left-width: 5px; border-top-left-radius: 10px; border-top-right-radius: 10px; border-bottom-right-radius: 10px; border-bottom-left-radius: 10px; justify-content: center;">
+        <ui:VisualElement name="has-skill-container" style="flex-direction: row; width: 80%; background-color: rgba(84, 78, 152, 0.5); padding-top: 20px; padding-right: 20px; padding-bottom: 20px; padding-left: 20px; border-left-color: rgb(106, 97, 204); border-right-color: rgb(106, 97, 204); border-top-color: rgb(106, 97, 204); border-bottom-color: rgb(106, 97, 204); border-top-width: 5px; border-right-width: 5px; border-bottom-width: 5px; border-left-width: 5px; border-top-left-radius: 10px; border-top-right-radius: 10px; border-bottom-right-radius: 10px; border-bottom-left-radius: 10px; justify-content: center; height: 15%;">
             <ui:VisualElement name="buff-has-skill-container" style="flex-direction: row; justify-content: space-around; width: 80%;">
                 <ui:Instance template="Temp_Icon" name="has-skill-icon"/>
                 <ui:Instance template="Temp_Icon" name="has-skill-icon"/>
