@@ -4,7 +4,6 @@ using UnityEngine.UIElements;
 public class BattleUIManager : MonoBehaviour
 {
     public static BattleUIManager I { get; private set; }
-    UIDocument uiDoc;
 
     Label timer;
     Label score;
@@ -12,9 +11,23 @@ public class BattleUIManager : MonoBehaviour
     void Awake()
     {
         if(I == null) I = this;
-        uiDoc = GetComponent<UIDocument>();
-        timer = uiDoc.rootVisualElement.Q<Label>("elapsed-time-text");
-        score = uiDoc.rootVisualElement.Q<Label>("score-text");
+    }
+
+    void OnEnable()
+    {
+        GetComponent<PanelRenderer>().RegisterUIReloadCallback(OnUIReload);
+    }
+
+    void OnDisable()
+    {
+        GetComponent<PanelRenderer>().UnregisterUIReloadCallback(OnUIReload);
+    }
+
+    void OnUIReload(PanelRenderer panel, VisualElement root, int version)
+    {
+        timer = root.Q<Label>("elapsed-time-text");
+        score = root.Q<Label>("score-text");
+
         TimerUI(0f);
         ScoreUI(0);
     }

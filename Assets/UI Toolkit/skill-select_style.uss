@@ -1,0 +1,10 @@
+:root {
+}
+
+.active-panel {
+    background-color: rgba(180, 93, 93, 0.6);
+    border-left-color: rgb(200, 46, 46);
+    border-right-color: rgb(200, 46, 46);
+    border-top-color: rgb(200, 46, 46);
+    border-bottom-color: rgb(200, 46, 46);
+}
