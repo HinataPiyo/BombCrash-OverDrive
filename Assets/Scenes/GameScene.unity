@@ -1843,6 +1843,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1520268655}
   - component: {fileID: 1520268656}
+  - component: {fileID: 1520268658}
   - component: {fileID: 1520268657}
   m_Layer: 5
   m_Name: World_UIDocument
@@ -1936,6 +1937,18 @@ PanelRenderer:
   m_PivotReferenceSize: 1
   m_Pivot: 0
   m_Position: 0
+--- !u!114 &1520268658
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1520268653}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b1be56ec9ff718d4593af6e6534aeda9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LevelBar
 --- !u!1 &1716930776
 GameObject:
   m_ObjectHideFlags: 0
@@ -2184,6 +2197,7 @@ MonoBehaviour:
   - {fileID: 632192891306503855, guid: 55ea027300ca9d948af749d990c7804c, type: 3}
   - {fileID: 632192891306503855, guid: 45ee6770dcfa8a842a2dcf6088693670, type: 3}
   skillPanel: {fileID: 421553213}
+  levelBar: {fileID: 1520268658}
 --- !u!1 &2035960200
 GameObject:
   m_ObjectHideFlags: 0

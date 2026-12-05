@@ -1,7 +1,12 @@
 <ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
     <Style src="project://database/Assets/UI%20Toolkit/text_style.uss?fileID=7433441132597879392&amp;guid=4a97e3238253ed740aaee30efd77f9d2&amp;type=3#text_style"/>
+    <Style src="project://database/Assets/UI%20Toolkit/level-bar.uss?fileID=7433441132597879392&amp;guid=c255daf9f7e661543be8391f2c8b02ed&amp;type=3#level-bar"/>
     <ui:VisualElement name="root" style="flex-grow: 1;">
         <ui:Label text="time:9999s" name="elapsed-time-text" class="default-text" style="-unity-text-align: middle-center;"/>
         <ui:Label text="score:2000000" name="score-text" class="default-text" style="color: rgb(255, 218, 0); -unity-text-align: middle-center; font-size: 32px; margin-top: -15px;"/>
+        <ui:VisualElement style="flex-grow: 1; position: absolute; bottom: 261px; right: 165px; width: 255px; flex-direction: row-reverse; align-items: center;">
+            <ui:Label text="Lv 10" name="level-value" class="default-text" style="-unity-text-align: middle-right; font-size: 26px; color: rgb(255, 255, 255); padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0; margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0;"/>
+            <ui:ProgressBar value="61" style="color: rgb(255, 255, 255); flex-grow: 1;"/>
+        </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>

@@ -68,8 +68,8 @@ public class BombController : MonoBehaviour
         if (scale <= defaultScale)
         {
             Explosion();
-            gameObject.SetActive(false);
-            // Destroy(gameObject);
+            // gameObject.SetActive(false);
+            Destroy(gameObject);
         }
     }
 

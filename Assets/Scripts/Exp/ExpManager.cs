@@ -15,6 +15,7 @@ public class ExpManager : MonoBehaviour
     [SerializeField] GameObject[] expPrefabs;
 
     [SerializeField] SkillSelectPanel skillPanel;
+    [SerializeField] LevelBar levelBar;
 
     int currentExpAmount = 0;
 
@@ -49,17 +50,14 @@ public class ExpManager : MonoBehaviour
     {
         upgrader = _upgrader;
         Debug.Log("Current level: " + upgrader.CurrentLevel);
+
+        // テスト: 経験値を大量に追加してレベルアップを確認 
+        // for(int i = 0; i < 100; i++) AddExp(ExpType.Epic);
     }
 
     void Awake()
     {
         if(I == null) I = this;
-    }
-
-    void Start()
-    {
-        // テスト: 経験値を大量に追加してレベルアップを確認 
-        for(int i = 0; i < 100; i++) AddExp(ExpType.Epic);
     }
 
     void Update()
@@ -160,6 +158,7 @@ public class ExpManager : MonoBehaviour
     void AddExp(ExpType type)
     {
         currentExpAmount += getExpAmountByType[type];
+        levelBar.SetLevel(GetRequiredExp(upgrader.CurrentLevel), currentExpAmount, upgrader.CurrentLevel);
     }
 
     /// <summary>
