@@ -31,7 +31,7 @@ public class PlayerMovement : MonoBehaviour, IPlayerModule
 
     void Update()
     {
-        if(GameManager.I.State != GameState.Playing) return;
+        if(GameManager.Instance.State != GameState.Playing) return;
         
         // 入力方向取得
         float hor = Keyboard.current.leftArrowKey.isPressed ? -1 : Keyboard.current.rightArrowKey.isPressed ? 1 : 0;

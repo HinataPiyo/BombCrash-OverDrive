@@ -32,6 +32,14 @@ public class BattleUIManager : MonoBehaviour
         ScoreUI(0);
     }
 
-    public void TimerUI(float elapsedTime) => timer.text = $"Time: {elapsedTime:F1}s";
-    public void ScoreUI(int scoreAmount) => score.text = $"score: {scoreAmount}";
+    public void TimerUI(float elapsedTime)
+    {
+        if(timer == null) return;
+        timer.text = $"Time: {elapsedTime:F1}s";
+    }
+    public void ScoreUI(int scoreAmount)
+    {
+        if(score == null) return;
+        score.text = $"score: {scoreAmount}";
+    }
 }

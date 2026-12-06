@@ -32,7 +32,7 @@ public class SkillSelectPanel : MonoBehaviour
 
     void Start()
     {
-        Show();
+        // Show();
     }
 
     void Reset()
@@ -67,7 +67,7 @@ public class SkillSelectPanel : MonoBehaviour
 
     public void Show()
     {
-        GameManager.I.ChangeState(GameState.Paused);
+        GameManager.Instance.ChangeState(GameState.Paused);
         root.style.display = DisplayStyle.Flex;
         LogicBase[] logic = skillHandler.GetRandomSkills();
 
@@ -94,6 +94,6 @@ public class SkillSelectPanel : MonoBehaviour
     public void Hide()
     {
         root.style.display = DisplayStyle.None;
-        GameManager.I.ChangeState(GameState.Playing);
+        GameManager.Instance.ChangeState(GameState.Playing);
     }
 }

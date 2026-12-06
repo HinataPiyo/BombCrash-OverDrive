@@ -36,6 +36,8 @@ public class BombThrow : MonoBehaviour, IPlayerModule
 
     void Update()
     {
+        if(GameManager.Instance.State != GameState.Playing) return;
+        
         float ver = Keyboard.current.upArrowKey.isPressed ? 1 : Keyboard.current.downArrowKey.isPressed ? -1 : 0;
         Vector3 point = new Vector3(0f, ver, 0f) * m_aimVerticalSpeed * Time.deltaTime;
         // 移動範囲を制限する
