@@ -65,6 +65,8 @@ public class EnemySpawnController : MonoBehaviour
 
     void Update()
     {
+        if(GameManager.I.State != GameState.Playing) return;
+
         // ゲーム開始からの経過時間を更新する
         ElapsedTime += Time.deltaTime;
         BattleUIManager.I.TimerUI(ElapsedTime);
