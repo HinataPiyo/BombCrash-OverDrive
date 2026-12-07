@@ -56,7 +56,7 @@ public class EnemyController : MonoBehaviour, IPlayerAffectable
     {
         bool paused = GameManager.Instance.State != GameState.Playing;
         if(paused) return;
-        
+
         ElapsedTime -= deltaTime;
         DurationText(ElapsedTime);
 
@@ -86,7 +86,8 @@ public class EnemyController : MonoBehaviour, IPlayerAffectable
     {
         IsTimeUp = true;
         GameManager.Instance.ChangeState(GameState.Paused);
-        ResultManager.Instance.StartResult();
+        ResultManager.Instance.StartResult(this);
+        
         Debug.Log("TimeUp");
     }
 
@@ -102,4 +103,5 @@ public class EnemyController : MonoBehaviour, IPlayerAffectable
     }
 
     void HitAnimation() => anim.SetTrigger("Hit");
+    public void BeforeExplosionAnimation() => anim.SetBool("BeforeExplosion", true);
 }

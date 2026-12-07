@@ -29,6 +29,13 @@ public class BombController : MonoBehaviour
 
     void Update()
     {
+        // ゲームオーバーで投げた後でも消すようにする
+        if(GameManager.Instance.State == GameState.Result)
+        {
+            Destroy(gameObject);
+            return;
+        }
+
         Move();
         UpdateScale();
     }

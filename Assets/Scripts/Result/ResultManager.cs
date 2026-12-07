@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using Skill;
+using Unity.Cinemachine;
 using UnityEngine;
 using UnityEngine.Playables;
 
@@ -20,10 +21,18 @@ public interface IResultable
 
 public class ResultManager : SceneSingleton<ResultManager>
 {
-    [SerializeField] PlayableDirector result_Director;
-    [SerializeField] ResultUIController ui;
+    static readonly WaitForSeconds WaitTargetZoom = new WaitForSeconds(3f);
+    static readonly float ZoomOutStep = 0.05f;
+    static readonly float TargetZoom = 2f;
     public readonly ResultData ResultData = new ResultData();
     public event System.Action OnTotalingResultData;
+
+    [SerializeField] PlayableDirector result_Director;
+    [SerializeField] ResultUIController ui;
+    [SerializeField] GameObject gameOverEffect;
+    [SerializeField] CinemachineCamera cam;
+
+    EnemyController gameOver_Enemy;
 
     void Start()
     {
@@ -71,10 +80,10 @@ public class ResultManager : SceneSingleton<ResultManager>
     /// <summary>
     /// リザルト開始処理
     /// </summary>
-    public void StartResult()
+    public void StartResult(EnemyController gameOver_Enemy)
     {
+        this.gameOver_Enemy = gameOver_Enemy;
         GameManager.Instance.ChangeState(GameState.Result);
-
         OnTotalingResultData?.Invoke();
         ui.SetResultText(ResultData);
         StartCoroutine(ResultRoutine());
@@ -82,11 +91,38 @@ public class ResultManager : SceneSingleton<ResultManager>
 
     IEnumerator ResultRoutine()
     {
+        float defaultSize = cam.Lens.OrthographicSize;
+
+        // ゲームオーバーとなった原因の敵をズームイン
+        cam.Target.TrackingTarget = gameOver_Enemy.transform;
+        cam.Lens.OrthographicSize = TargetZoom;
+        gameOver_Enemy.BeforeExplosionAnimation();
+        yield return WaitTargetZoom;
+
+        // カメラ追従解除
+        cam.Target.TrackingTarget = transform;
+
+        // 徐々にカメラをズームアウトする
+        while (cam.Lens.OrthographicSize < defaultSize)
+        {
+            cam.Lens.OrthographicSize += ZoomOutStep;
+            yield return null;
+        }
+
+        // ゲームオーバー時の演出(大爆発)
+        Instantiate(gameOverEffect, gameOver_Enemy.transform.position, Quaternion.identity);
+        EnemySpawnController.Instance.TargetDestroyed(gameOver_Enemy);
+
+        // yield return WaitStartResult;
+
+        // 敵を全て破壊
+        EnemySpawnController.Instance.DestroyEnemies();
+
         // ムービー再生
         result_Director.Play();
 
         // ムービーが停止するまで待機
         yield return new WaitUntil(() => result_Director.state == PlayState.Paused);
-        
+
     }
 }

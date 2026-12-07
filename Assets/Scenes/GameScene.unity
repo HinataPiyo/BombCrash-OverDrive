@@ -2215,6 +2215,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ResultManager
   result_Director: {fileID: 683510278}
   ui: {fileID: 2055276296}
+  gameOverEffect: {fileID: 2511539475350396145, guid: a3e58730d399f3746b22ec66fb5d2cbf, type: 3}
+  cam: {fileID: 2035960201}
 --- !u!1 &658903138
 GameObject:
   m_ObjectHideFlags: 0
@@ -5990,6 +5992,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2035960202}
   - component: {fileID: 2035960201}
+  - component: {fileID: 2035960206}
   - component: {fileID: 2035960203}
   - component: {fileID: 2035960204}
   - component: {fileID: 2035960205}
@@ -6020,7 +6023,7 @@ MonoBehaviour:
   m_StreamingVersion: 20241001
   m_LegacyPriority: 0
   Target:
-    TrackingTarget: {fileID: 0}
+    TrackingTarget: {fileID: 627907130}
     LookAtTarget: {fileID: 0}
     CustomLookAtTarget: 0
   Lens:
@@ -6117,6 +6120,25 @@ MonoBehaviour:
             m_StringArgument: 
             m_BoolArgument: 0
           m_CallState: 2
+--- !u!114 &2035960206
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2035960200}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b617507da6d07e749b7efdb34e1173e1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineFollow
+  TrackerSettings:
+    BindingMode: 4
+    PositionDamping: {x: 1, y: 1, z: 1}
+    AngularDampingMode: 0
+    RotationDamping: {x: 1, y: 1, z: 1}
+    QuaternionDamping: 1
+  FollowOffset: {x: 0, y: 0, z: -10}
 --- !u!1 &2055276290
 GameObject:
   m_ObjectHideFlags: 0

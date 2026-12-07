@@ -98,7 +98,7 @@ public class EnemySpawnController : SceneSingleton<EnemySpawnController>, IResul
                 spawnedEnemies.RemoveAt(i);
                 continue;
             }
-            
+
             enemy.DeltaTimeUpdate(Time.deltaTime);
 
             if (enemy.IsTimeUp)
@@ -141,5 +141,23 @@ public class EnemySpawnController : SceneSingleton<EnemySpawnController>, IResul
             lowerDurabilityEnemies.Add(spawnedEnemies[i]);
         }
         return lowerDurabilityEnemies;
+    }
+
+    /// <summary>
+    /// 敵を全て破壊する
+    /// </summary>
+    public void DestroyEnemies()
+    {
+        for(int i = spawnedEnemies.Count - 1; i >= 0; i--)
+        {
+            Destroy(spawnedEnemies[i].gameObject);
+            spawnedEnemies.RemoveAt(i);
+        }
+    }
+
+    public void TargetDestroyed(EnemyController enemy)
+    {
+        spawnedEnemies.Remove(enemy);
+        Destroy(enemy.gameObject);
     }
 }
