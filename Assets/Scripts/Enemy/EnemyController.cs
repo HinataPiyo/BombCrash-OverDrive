@@ -37,12 +37,12 @@ public class EnemyController : MonoBehaviour, IPlayerAffectable
         var allModules = GetComponents<IEnemyModule>().ToList();
         foreach(IEnemyModule module in allModules)
         {
-            bool isActive = data.type.HasFlag(module.Type);
+            bool isActive = data.moveType.HasFlag(module.Type);
             module.SetEnabled(isActive);
         }
 
         // 有効なモジュールだけをリストに追加する
-        modules = allModules.Where(m => data.type.HasFlag(m.Type)).ToList();
+        modules = allModules.Where(m => data.moveType.HasFlag(m.Type)).ToList();
         modules.ForEach(m => m.Initialize(data, Random.Range(data.moveSpeedMin, data.moveSpeedMax)));
 
         damageHandler.Initialize(data.durability, HitAnimation, DieAction);
@@ -82,6 +82,7 @@ public class EnemyController : MonoBehaviour, IPlayerAffectable
     void TimeUp()
     {
         IsTimeUp = true;
+        ResultManager.Instance.StartResult();
         Debug.Log("TimeUp");
     }
 
@@ -92,6 +93,7 @@ public class EnemyController : MonoBehaviour, IPlayerAffectable
     {
         ExpManager.I.SpawnExp(transform.position);
         ScoreCalculator.I.AddScore(transform.position, data.duration, Mathf.CeilToInt(ElapsedTime));
+        ResultManager.Instance.AddKillEnemy(data.enemyType);
         Destroy(gameObject);
     }
 

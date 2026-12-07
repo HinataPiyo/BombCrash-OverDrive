@@ -21,8 +21,8 @@ public class SideMovement : MonoBehaviour, IEnemyModule
         transform.Translate(Vector2.right * direction * moveSpeed * deltaTime);
 
         // もし画面端に行ったら反転する
-        if (transform.position.x > EnemySpawnController.I.SpawnArea.maxX) isRight = false;
-        else if (transform.position.x < EnemySpawnController.I.SpawnArea.minX) isRight = true;
+        if (transform.position.x > EnemySpawnController.Instance.SpawnArea.maxX) isRight = false;
+        else if (transform.position.x < EnemySpawnController.Instance.SpawnArea.minX) isRight = true;
     }
 
     public void SetEnabled(bool enabled)

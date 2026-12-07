@@ -1,3 +1,4 @@
+using System.Linq;
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "SpawnScheduleSO", menuName = "Config/SpawnScheduleSO")]
@@ -63,4 +64,11 @@ public class SpawnScheduleSO : ScriptableObject
         return enemyDatas[Random.Range(0, index + 1)]; // 追加された敵の種類の中からランダムに選ぶ
     }
 
+    /// <summary>
+    /// 指定したタイプの敵を取得する
+    /// </summary>
+    public EnemyDataSO GetEnemyDataByType(EnemyType type)
+    {
+        return enemyDatas.FirstOrDefault(e => e.enemyType == type);
+    }
 }

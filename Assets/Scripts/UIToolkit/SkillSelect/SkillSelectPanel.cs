@@ -25,7 +25,7 @@ public class SkillSelectPanel : MonoBehaviour
 
     void OnUIReload(PanelRenderer panel, VisualElement root, int version)
     {
-        this.root = root;
+        this.root = root.Q("root");
         Reset();
         Hide();
     }
@@ -77,7 +77,7 @@ public class SkillSelectPanel : MonoBehaviour
             else cards[i].SetSkillData(null);
         }
 
-        LogicBase[] owneds = skillHandler.OwnedSkills.Values.ToArray();
+        LogicBase[] owneds = skillHandler.GetOwnedSkillArray();
 
         // 所持中のスキルアイコン表示
         for (int i = 0; i < hasSkillIcons.Count; i++)

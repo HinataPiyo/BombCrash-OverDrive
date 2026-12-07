@@ -25,7 +25,7 @@ namespace Skill.GravityNova
         public override void FireSkill()
         {
             // マージンを考慮してスポーン位置を取得(なるべく内側に生成したいから)
-            Vector2 spawnPos = EnemySpawnController.I.SpawnArea.GetRandomPositionWithMargin(data.SpawnMargin);
+            Vector2 spawnPos = EnemySpawnController.Instance.SpawnArea.GetRandomPositionWithMargin(data.SpawnMargin);
             // エフェクトの生成と初期化
             Effect effect = Instantiate(effectPrefab);
             effect.Initialize(data, spawnPos);     // データを渡して初期化

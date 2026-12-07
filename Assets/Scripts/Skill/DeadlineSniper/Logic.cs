@@ -22,7 +22,7 @@ namespace Skill.DeadlineSniper
         public override void FireSkill()
         {
             int targetCount = data.MultiEffect.GetMultiCount();   // 現在のレベルに応じた狙う敵の数を取得
-            List<EnemyController> targets = EnemySpawnController.I.GetLowerDurabilityEnemies(targetCount);   // カウントが低い敵を取得
+            List<EnemyController> targets = EnemySpawnController.Instance.GetLowerDurabilityEnemies(targetCount);   // カウントが低い敵を取得
             int count = 0;
             foreach (var target in targets)
             {

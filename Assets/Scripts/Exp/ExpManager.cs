@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 public enum ExpType { Normal, Rare, Epic }
-public class ExpManager : MonoBehaviour
+public class ExpManager : MonoBehaviour, IResultable
 {
     public static ExpManager I { get; private set; }
     static readonly int RequiredExp = 10;        // 次のレベルアップまでに必要な経験値量
@@ -58,6 +58,11 @@ public class ExpManager : MonoBehaviour
     void Awake()
     {
         if(I == null) I = this;
+    }
+
+    void Start()
+    {
+        ResultManager.Instance.OnTotalingResultData += OnResult;
     }
 
     void Update()
@@ -173,5 +178,10 @@ public class ExpManager : MonoBehaviour
             skillPanel.Show();
             Debug.Log("Required Exp for next level: " + GetRequiredExp(upgrader.CurrentLevel));
         }
+    }
+
+    public void OnResult()
+    {
+        ResultManager.Instance.SetLevel(upgrader.CurrentLevel);
     }
 }

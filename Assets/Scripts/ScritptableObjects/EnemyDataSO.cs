@@ -18,7 +18,7 @@ public class EnemyDataSO : ScriptableObject
 
     public struct CopyData
     {
-        public MovementType type;
+        public MovementType moveType;
         public EnemyType enemyType;
         public GameObject enemyBasePrefab;
         public Sprite sprite;
@@ -30,7 +30,7 @@ public class EnemyDataSO : ScriptableObject
 
         public CopyData(EnemyDataSO data)
         {
-            type = data.type;
+            moveType = data.type;
             enemyType = data.enemyType;
             enemyBasePrefab = data.enemyBasePrefab;
             sprite = data.sprite;

@@ -1,21 +1,25 @@
 namespace Skill
 {
     using System.Collections.Generic;
+    using System.Linq;
     using UnityEngine;
 
-    public class SkillHandler : MonoBehaviour
+    public class SkillHandler : MonoBehaviour, IResultable
     {
         [SerializeField] Transform otomo;
         [SerializeField] LogicBase[] skillLogic;        // 全てのスキルのLogicをアタッチしておく配列
         Dictionary<SkillType, LogicBase> SkillLogicMap = new();        // 全スキルのマップ
-        public readonly Dictionary<SkillType, LogicBase> OwnedSkills = new(); // プレイヤーが習得しているスキルのタイプとLogicのマップ
+        static readonly Dictionary<SkillType, LogicBase> OwnedSkills = new(); // プレイヤーが習得しているスキルのタイプとLogicのマップ
 
 
         List<SkillType> randomSelected = new();
 
+        public LogicBase[] GetOwnedSkillArray() => OwnedSkills.Values.ToArray();
+
 
         void Awake()
         {
+            OwnedSkills.Clear();
             foreach (LogicBase logic in skillLogic) SkillLogicMap[logic.GetSkillData().SkillType] = logic;
         }
 
@@ -24,6 +28,8 @@ namespace Skill
             // テスト: 本来はUIでスキルを選択する
             // AcquireSkill(SkillType.ChainVoltex);
             // AcquireSkill(SkillType.DeadlineSniper);
+
+            ResultManager.Instance.OnTotalingResultData += OnResult;
         }
 
         /// <summary>
@@ -71,6 +77,11 @@ namespace Skill
             var ret = randomSelected.ConvertAll(t => SkillLogicMap[t]).ToArray();
             randomSelected.Clear();
             return ret;
+        }
+
+        public void OnResult()
+        {
+            ResultManager.Instance.SetSkill(new List<LogicBase>(OwnedSkills.Values));
         }
     }
 

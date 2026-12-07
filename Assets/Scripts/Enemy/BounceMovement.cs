@@ -20,9 +20,9 @@ public class BounceMovement : MonoBehaviour, IEnemyModule
         transform.Translate(direction * moveSpeed * deltaTime);
 
         // もし画面端に行ったら反転する
-        if (transform.position.x > EnemySpawnController.I.SpawnArea.maxX || transform.position.x < EnemySpawnController.I.SpawnArea.minX)
+        if (transform.position.x > EnemySpawnController.Instance.SpawnArea.maxX || transform.position.x < EnemySpawnController.Instance.SpawnArea.minX)
             direction.x = -direction.x;
-        if (transform.position.y > EnemySpawnController.I.SpawnArea.maxY || transform.position.y < EnemySpawnController.I.SpawnArea.minY)
+        if (transform.position.y > EnemySpawnController.Instance.SpawnArea.maxY || transform.position.y < EnemySpawnController.Instance.SpawnArea.minY)
             direction.y = -direction.y;
     }
 

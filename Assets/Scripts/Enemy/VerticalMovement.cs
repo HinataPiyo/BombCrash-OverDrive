@@ -22,8 +22,8 @@ public class VerticalMovement : MonoBehaviour, IEnemyModule
         transform.Translate(Vector2.up * direction * moveSpeed * deltaTime);
 
         // もし画面端に行ったら反転する
-        if (transform.position.y > EnemySpawnController.I.SpawnArea.maxY) isUp = false;
-        else if (transform.position.y < EnemySpawnController.I.SpawnArea.minY) isUp = true;
+        if (transform.position.y > EnemySpawnController.Instance.SpawnArea.maxY) isUp = false;
+        else if (transform.position.y < EnemySpawnController.Instance.SpawnArea.minY) isUp = true;
     }
 
     public void SetEnabled(bool enabled)

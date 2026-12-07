@@ -1,15 +1,16 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public class EnemySpawnController : MonoBehaviour
+public class EnemySpawnController : SceneSingleton<EnemySpawnController>, IResultable
 {
-    public static EnemySpawnController I { get; private set; }
     [SerializeField] Transform enemySpawnArea;
     [SerializeField] SpawnScheduleSO spawnSchedule;
     public Area SpawnArea { get; private set; }
     public float ElapsedTime { get; private set; } = 0f;
     float m_elapsed;
     int addedEnemyCount = 0;
+
+    public EnemyDataSO GetEnemyDataByType(EnemyType type) => spawnSchedule.GetEnemyDataByType(type);
 
     public class Area
     {
@@ -46,12 +47,16 @@ public class EnemySpawnController : MonoBehaviour
 
     List<EnemyController> spawnedEnemies = new List<EnemyController>();
 
-    void Awake()
+    protected override void OnSingletonAwake()
     {
-        if(I == null) I = this;
         SpawnArea = new Area(enemySpawnArea);
         // !テスト用に経過時間を進めておく（これにより開始直後から敵がスポーンする）
         ElapsedTime = 200f;
+    }
+
+    public void OnResult()
+    {
+        ResultManager.Instance.SetTime(ElapsedTime);
     }
 
     void Start()

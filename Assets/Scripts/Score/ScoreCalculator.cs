@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class ScoreCalculator : MonoBehaviour
+public class ScoreCalculator : MonoBehaviour, IResultable
 {
     public static ScoreCalculator I { get; private set; }
     public int Score { get; private set; } = 0;
@@ -11,6 +11,10 @@ public class ScoreCalculator : MonoBehaviour
     void Awake()
     {
         if(I == null) I = this;
+    }
+    void Start()
+    {
+        ResultManager.Instance.OnTotalingResultData += OnResult;
     }
 
     /// <summary>
@@ -26,6 +30,11 @@ public class ScoreCalculator : MonoBehaviour
         popup.Initialize(scoreToAdd);
         Score += scoreToAdd;
         BattleUIManager.I.ScoreUI(Score);
+    }
+    
+    public void OnResult()
+    {
+        ResultManager.Instance.SetScore(Score);
     }
 
     /// <summary>
