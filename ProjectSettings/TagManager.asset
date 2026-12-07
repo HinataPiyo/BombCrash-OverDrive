@@ -59,5 +59,9 @@ TagManager:
   - name: Player
     uniqueID: 1228348757
     locked: 0
+  - name: Movie
+    uniqueID: 3507829457
+    locked: 0
   m_RenderingLayers:
   - Default
+  m_MigratedRenderPipelines: []

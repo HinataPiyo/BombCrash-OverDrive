@@ -32,4 +32,6 @@ public class CameraShake : MonoBehaviour
         perlin.AmplitudeGain = 0f;
         perlin.FrequencyGain = 0f;
     }
+
+    public void ShakeResult() => Shake(0.2f, 1f);
 }
