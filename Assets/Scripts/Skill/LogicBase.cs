@@ -21,6 +21,7 @@ namespace Skill
     public abstract class LogicBase : MonoBehaviour
     {
         float elapsedTime = 0f;
+        bool isStopped = false;
         public int Level { get; protected set; } = 0;
 
         public abstract SkillBaseSO GetSkillData();
@@ -32,9 +33,14 @@ namespace Skill
         /// </summary>
         protected virtual void Cooldown(SkillBaseSO baseSO)
         {
+            isStopped = GameManager.Instance.State != GameState.Playing;
+            if(!isStopped) isStopped = true;
+
             elapsedTime += Time.deltaTime;
             if(elapsedTime >= baseSO.cooldown)
             {
+                if(isStopped) return;
+
                 FireSkill();
                 elapsedTime = 0f;
             }
