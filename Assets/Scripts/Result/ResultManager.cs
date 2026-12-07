@@ -35,9 +35,8 @@ public class ResultManager : SceneSingleton<ResultManager>
     /// </summary>
     public void AddKillEnemy(EnemyType type)
     {
-        if (!ResultData.Kills.ContainsKey(type))
-            ResultData.Kills[type] = 0;
-        ResultData.Kills[type]++;
+        if (!ResultData.Kills.ContainsKey(type)) ResultData.Kills[type] = 1;
+        else ResultData.Kills[type]++;
     }
 
     public void SetSkill(List<LogicBase> skills)

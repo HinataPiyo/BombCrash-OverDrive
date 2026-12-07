@@ -54,6 +54,9 @@ public class EnemyController : MonoBehaviour, IPlayerAffectable
     /// <param name="deltaTime">Time.deltaTime</param>
     public void DeltaTimeUpdate(float deltaTime)
     {
+        bool paused = GameManager.Instance.State != GameState.Playing;
+        if(paused) return;
+        
         ElapsedTime -= deltaTime;
         DurationText(ElapsedTime);
 
@@ -61,7 +64,7 @@ public class EnemyController : MonoBehaviour, IPlayerAffectable
         if(!IsAffectedByPlayer)
             modules.ForEach(m => m.mUpdate(deltaTime));
 
-        if(ElapsedTime <= 0)
+        if(!IsTimeUp && ElapsedTime <= 0)
         {
             TimeUp();
         }
@@ -82,6 +85,7 @@ public class EnemyController : MonoBehaviour, IPlayerAffectable
     void TimeUp()
     {
         IsTimeUp = true;
+        GameManager.Instance.ChangeState(GameState.Paused);
         ResultManager.Instance.StartResult();
         Debug.Log("TimeUp");
     }

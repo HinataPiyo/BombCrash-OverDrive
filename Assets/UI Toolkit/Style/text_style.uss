@@ -3,7 +3,7 @@
 
 .default-text {
     font-size: 52px;
-    -unity-font-definition: resource("FlatSkin/Font/Roboto-BoldItalic");
+    -unity-font-definition: url("project://database/Assets/Fonts/WDXLLubrifontJPN-Regular.ttf?fileID=12800000&guid=5757f7e69f035b24fb81e0cda9970865&type=3#WDXLLubrifontJPN-Regular");
     margin-top: 0;
     margin-right: 0;
     margin-bottom: 0;
@@ -24,9 +24,3 @@
     padding-bottom: 10px;
     padding-left: 10px;
 }
-
-
-
-
-
-

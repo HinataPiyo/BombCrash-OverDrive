@@ -66,11 +66,14 @@ public class EnemySpawnController : SceneSingleton<EnemySpawnController>, IResul
         {
             SpawnEnemy();
         }
+
+        ResultManager.Instance.OnTotalingResultData += OnResult;
     }
 
     void Update()
     {
-        if(GameManager.Instance.State != GameState.Playing) return;
+        bool paused = GameManager.Instance.State != GameState.Playing;
+        if(paused) return;
 
         // ゲーム開始からの経過時間を更新する
         ElapsedTime += Time.deltaTime;
@@ -95,7 +98,7 @@ public class EnemySpawnController : SceneSingleton<EnemySpawnController>, IResul
                 spawnedEnemies.RemoveAt(i);
                 continue;
             }
-
+            
             enemy.DeltaTimeUpdate(Time.deltaTime);
 
             if (enemy.IsTimeUp)

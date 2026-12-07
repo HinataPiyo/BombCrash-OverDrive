@@ -17,10 +17,14 @@ public class ResultUIController : MonoBehaviour
 
     Canvas canvas;
 
-    void Start()
+    void Awake()
     {
         canvas = GetComponent<Canvas>();
         Reset();
+    }
+
+    void Start()
+    {
         Hide();
     }
 
@@ -34,8 +38,8 @@ public class ResultUIController : MonoBehaviour
 
     public void SetResultText(ResultData data)
     {
-        time.text = data.Time + "s";
-        score.text = data.Score.ToString();
+        time.text = $"{data.Time:F1}s";
+        score.text = $"{data.Score}";
         level.text = data.Level.ToString();
 
         foreach (var kill in data.Kills)
@@ -50,7 +54,7 @@ public class ResultUIController : MonoBehaviour
         {
             IconUI icon = Instantiate(iconUIPrefab, skillContent);
             icon.SetIcon(skill.GetSkillData().icon);
-            icon.SetCount($"Lv{skill.Level}");
+            icon.SetCount($"Lv{skill.Level + 1}");
         }
     }
 
