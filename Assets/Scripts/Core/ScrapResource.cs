@@ -1,6 +1,6 @@
 public static class ScrapResource
 {
-    static int Value = 0;
+    static int Value = 2000;
     public static event System.Action OnChange;
     public static int Get() { return Value; }
     public static void Add(int v) { Value += v; OnChange?.Invoke(); }

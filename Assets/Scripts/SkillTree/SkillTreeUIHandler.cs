@@ -1,0 +1,87 @@
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
+
+public class SkillTreeUIHandler : MonoBehaviour
+{
+    [SerializeField] TextMeshProUGUI description;
+    [SerializeField] TextMeshProUGUI cost;
+    [SerializeField] Button releaseButton;
+
+    SkillNode selectedNode;
+
+    public event System.Action<SkillNode> OnRelease;
+
+    void Awake()
+    {
+        releaseButton.onClick.AddListener(ButtonOnClick);
+        Reset();
+    }
+
+    /// <summary>
+    /// 選択中のノードを表示
+    /// </summary>
+    public void SetNode(SkillNode node)
+    {
+        description.text = node.NodeDescription();
+        selectedNode = node;
+        UpdateCost();
+
+        releaseButton.interactable = node.CurrentState == SkillNode.State.Unlocked;
+        HasEnoughScrap();
+    }
+
+    /// <summary>
+    /// コストを更新
+    /// </summary>
+    void UpdateCost()
+    {
+        if (selectedNode != null)
+            cost.text = selectedNode.GetCost().ToString("#,###");
+        else cost.text = "";
+    }
+
+    // UIを初期化
+    void Reset()
+    {
+        releaseButton.interactable = false;
+        description.text = "";
+        cost.text = "";
+        selectedNode = null;
+    }
+
+    /// <summary>
+    /// 解放ボタンを押したときの処理
+    /// </summary>
+    void ButtonOnClick()
+    {
+        if (selectedNode == null) return;
+
+        // 解放する
+        selectedNode.ChangeState(SkillNode.State.Released);
+        ScrapResource.Sub(selectedNode.GetCost());
+        UpdateCost();
+        HasEnoughScrap();
+        OnRelease?.Invoke(selectedNode);
+
+        releaseButton.interactable = false;
+    }
+
+    /// <summary>
+    /// スクラップが足りているか確認する
+    /// </summary>
+    void HasEnoughScrap()
+    {
+        if (releaseButton.interactable == false) return;
+        if (selectedNode == null)
+        {
+            Debug.Log($"<color=red>Not enough scrap</color> for {selectedNode.name}");
+            releaseButton.interactable = false;
+            return;
+        }
+
+        bool enough = ScrapResource.Get() >= selectedNode.GetCost();
+        releaseButton.interactable = enough;
+    }
+
+}
