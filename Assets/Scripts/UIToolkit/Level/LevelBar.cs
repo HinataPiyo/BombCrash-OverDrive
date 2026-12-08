@@ -19,7 +19,7 @@ public class LevelBar : MonoBehaviour
     void OnUIReload(PanelRenderer panel, VisualElement root, int version)
     {
         root.style.display = DisplayStyle.Flex;
-        bar = root.Q<ProgressBar>();
+        bar = root.Q<ProgressBar>("level-bar");
         level = root.Q<Label>("level-value");
 
         bar.highValue = 1;

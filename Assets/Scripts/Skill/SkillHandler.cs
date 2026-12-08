@@ -7,7 +7,8 @@ namespace Skill
     public class SkillHandler : MonoBehaviour, IResultable
     {
         [SerializeField] Transform otomo;
-        [SerializeField] LogicBase[] skillLogic;        // 全てのスキルのLogicをアタッチしておく配列
+        [SerializeField] LogicBase[] skillLogic;        // 全てのスキルのLogicをアタッチしておく配列[SerializeField] HasSkillIconHandler hasSkillIconHandler;
+        [SerializeField] HasSkillIconHandler hasSkillIconHandler;
         Dictionary<SkillType, LogicBase> SkillLogicMap = new();        // 全スキルのマップ
         static readonly Dictionary<SkillType, LogicBase> OwnedSkills = new(); // プレイヤーが習得しているスキルのタイプとLogicのマップ
 
@@ -30,6 +31,7 @@ namespace Skill
             // AcquireSkill(SkillType.DeadlineSniper);
 
             ResultManager.Instance.OnTotalingResultData += OnResult;
+            hasSkillIconHandler.UpdateSkillIcons(new List<LogicBase>(OwnedSkills.Values));
         }
 
         /// <summary>
@@ -43,6 +45,8 @@ namespace Skill
             if (OwnedSkills.TryGetValue(skillType, out LogicBase owend)) { owend.LevelUp(); return; }
 
             OwnedSkills.Add(skillType, logic);
+            hasSkillIconHandler.UpdateSkillIcons(new List<LogicBase>(OwnedSkills.Values));
+            
             Debug.Log($"Acquired skill: {skillType}, Current Level: {logic.Level}");
         }
 

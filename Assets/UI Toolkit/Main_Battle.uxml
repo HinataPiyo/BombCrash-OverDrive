@@ -1,12 +1,27 @@
 <ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <ui:Template name="Temp_Icon" src="project://database/Assets/UI%20Toolkit/Temp_Icon.uxml?fileID=9197481963319205126&amp;guid=1150b132dc6fd3643bc23e2fa6a7f0a5&amp;type=3#Temp_Icon"/>
     <Style src="project://database/Assets/UI%20Toolkit/Style/text_style.uss?fileID=7433441132597879392&amp;guid=4a97e3238253ed740aaee30efd77f9d2&amp;type=3#text_style"/>
     <Style src="project://database/Assets/UI%20Toolkit/Style/level-bar.uss?fileID=7433441132597879392&amp;guid=c255daf9f7e661543be8391f2c8b02ed&amp;type=3#level-bar"/>
+    <Style src="project://database/Assets/UI%20Toolkit/Style/bomb-cooltime-bar.uss?fileID=7433441132597879392&amp;guid=89a5601e7c0bd5a4ba745440ba067f8d&amp;type=3#bomb-cooltime-bar"/>
     <ui:VisualElement name="root" style="flex-grow: 1;">
         <ui:Label text="time:9999s" name="elapsed-time-text" class="default-text" style="-unity-text-align: middle-center;"/>
         <ui:Label text="score:2000000" name="score-text" class="default-text" style="color: rgb(255, 218, 0); -unity-text-align: middle-center; font-size: 32px; margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0;"/>
-        <ui:VisualElement style="flex-grow: 1; position: absolute; bottom: 261px; right: 165px; width: 255px; flex-direction: row-reverse; align-items: center;">
-            <ui:Label text="Lv 10" name="level-value" class="default-text" style="-unity-text-align: middle-right; font-size: 26px; color: rgb(255, 255, 255); padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0; margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0;"/>
-            <ui:ProgressBar value="61" style="color: rgb(255, 255, 255); flex-grow: 1;"/>
+        <ui:VisualElement name="info-content" style="right: 165px; position: absolute; bottom: 200px; width: 350px;">
+            <ui:VisualElement name="level-view" style="flex-direction: row-reverse; align-items: center;">
+                <ui:Label text="Lv 10" name="level-value" class="default-text" style="-unity-text-align: middle-right; font-size: 42px; color: rgb(255, 255, 255); padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0; margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0; width: 25%;"/>
+                <ui:ProgressBar value="61" name="level-bar" class="level" style="color: rgb(255, 255, 255); flex-grow: 1;"/>
+            </ui:VisualElement>
+            <ui:VisualElement name="bomb-cooltime-view" style="flex-direction: row-reverse; align-items: center;">
+                <ui:ProgressBar value="26.9" name="cooltime-bar" high-value="64.5" class="bomb" style="color: rgb(255, 255, 255); flex-grow: 1;"/>
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="has-skills" style="position: absolute; bottom: 181px; left: 13%; width: 40%; height: 110px; background-color: rgb(84, 84, 84); flex-direction: row; padding-top: 5px; padding-right: 5px; padding-bottom: 5px; padding-left: 5px; justify-content: flex-start; border-top-width: 5px; border-right-width: 5px; border-bottom-width: 5px; border-left-width: 5px; border-top-left-radius: 12px; border-top-right-radius: 12px; border-bottom-right-radius: 12px; border-bottom-left-radius: 12px; border-left-color: rgb(202, 180, 33); border-right-color: rgb(202, 180, 33); border-top-color: rgb(202, 180, 33); border-bottom-color: rgb(202, 180, 33);">
+            <ui:Instance template="Temp_Icon"/>
+            <ui:Instance template="Temp_Icon" style="display: flex;"/>
+            <ui:Instance template="Temp_Icon"/>
+            <ui:Instance template="Temp_Icon" style="display: flex;"/>
+            <ui:Instance template="Temp_Icon" style="display: flex;"/>
+            <ui:Instance template="Temp_Icon"/>
         </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>

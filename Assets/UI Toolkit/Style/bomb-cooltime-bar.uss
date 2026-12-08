@@ -1,0 +1,6 @@
+:root {
+}
+
+.bomb .unity-progress-bar__progress {
+    background-color: rgb(58, 185, 241);
+}

@@ -1,7 +1,7 @@
 :root {
 }
 
-.unity-progress-bar__progress {
+.level .unity-progress-bar__progress {
     background-color: rgb(241, 237, 58);
 }
 
@@ -19,4 +19,9 @@
     border-right-color: rgb(43, 43, 43);
     border-top-color: rgb(43, 43, 43);
     border-bottom-color: rgb(43, 43, 43);
+}
+
+.level .unity-progress-bar__container {
+    max-height: none;
+    height: 50px;
 }

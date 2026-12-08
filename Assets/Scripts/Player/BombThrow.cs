@@ -7,6 +7,7 @@ public class BombThrow : MonoBehaviour, IPlayerModule
     public bool IsThrowing { get; private set; } = false;
     [SerializeField] Transform throwPoint;
     [SerializeField] Transform enemySpawnArea;
+    [SerializeField] BombCooltimeBar cooltimeBar;
 
     System.Action throwAnim;
 
@@ -32,6 +33,8 @@ public class BombThrow : MonoBehaviour, IPlayerModule
         bombPrefab = bomb;
         explosionPrefab = explosion;
         this.throwAnim = throwAnim;
+
+        cooltimeBar.SetValue(Status.GetThrowDuration(), Status.GetThrowDuration());
     }
 
     void Update()
@@ -53,13 +56,15 @@ public class BombThrow : MonoBehaviour, IPlayerModule
                 GameObject bomb = Instantiate(bombPrefab, transform.position, Quaternion.identity);
                 BombController ctrl = bomb.GetComponent<BombController>();
                 ctrl.Initialize(throwPoint.position, explosionPrefab, Status);
+                cooltimeBar.SetValue(0f, Status.GetThrowDuration());
                 IsThrowing = true;
             }
         }
         else
         {
             elapsed += Time.deltaTime;
-
+            cooltimeBar.SetValue(elapsed, Status.GetThrowDuration());
+            
             if (elapsed >= Status.GetThrowDuration())
             {
                 IsThrowing = false;

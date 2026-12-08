@@ -897,6 +897,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BombThrow
   throwPoint: {fileID: 119504031}
   enemySpawnArea: {fileID: 1894912838}
+  cooltimeBar: {fileID: 1520268660}
 --- !u!114 &257501258
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2760,6 +2761,7 @@ MonoBehaviour:
   skillLogic:
   - {fileID: 2128757760}
   - {fileID: 724979913}
+  hasSkillIconHandler: {fileID: 1520268659}
 --- !u!1 &836852083
 GameObject:
   m_ObjectHideFlags: 0
@@ -4820,6 +4822,8 @@ GameObject:
   - component: {fileID: 1520268655}
   - component: {fileID: 1520268656}
   - component: {fileID: 1520268658}
+  - component: {fileID: 1520268659}
+  - component: {fileID: 1520268660}
   - component: {fileID: 1520268657}
   m_Layer: 5
   m_Name: World_UIDocument
@@ -4925,6 +4929,30 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b1be56ec9ff718d4593af6e6534aeda9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LevelBar
+--- !u!114 &1520268659
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1520268653}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 577f8f84c29fd1d488ef568efe0dfeb1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HasSkillIconHandler
+--- !u!114 &1520268660
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1520268653}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: df37d559544be6644833b9f38d9bbac3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BombCooltimeBar
 --- !u!1 &1537815522
 GameObject:
   m_ObjectHideFlags: 0
@@ -6384,7 +6412,7 @@ Canvas:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2055276290}
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 3
   m_RenderMode: 2
   m_Camera: {fileID: 519420031}
