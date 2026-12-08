@@ -1,13 +1,14 @@
-using System.Linq;
+using System.Collections;
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
-using UnityEngine.UI;
 
 public class ResultUIController : MonoBehaviour
 {
     [SerializeField] TextMeshProUGUI time;
     [SerializeField] TextMeshProUGUI score;
     [SerializeField] TextMeshProUGUI level;
+    [SerializeField] TextMeshProUGUI getScraps;
 
     [Header("倒した敵")]
     [SerializeField] Transform killEnemyContent;
@@ -16,6 +17,8 @@ public class ResultUIController : MonoBehaviour
     [SerializeField] IconUI iconUIPrefab;
 
     Canvas canvas;
+
+    List<IconUI> icons = new List<IconUI>();
 
     void Awake()
     {
@@ -33,28 +36,64 @@ public class ResultUIController : MonoBehaviour
         time.text = "";
         score.text = "";
         level.text = "";
-        foreach(var i in GetComponentsInChildren<IconUI>()) Destroy(i.gameObject);
+        getScraps.text = "";
+        foreach (var i in GetComponentsInChildren<IconUI>()) Destroy(i.gameObject);
     }
 
     public void SetResultText(ResultData data)
     {
-        time.text = $"{data.Time:F1}s";
-        score.text = $"{data.Score}";
-        level.text = data.Level.ToString();
+        StartCoroutine(CountUpAnimation(time, data.Time));
+        StartCoroutine(CountUpAnimation(score, data.Score, 1f, true));
+        StartCoroutine(CountUpAnimation(level, data.Level, 2f, true));
+        StartCoroutine(CountUpAnimation(getScraps, data.GetScraps, 3f, true));
 
         foreach (var kill in data.Kills)
         {
             IconUI icon = Instantiate(iconUIPrefab, killEnemyContent);
             EnemyDataSO enemy = EnemySpawnController.Instance.GetEnemyDataByType(kill.Key);
-            icon.SetIcon(enemy.sprite);
-            icon.SetCount($"x{kill.Value}");
+            icon.Initialize($"x{kill.Value}", enemy.sprite);
+            icons.Add(icon);
         }
 
         foreach (var skill in data.Skills)
         {
             IconUI icon = Instantiate(iconUIPrefab, skillContent);
-            icon.SetIcon(skill.GetSkillData().icon);
-            icon.SetCount($"Lv{skill.Level + 1}");
+            icon.Initialize($"Lv{skill.Level + 1}", skill.GetSkillData().icon);
+            icons.Add(icon);
+        }
+
+        StartCoroutine(PopupIcons(3f, 0.2f));
+    }
+
+    /// <summary>
+    /// カウントアップ表示
+    /// </summary>
+    IEnumerator CountUpAnimation(TextMeshProUGUI text, float target, float startDely = 0f, bool isInt = false)
+    {
+        yield return new WaitForSeconds(startDely);
+
+        float duration = 2f;
+        float current = 0;
+        while (current < target)
+        {
+            // 目標値まで1秒で終了
+            current += target / duration * Time.deltaTime;
+            text.text = isInt ? $"{(int)current}" : $"{current:F1}";
+            yield return null;
+        }
+        text.text = isInt ? $"{(int)target}" : $"{target:F1}";
+    }
+
+    /// <summary>
+    /// アイコンを順に表示する
+    /// </summary>
+    IEnumerator PopupIcons(float startDelay, float interval)
+    {
+        yield return new WaitForSeconds(startDelay);
+        foreach (var i in icons) 
+        {
+            i.PopupAnimation();
+            yield return new WaitForSeconds(interval);
         }
     }
 

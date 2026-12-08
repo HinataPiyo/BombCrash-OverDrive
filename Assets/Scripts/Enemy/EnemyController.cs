@@ -84,6 +84,12 @@ public class EnemyController : MonoBehaviour, IPlayerAffectable
     /// </summary>
     void TimeUp()
     {
+        if(GameManager.Instance.State == GameState.Result)
+        {
+            Destroy(gameObject);
+            return;
+        }
+        
         IsTimeUp = true;
         GameManager.Instance.ChangeState(GameState.Paused);
         ResultManager.Instance.StartResult(this);

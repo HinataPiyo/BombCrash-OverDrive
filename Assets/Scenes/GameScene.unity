@@ -6458,6 +6458,7 @@ MonoBehaviour:
   time: {fileID: 1745677690}
   score: {fileID: 1984782376}
   level: {fileID: 1318219480}
+  getScraps: {fileID: 292888635}
   killEnemyContent: {fileID: 8915807}
   skillContent: {fileID: 1688435541}
   iconUIPrefab: {fileID: -8866046947395707718, guid: e654fe5bf0b2e6d4db69322d28518ece, type: 3}

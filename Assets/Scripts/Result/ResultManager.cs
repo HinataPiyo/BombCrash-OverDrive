@@ -4,12 +4,22 @@ using Skill;
 using Unity.Cinemachine;
 using UnityEngine;
 using UnityEngine.Playables;
+using UnityEngine.Rendering;
 
+
+/// <summary>
+/// Time：どれだけ生き残れたか
+/// Score：どれだけ素早く敵を処理できたか
+/// Scraps：敵を倒して得た、次のプレイにつながる報酬
+/// </summary>
 public class ResultData
 {
+    // 通常敵1体につき1スクラップを保証し、スコアから最大で撃破数の20%相当をボーナスとして加えます
+    public static readonly float ScrapsPerScore = 0.2f;
     public int Score;
     public float Time;
     public int Level;
+    public int GetScraps;
     public Dictionary<EnemyType, int> Kills = new Dictionary<EnemyType, int>();
     public List<LogicBase> Skills = new List<LogicBase>();
 }
@@ -68,11 +78,17 @@ public class ResultManager : SceneSingleton<ResultManager>
         ResultData.Level = level;
     }
 
+    void CalculateScraps(int kills, int score)
+    {
+        ResultData.GetScraps = kills + (int)(score * ResultData.ScrapsPerScore);
+    }
+
     public void Reset()
     {
         ResultData.Score = 0;
         ResultData.Time = 0;
         ResultData.Level = 0;
+        ResultData.GetScraps = 0;
         ResultData.Kills.Clear();
         ResultData.Skills.Clear();
     }
@@ -84,8 +100,11 @@ public class ResultManager : SceneSingleton<ResultManager>
     {
         this.gameOver_Enemy = gameOver_Enemy;
         GameManager.Instance.ChangeState(GameState.Result);
+
+        // リザルト計算
         OnTotalingResultData?.Invoke();
-        ui.SetResultText(ResultData);
+        CalculateScraps(ResultData.Kills.Count, ResultData.Score);
+
         StartCoroutine(ResultRoutine());
     }
 
@@ -123,6 +142,8 @@ public class ResultManager : SceneSingleton<ResultManager>
 
         // ムービーが停止するまで待機
         yield return new WaitUntil(() => result_Director.state == PlayState.Paused);
+
+        ui.SetResultText(ResultData);
 
     }
 }
