@@ -14,7 +14,7 @@ public interface IActivatable
 }
 
 namespace Skill
-{    
+{
     /// <summary>
     /// スキルの基底クラス
     /// </summary>
@@ -33,19 +33,16 @@ namespace Skill
         /// </summary>
         protected virtual void Cooldown(SkillBaseSO baseSO)
         {
-            isStopped = GameManager.Instance.State != GameState.Playing;
-            if(!isStopped) isStopped = true;
+            if (GameManager.Instance.State != GameState.Playing) return;
 
             elapsedTime += Time.deltaTime;
-            if(elapsedTime >= baseSO.cooldown)
+            if (elapsedTime >= baseSO.cooldown)
             {
-                if(isStopped) return;
-
                 FireSkill();
                 elapsedTime = 0f;
             }
         }
-        
+
         public abstract void FireSkill();       // スキル発動の処理
         public abstract void LevelUp();         // スキルレベルアップの処理
     }

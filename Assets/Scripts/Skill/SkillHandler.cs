@@ -3,6 +3,7 @@ namespace Skill
     using System.Collections.Generic;
     using System.Linq;
     using UnityEngine;
+    using UnityEngine.InputSystem;
 
     public class SkillHandler : MonoBehaviour, IResultable
     {
