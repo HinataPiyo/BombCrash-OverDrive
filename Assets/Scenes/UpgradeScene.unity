@@ -371,6 +371,13 @@ MonoBehaviour:
   nodeParent: {fileID: 327754535}
   lineParent: {fileID: 1721619089}
   linePrefab: {fileID: 1596385772869081326, guid: a60d5b343f4120b43887afd795d6755d, type: 3}
+  maxX: 500
+  minX: -500
+  maxY: 500
+  minY: -500
+  zoomSpeed: 0.1
+  minZoom: 0.5
+  maxZoom: 2
 --- !u!1 &327754534
 GameObject:
   m_ObjectHideFlags: 0
