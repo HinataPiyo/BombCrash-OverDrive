@@ -33,8 +33,6 @@ public class BombThrow : MonoBehaviour, IPlayerModule
         bombPrefab = bomb;
         explosionPrefab = explosion;
         this.throwAnim = throwAnim;
-
-        cooltimeBar.SetValue(Status.GetThrowDuration(), Status.GetThrowDuration());
     }
 
     void Update()

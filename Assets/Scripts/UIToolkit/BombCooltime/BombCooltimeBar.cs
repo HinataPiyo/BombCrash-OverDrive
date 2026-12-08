@@ -11,7 +11,7 @@ public class BombCooltimeBar : MonoBehaviour
     void OnUIReload(PanelRenderer panel, VisualElement root, int version)
     {
         bar = root.Q<ProgressBar>("cooltime-bar");
-        SetValue(0f, 1f);
+        SetValue(1f, 1f);       // 最初は投擲できる状態なので満タン
     }
     void OnDisable()
     {

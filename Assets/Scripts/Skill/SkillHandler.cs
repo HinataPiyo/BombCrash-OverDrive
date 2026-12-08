@@ -31,7 +31,6 @@ namespace Skill
             // AcquireSkill(SkillType.DeadlineSniper);
 
             ResultManager.Instance.OnTotalingResultData += OnResult;
-            hasSkillIconHandler.UpdateSkillIcons(new List<LogicBase>(OwnedSkills.Values));
         }
 
         /// <summary>

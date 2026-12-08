@@ -22,6 +22,8 @@ public class HasSkillIconHandler : MonoBehaviour
     {
         container = root.Q("has-skills");
         icons = container.Query<Image>("icon-image").ToList();
+
+        UpdateSkillIcons(new List<LogicBase>());
     }
 
     public void UpdateSkillIcons(List<LogicBase> skills)
