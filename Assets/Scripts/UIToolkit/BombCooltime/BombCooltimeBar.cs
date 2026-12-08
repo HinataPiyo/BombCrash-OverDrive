@@ -20,6 +20,7 @@ public class BombCooltimeBar : MonoBehaviour
 
     public void SetValue(float v, float max)
     {
+        if(bar == null) return;
         bar.highValue = max;
         bar.value = v;
     }

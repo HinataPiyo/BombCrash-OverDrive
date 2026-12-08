@@ -144,6 +144,6 @@ public class ResultManager : SceneSingleton<ResultManager>
         yield return new WaitUntil(() => result_Director.state == PlayState.Paused);
 
         ui.SetResultText(ResultData);
-
+        ScrapResource.Add(ResultData.GetScraps);        // スクラップを追加する
     }
 }

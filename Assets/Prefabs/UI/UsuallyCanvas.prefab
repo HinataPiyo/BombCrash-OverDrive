@@ -252,6 +252,7 @@ GameObject:
   - component: {fileID: 4060465430403403488}
   - component: {fileID: 4359921460293932192}
   - component: {fileID: 1485902782257739016}
+  - component: {fileID: 3077441028934922489}
   m_Layer: 5
   m_Name: Resource_Field
   m_TagString: Untagged
@@ -317,6 +318,19 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 3.16
+--- !u!114 &3077441028934922489
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2063277009928451705}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f3149472ae3fa144aa200b4c210bb372, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ScrapUI
+  text: {fileID: 2703305519975386373}
 --- !u!1 &7802687150530597115
 GameObject:
   m_ObjectHideFlags: 0
