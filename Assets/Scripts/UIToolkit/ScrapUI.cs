@@ -19,4 +19,9 @@ public class ScrapUI : MonoBehaviour
         else
             text.text = ScrapResource.GetString();
     }
+
+    void OnDisable()
+    {
+        ScrapResource.OnChange -= UpdateScrapView;
+    }
 }

@@ -36,7 +36,7 @@ public class SkillTreeUIHandler : MonoBehaviour
     /// </summary>
     void UpdateCost()
     {
-        if (selectedNode != null)
+        if (selectedNode != null && selectedNode.CurrentState != SkillNode.State.Released)
             cost.text = selectedNode.GetCost().ToString("#,###");
         else cost.text = "";
     }
@@ -57,11 +57,12 @@ public class SkillTreeUIHandler : MonoBehaviour
     {
         if (selectedNode == null) return;
 
-        // 解放する
+        // ノードを解放状態にする
         selectedNode.ChangeState(SkillNode.State.Released);
+
+        // スクラップを減らす
         ScrapResource.Sub(selectedNode.GetCost());
         UpdateCost();
-        HasEnoughScrap();
         OnRelease?.Invoke(selectedNode);
 
         releaseButton.interactable = false;
@@ -75,7 +76,6 @@ public class SkillTreeUIHandler : MonoBehaviour
         if (releaseButton.interactable == false) return;
         if (selectedNode == null)
         {
-            Debug.Log($"<color=red>Not enough scrap</color> for {selectedNode.name}");
             releaseButton.interactable = false;
             return;
         }

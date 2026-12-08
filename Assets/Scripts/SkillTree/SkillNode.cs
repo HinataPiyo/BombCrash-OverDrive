@@ -33,9 +33,6 @@ public abstract class SkillNode : MonoBehaviour
     {
         CurrentState = value;
         button.image.color = GetColorByState();
-
-        // 解放済みの場合コストを0にする
-        if(value == State.Released) cost = 0;
     }
 
     /// <summary>
