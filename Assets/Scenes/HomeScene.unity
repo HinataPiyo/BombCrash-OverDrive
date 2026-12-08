@@ -1107,6 +1107,7 @@ GameObject:
   - component: {fileID: 1918519653}
   - component: {fileID: 1918519652}
   - component: {fileID: 1918519651}
+  - component: {fileID: 1918519654}
   m_Layer: 5
   m_Name: SkillTreeButton
   m_TagString: Untagged
@@ -1216,6 +1217,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1918519649}
   m_CullTransparentMesh: 1
+--- !u!114 &1918519654
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1918519649}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3f9d2286738fddf4bb986d93c19afcb8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SceneChangeButton
+  targetScene: 2
 --- !u!1 &1985433943
 GameObject:
   m_ObjectHideFlags: 0
