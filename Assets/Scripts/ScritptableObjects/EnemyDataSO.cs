@@ -6,7 +6,7 @@ public enum EnemyType { Normal, Boss }
 [CreateAssetMenu(fileName = "EnemyDataSO", menuName = "EnemyDataSO")]
 public class EnemyDataSO : ScriptableObject
 {
-    public MovementType type = MovementType.Idle;
+    public MovementType movetype = MovementType.Idle;
     public EnemyType enemyType = EnemyType.Normal;
     public GameObject enemyBasePrefab;
     public Sprite sprite;
@@ -30,7 +30,7 @@ public class EnemyDataSO : ScriptableObject
 
         public CopyData(EnemyDataSO data)
         {
-            moveType = data.type;
+            moveType = data.movetype;
             enemyType = data.enemyType;
             enemyBasePrefab = data.enemyBasePrefab;
             sprite = data.sprite;

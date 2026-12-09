@@ -4,7 +4,6 @@ using Skill;
 using Unity.Cinemachine;
 using UnityEngine;
 using UnityEngine.Playables;
-using UnityEngine.Rendering;
 
 
 /// <summary>
@@ -20,7 +19,7 @@ public class ResultData
     public float Time;
     public int Level;
     public int GetScraps;
-    public Dictionary<EnemyType, int> Kills = new Dictionary<EnemyType, int>();
+    public Dictionary<MovementType, int> Kills = new Dictionary<MovementType, int>();
     public List<LogicBase> Skills = new List<LogicBase>();
 }
 
@@ -52,10 +51,10 @@ public class ResultManager : SceneSingleton<ResultManager>
     /// <summary>
     /// 倒した敵をカウントする
     /// </summary>
-    public void AddKillEnemy(EnemyType type)
+    public void AddKillEnemy(MovementType type)
     {
-        if (!ResultData.Kills.ContainsKey(type)) ResultData.Kills[type] = 1;
-        else ResultData.Kills[type]++;
+        if (!ResultData.Kills.ContainsKey(type)) ResultData.Kills[type] = 0;
+        ResultData.Kills[type]++;
     }
 
     public void SetSkill(List<LogicBase> skills)

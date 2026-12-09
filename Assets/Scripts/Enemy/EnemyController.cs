@@ -110,7 +110,7 @@ public class EnemyController : MonoBehaviour, IPlayerAffectable
     {
         ExpManager.I.SpawnExp(transform.position);
         ScoreCalculator.I.AddScore(transform.position, data.duration, Mathf.CeilToInt(ElapsedTime));
-        ResultManager.Instance.AddKillEnemy(data.enemyType);
+        ResultManager.Instance.AddKillEnemy(data.moveType);
         Destroy(gameObject);
     }
 

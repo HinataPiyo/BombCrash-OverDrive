@@ -13,7 +13,7 @@ public class EnemySpawnController : SceneSingleton<EnemySpawnController>, IResul
     float m_elapsed;
     int addedEnemyCount = 0;
 
-    public EnemyDataSO GetEnemyDataByType(EnemyType type) => spawnSchedule.GetEnemyDataByType(type);
+    public EnemyDataSO GetEnemyDataByType(MovementType type) => spawnSchedule.GetEnemyDataByType(type);
 
     public class Area
     {

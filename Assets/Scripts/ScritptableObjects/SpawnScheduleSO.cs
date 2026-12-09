@@ -67,8 +67,8 @@ public class SpawnScheduleSO : ScriptableObject
     /// <summary>
     /// 指定したタイプの敵を取得する
     /// </summary>
-    public EnemyDataSO GetEnemyDataByType(EnemyType type)
+    public EnemyDataSO GetEnemyDataByType(MovementType type)
     {
-        return enemyDatas.FirstOrDefault(e => e.enemyType == type);
+        return enemyDatas.FirstOrDefault(e => e.movetype == type);
     }
 }

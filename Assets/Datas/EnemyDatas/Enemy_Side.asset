@@ -12,9 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 053092986e59d0449ab52c13884c4b93, type: 3}
   m_Name: Enemy_Side
   m_EditorClassIdentifier: Assembly-CSharp::EnemyDataSO
-  type: 2
+  movetype: 2
   enemyType: 0
-  expType: 0
   enemyBasePrefab: {fileID: 7286056155762153013, guid: c3ff83d023a86d144ac2e17c4beea50a, type: 3}
   sprite: {fileID: 21300000, guid: f1d94bee78dc9b54e839e67b5074aa33, type: 3}
   duration: 10
