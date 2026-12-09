@@ -9,7 +9,11 @@ public abstract class TransitionButtonBase : MonoBehaviour
     {
         btn = GetComponent<Button>();
         btn.onClick.AddListener(ButtonOnClick);
+
+        Initialize();
     }
+
+    protected virtual void Initialize() { }
 
     protected abstract void ButtonOnClick();
 }
