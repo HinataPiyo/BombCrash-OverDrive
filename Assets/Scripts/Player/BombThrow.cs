@@ -3,7 +3,7 @@ using UnityEngine.InputSystem;
 
 public class BombThrow : MonoBehaviour, IPlayerModule
 {
-    public UpgradeCalculator Status { get; private set; }
+    public UpgradeRunCalculator Status { get; private set; }
     public bool IsThrowing { get; private set; } = false;
     [SerializeField] PlayerInput playerInput;
     [SerializeField] Transform throwPoint;
@@ -29,8 +29,8 @@ public class BombThrow : MonoBehaviour, IPlayerModule
         minY = offset - y;
         maxY = offset + y;
     }
-    public void Initialize(UpgradeCalculator upgrader) { Status = upgrader; }
-    public void Initialize(UpgradeCalculator upgrader, GameObject bomb,
+    public void Initialize(UpgradeRunCalculator upgrader) { Status = upgrader; }
+    public void Initialize(UpgradeRunCalculator upgrader, GameObject bomb,
         GameObject explosion, float aimVerticalSpeed, System.Action throwAnim)
     {
         Status = upgrader;

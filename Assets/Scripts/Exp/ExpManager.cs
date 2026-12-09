@@ -44,9 +44,9 @@ public class ExpManager : MonoBehaviour, IResultable
         { ExpType.Rare, 0.25f },
         { ExpType.Epic, 0.05f }
     };
-    UpgradeCalculator upgrader;
+    UpgradeRunCalculator upgrader;
 
-    public void Initialize(UpgradeCalculator _upgrader)
+    public void Initialize(UpgradeRunCalculator _upgrader)
     {
         upgrader = _upgrader;
         Debug.Log("Current level: " + upgrader.CurrentLevel);

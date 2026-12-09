@@ -1,7 +1,7 @@
 using Unity.Collections.LowLevel.Unsafe;
 using UnityEngine;
 
-public class UpgradeCalculator
+public class UpgradeRunCalculator
 {
     public int CurrentLevel { get; private set; } = 0;
     public int CurrentPlayerSkillLevel { get; private set; } = 0;
@@ -17,7 +17,7 @@ public class UpgradeCalculator
 
     // その他の係数があれば追加
 
-    public UpgradeCalculator(
+    public UpgradeRunCalculator(
         float currentStrength,
         float moveSpeed,
         float throwPower,

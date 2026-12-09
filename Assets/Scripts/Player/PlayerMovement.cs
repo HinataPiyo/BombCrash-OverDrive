@@ -14,9 +14,9 @@ public class PlayerMovement : MonoBehaviour, IPlayerModule
     float maxX;
     float direction;
 
-    public UpgradeCalculator Status { get; private set; }
+    public UpgradeRunCalculator Status { get; private set; }
 
-    public void Initialize(UpgradeCalculator upgrader)
+    public void Initialize(UpgradeRunCalculator upgrader)
     {
         Status = upgrader;
     }

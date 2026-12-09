@@ -15,7 +15,7 @@ public class PlayerController : MonoBehaviour
 
     Animator anim;
 
-    public UpgradeCalculator Upgrader { get; private set; }
+    public UpgradeRunCalculator Upgrader { get; private set; }
 
 
     void Awake()
