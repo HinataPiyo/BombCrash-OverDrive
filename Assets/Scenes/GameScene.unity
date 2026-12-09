@@ -897,6 +897,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 51f4de21f58445f4e9c03c4fd6bc8d50, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BombThrow
+  playerInput: {fileID: 257501259}
   throwPoint: {fileID: 119504031}
   enemySpawnArea: {fileID: 1894912838}
   cooltimeBar: {fileID: 1520268660}

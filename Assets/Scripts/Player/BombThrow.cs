@@ -5,11 +5,15 @@ public class BombThrow : MonoBehaviour, IPlayerModule
 {
     public UpgradeCalculator Status { get; private set; }
     public bool IsThrowing { get; private set; } = false;
+    [SerializeField] PlayerInput playerInput;
     [SerializeField] Transform throwPoint;
     [SerializeField] Transform enemySpawnArea;
     [SerializeField] BombCooltimeBar cooltimeBar;
 
     System.Action throwAnim;
+    InputAction aimAction;
+
+    float direction;
 
     float m_aimVerticalSpeed;
     GameObject bombPrefab;
@@ -19,6 +23,7 @@ public class BombThrow : MonoBehaviour, IPlayerModule
 
     void Awake()
     {
+        aimAction = playerInput.actions.FindAction("Aim");
         float y = enemySpawnArea.localScale.y / 2;
         float offset = enemySpawnArea.position.y;
         minY = offset - y;
@@ -37,10 +42,13 @@ public class BombThrow : MonoBehaviour, IPlayerModule
 
     void Update()
     {
-        if(GameManager.Instance.State != GameState.Playing) return;
+        if(GameManager.Instance.State != GameState.Playing)
+        {
+            direction = 0;
+            return;
+        }
         
-        float ver = Keyboard.current.upArrowKey.isPressed ? 1 : Keyboard.current.downArrowKey.isPressed ? -1 : 0;
-        Vector3 point = new Vector3(0f, ver, 0f) * m_aimVerticalSpeed * Time.deltaTime;
+        Vector3 point = new Vector3(0f, direction, 0f) * m_aimVerticalSpeed * Time.deltaTime;
         // 移動範囲を制限する
         Vector3 nextPos = throwPoint.position + point;
         nextPos.y = Mathf.Clamp(nextPos.y, minY, maxY);
@@ -69,5 +77,10 @@ public class BombThrow : MonoBehaviour, IPlayerModule
                 elapsed = 0f;
             }
         }
+    }
+
+    public void OnAim(InputValue value)
+    {
+        direction = value.Get<float>();
     }
 }

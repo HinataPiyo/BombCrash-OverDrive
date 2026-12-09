@@ -35,7 +35,11 @@ public class PlayerMovement : MonoBehaviour, IPlayerModule
 
     void Update()
     {
-        if (GameManager.Instance.State != GameState.Playing) return;
+        if (GameManager.Instance.State != GameState.Playing)
+        {
+            direction = 0;
+            return;
+        }
 
         // 移動量計算(dirが0でないときは移動する)
         float moveAmount = direction * Status.GetMoveSpeed() * Time.deltaTime;
