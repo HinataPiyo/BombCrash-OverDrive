@@ -48,6 +48,9 @@ public class SkillTreeController : MonoBehaviour
             rt.localPosition = nodePosition - (Vector3)(dir * lineOffset);
             rt.localRotation = Quaternion.Euler(0f, 0f, Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg);
         }
+
+        // 初期ズーム
+        nodeParent.localScale = minZoom * Vector3.one;
     }
 
     /// <summary>

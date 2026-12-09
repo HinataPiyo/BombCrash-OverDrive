@@ -3,22 +3,20 @@
 
 .button {
     transition-duration: 0.3s;
-    background-color: rgb(229, 225, 225);
     transition-timing-function: ease-out-bounce;
 }
 
 .button:hover {
     transition-duration: 0.1s;
-    background-color: rgb(255, 210, 210);
     translate: 0 -5px;
     transition-timing-function: ease-out;
     rotate: 1deg;
     scale: 1.05 1.05;
+    -unity-background-image-tint-color: rgb(255, 150, 150);
 }
 
 .button:active {
     transition-duration: 0.2s;
-    background-color: rgb(255, 245, 210);
     translate: 0 5px;
     transition-timing-function: ease-out-elastic;
     scale: 0.98 0.98;
