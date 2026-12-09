@@ -56,6 +56,9 @@ TagManager:
   - name: Bomb
     uniqueID: 4095420011
     locked: 0
+  - name: Foreground
+    uniqueID: 3466076469
+    locked: 0
   - name: Player
     uniqueID: 1228348757
     locked: 0

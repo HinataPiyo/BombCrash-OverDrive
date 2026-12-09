@@ -5,6 +5,9 @@ public class EnemySpawnController : SceneSingleton<EnemySpawnController>, IResul
 {
     [SerializeField] Transform enemySpawnArea;
     [SerializeField] SpawnScheduleSO spawnSchedule;
+    [Header("ダメージを受けたときのUI")]
+    [SerializeField] TextUI damageUI;
+    [SerializeField] Canvas displayCnavas;
     public Area SpawnArea { get; private set; }
     public float ElapsedTime { get; private set; } = 0f;
     float m_elapsed;
@@ -120,7 +123,9 @@ public class EnemySpawnController : SceneSingleton<EnemySpawnController>, IResul
 
         GameObject obj = Instantiate(data.enemyBasePrefab, spawnPos, Quaternion.identity);
         EnemyController ctrl = obj.GetComponent<EnemyController>();
+        DamageHandler dh = ctrl.GetComponent<DamageHandler>();
         ctrl.Initialize(data, spawnedEnemies.Count); // ソートオーダーは生成順にする
+        dh.m_onDamage += SetDamageUI;
         spawnedEnemies.Add(ctrl);
     }
 
@@ -159,5 +164,11 @@ public class EnemySpawnController : SceneSingleton<EnemySpawnController>, IResul
     {
         spawnedEnemies.Remove(enemy);
         Destroy(enemy.gameObject);
+    }
+
+    void SetDamageUI(Vector2 pos, float damage)
+    {
+        TextUI ui = Instantiate(damageUI,pos, Quaternion.identity, displayCnavas.transform);
+        ui.SetText(damage.ToString("F0"));
     }
 }

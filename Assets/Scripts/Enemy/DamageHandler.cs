@@ -5,17 +5,14 @@ public class DamageHandler : MonoBehaviour
     float maxDurability;
     float currentDurability;
 
-    System.Action m_hitAnim;
-    System.Action m_dieAction;
+    public event System.Action m_hitAnim;
+    public event System.Action<Vector2, float> m_onDamage;
+    public event System.Action m_dieAction;
 
-
-
-    public void Initialize(float _maxDurability, System.Action hitAnim, System.Action dieAction)
+    public void Initialize(float _maxDurability)
     {
         maxDurability = _maxDurability;
         currentDurability = maxDurability;
-        m_hitAnim = hitAnim;
-        m_dieAction = dieAction;
     }
 
     /// <summary>
@@ -24,7 +21,10 @@ public class DamageHandler : MonoBehaviour
     /// <param name="damage">ダメージ量</param>
     public void TakeDamage(float damage)
     {
+        if(GameManager.Instance.State != GameState.Playing) return;
+        
         currentDurability = Mathf.Clamp(currentDurability - damage, 0f, maxDurability);
+        m_onDamage?.Invoke(transform.position, damage);
 
         if(currentDurability <= 0f)
         {
@@ -32,6 +32,6 @@ public class DamageHandler : MonoBehaviour
             return;
         }
 
-        m_hitAnim.Invoke();
+        m_hitAnim?.Invoke();
     }
 }

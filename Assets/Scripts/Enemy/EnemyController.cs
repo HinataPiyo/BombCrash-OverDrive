@@ -25,6 +25,8 @@ public class EnemyController : MonoBehaviour, IPlayerAffectable
     public void SetAffectedByPlayer(bool affected) => IsAffectedByPlayer = affected;
     // ---
 
+    public event System.Action<float> OnDamage;
+
     public void Initialize(EnemyDataSO.CopyData _data, int sortingOrder)
     {
         data = _data;
@@ -45,7 +47,9 @@ public class EnemyController : MonoBehaviour, IPlayerAffectable
         modules = allModules.Where(m => data.moveType.HasFlag(m.Type)).ToList();
         modules.ForEach(m => m.Initialize(data, Random.Range(data.moveSpeedMin, data.moveSpeedMax)));
 
-        damageHandler.Initialize(data.durability, HitAnimation, DieAction);
+        damageHandler.Initialize(data.durability);
+        damageHandler.m_hitAnim += HitAnimation;
+        damageHandler.m_dieAction += DieAction;
 
         anim.SetTrigger("Spawn");
     }
