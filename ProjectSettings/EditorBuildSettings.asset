@@ -15,4 +15,5 @@ EditorBuildSettings:
     path: Assets/Scenes/UpgradeScene.unity
     guid: ad68ff00c62497742a58be97f822c35b
   m_configObjects:
+    com.unity.input.settings: {fileID: 11400000, guid: 8c520763088152840a64812537b0c8a0, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
