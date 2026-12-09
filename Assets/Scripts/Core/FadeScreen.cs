@@ -10,7 +10,7 @@ public class FadeScreen : SceneSingleton<FadeScreen>
 {
     [SerializeField] CanvasGroup canvasGroup;
 
-    const float WAIT_BLACK_SCREEN_DURATION = 1f;
+    const float WAIT_BLACK_SCREEN_DURATION = 0.2f;
     readonly WaitForSeconds waitBlackScreenDuration = new WaitForSeconds(WAIT_BLACK_SCREEN_DURATION);
 
     void Start()
@@ -19,12 +19,12 @@ public class FadeScreen : SceneSingleton<FadeScreen>
         StartCoroutine(FadeOutCoroutine());
     }
 
-    public IEnumerator FadeInCoroutine(float duration = 1f)
+    public IEnumerator FadeInCoroutine(float duration = 0.5f)
     {
         yield return FadeCanvasGroup(canvasGroup.alpha, 1f, duration);
     }
 
-    public IEnumerator FadeOutCoroutine(float duration = 1f)
+    public IEnumerator FadeOutCoroutine(float duration = 0.5f)
     {
         yield return FadeCanvasGroup(canvasGroup.alpha, 0f, duration);
     }
@@ -33,7 +33,7 @@ public class FadeScreen : SceneSingleton<FadeScreen>
     /// 暗転して、完全に暗くなった時点で onBlackScreen を呼び、待機後にフェードアウトする
     /// </summary>
     /// <param name="onBlackScreen">画面が真っ暗になった瞬間に一度だけ呼ばれる処理</param>
-    public IEnumerator FadeInToFadeOut(Action onBlackScreen = null, float duration = 1f)
+    public IEnumerator FadeInToFadeOut(Action onBlackScreen = null, float duration = 0.5f)
     {
         yield return FadeInCoroutine(duration);
         onBlackScreen?.Invoke();
@@ -56,7 +56,7 @@ public class FadeScreen : SceneSingleton<FadeScreen>
         canvasGroup.blocksRaycasts = end > 0f;
     }
 
-    public void StartFadeInToFadeOut(Action onBlackScreen = null) => StartCoroutine(FadeInToFadeOut(onBlackScreen));
+    public void StartFadeInToFadeOut(Action onBlackScreen = null) => StartCoroutine(FadeInToFadeOut(onBlackScreen, 0.5f));
 
     public void StartFadeIn()
     {
