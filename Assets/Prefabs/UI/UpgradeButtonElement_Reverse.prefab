@@ -12,14 +12,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: UpgradeButtonElement_Reverse
       objectReference: {fileID: 0}
-    - target: {fileID: 2014355739515335681, guid: 2eb0f2acb95477f4293db9fc1fc421ad, type: 3}
-      propertyPath: m_SizeDelta.x
-      value: -30
-      objectReference: {fileID: 0}
-    - target: {fileID: 2014355739515335681, guid: 2eb0f2acb95477f4293db9fc1fc421ad, type: 3}
-      propertyPath: m_AnchoredPosition.x
-      value: -15
-      objectReference: {fileID: 0}
     - target: {fileID: 2130201086948389085, guid: 2eb0f2acb95477f4293db9fc1fc421ad, type: 3}
       propertyPath: m_AnchoredPosition.x
       value: -100

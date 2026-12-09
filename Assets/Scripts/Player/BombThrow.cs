@@ -1,9 +1,8 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class BombThrow : MonoBehaviour, IPlayerModule
+public class BombThrow : MonoBehaviour
 {
-    public UpgradeRunCalculator Status { get; private set; }
     public bool IsThrowing { get; private set; } = false;
     [SerializeField] PlayerInput playerInput;
     [SerializeField] Transform throwPoint;
@@ -11,7 +10,6 @@ public class BombThrow : MonoBehaviour, IPlayerModule
     [SerializeField] BombCooltimeBar cooltimeBar;
 
     System.Action throwAnim;
-    InputAction aimAction;
 
     float direction;
 
@@ -21,23 +19,27 @@ public class BombThrow : MonoBehaviour, IPlayerModule
     float elapsed = 0f;      // 経過時間
     float minY, maxY;
 
+    UpgradeRunCalculator upgrade;
+
     void Awake()
     {
-        aimAction = playerInput.actions.FindAction("Aim");
         float y = enemySpawnArea.localScale.y / 2;
         float offset = enemySpawnArea.position.y;
         minY = offset - y;
         maxY = offset + y;
     }
-    public void Initialize(UpgradeRunCalculator upgrader) { Status = upgrader; }
-    public void Initialize(UpgradeRunCalculator upgrader, GameObject bomb,
-        GameObject explosion, float aimVerticalSpeed, System.Action throwAnim)
+
+    public void Initialize(GameObject bomb, GameObject explosion, float aimVerticalSpeed, System.Action throwAnim)
     {
-        Status = upgrader;
         m_aimVerticalSpeed = aimVerticalSpeed;
         bombPrefab = bomb;
         explosionPrefab = explosion;
         this.throwAnim = throwAnim;
+    }
+
+    void Start()
+    {
+        upgrade = GameManager.Instance.RunCalculator;
     }
 
     void Update()
@@ -61,17 +63,17 @@ public class BombThrow : MonoBehaviour, IPlayerModule
                 throwAnim.Invoke();     // 投擲アニメーションを再生
                 GameObject bomb = Instantiate(bombPrefab, transform.position, Quaternion.identity);
                 BombController ctrl = bomb.GetComponent<BombController>();
-                ctrl.Initialize(throwPoint.position, explosionPrefab, Status);
-                cooltimeBar.SetValue(0f, Status.GetThrowDuration());
+                ctrl.Initialize(throwPoint.position, explosionPrefab, upgrade);
+                cooltimeBar.SetValue(0f, upgrade.GetThrowDuration());
                 IsThrowing = true;
             }
         }
         else
         {
             elapsed += Time.deltaTime;
-            cooltimeBar.SetValue(elapsed, Status.GetThrowDuration());
+            cooltimeBar.SetValue(elapsed, upgrade.GetThrowDuration());
             
-            if (elapsed >= Status.GetThrowDuration())
+            if (elapsed >= upgrade.GetThrowDuration())
             {
                 IsThrowing = false;
                 elapsed = 0f;

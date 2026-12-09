@@ -18,6 +18,7 @@ public class ExpManager : MonoBehaviour, IResultable
     [SerializeField] LevelBar levelBar;
 
     int currentExpAmount = 0;
+    UpgradeRunCalculator upgrader;
 
     /// <summary>
     /// 経験値の移動に必要なデータを保持するクラス
@@ -44,16 +45,7 @@ public class ExpManager : MonoBehaviour, IResultable
         { ExpType.Rare, 0.25f },
         { ExpType.Epic, 0.05f }
     };
-    UpgradeRunCalculator upgrader;
 
-    public void Initialize(UpgradeRunCalculator _upgrader)
-    {
-        upgrader = _upgrader;
-        Debug.Log("Current level: " + upgrader.CurrentLevel);
-
-        // テスト: 経験値を大量に追加してレベルアップを確認 
-        // for(int i = 0; i < 100; i++) AddExp(ExpType.Epic);
-    }
 
     void Awake()
     {
@@ -63,6 +55,7 @@ public class ExpManager : MonoBehaviour, IResultable
     void Start()
     {
         ResultManager.Instance.OnTotalingResultData += OnResult;
+        upgrader = GameManager.Instance.RunCalculator;
     }
 
     void Update()

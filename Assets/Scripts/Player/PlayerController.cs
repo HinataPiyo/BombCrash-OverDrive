@@ -15,24 +15,16 @@ public class PlayerController : MonoBehaviour
 
     Animator anim;
 
-    public UpgradeRunCalculator Upgrader { get; private set; }
-
-
     void Awake()
     {
-        Upgrader = data.InitializeUpgrader();
-
         movement = GetComponent<PlayerMovement>();
         bombThrow = GetComponent<BombThrow>();
         anim = GetComponentInChildren<Animator>();
-
-        movement.Initialize(Upgrader);
-        bombThrow.Initialize(Upgrader, data.bombPrefab, data.explosionPrefab, data.aimVerticalSpeed, ThrowAnimation);
     }
 
     void Start()
     {
-        ExpManager.I.Initialize(Upgrader);
+        bombThrow.Initialize(data.bombPrefab, data.explosionPrefab, data.aimVerticalSpeed, ThrowAnimation);
         AudioManager.I.PlayBGM("Battle");
     }
 

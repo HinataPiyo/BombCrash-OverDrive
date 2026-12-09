@@ -12,18 +12,18 @@ public class BombController : MonoBehaviour
     GameObject explosionPrefab;
     float scaleProgress;
     IBomb useSkill;
-    public UpgradeCalculator Status { get; private set; }
+    public UpgradeRunCalculator Upgrade { get; private set; }
 
-    public void Initialize(Vector2 _explosionPoint, GameObject _explosionPrefab, UpgradeCalculator upgrader)
+    public void Initialize(Vector2 _explosionPoint, GameObject _explosionPrefab, UpgradeRunCalculator upgrader)
     {
         explosionPoint = _explosionPoint;
         explosionPrefab = _explosionPrefab;
-        Status = upgrader;
+        Upgrade = upgrader;
         scaleProgress = 0f;
         transform.localScale = new Vector3(defaultScale, defaultScale, 1f);
         
         // プレイヤーのスキルに対応するIBombを取得して初期化する
-        useSkill = GetComponents<IBomb>().FirstOrDefault(b => b.SkillType == Status.m_playerSkill);
+        useSkill = GetComponents<IBomb>().FirstOrDefault(b => b.SkillType == Upgrade.m_playerSkill);
         useSkill?.Initialize(upgrader);
     }
 
@@ -46,7 +46,7 @@ public class BombController : MonoBehaviour
     void Move()
     {
         Vector3 dis = explosionPoint - transform.position;
-        transform.position += dis * Status.GetThrowPower() * Time.deltaTime;
+        transform.position += dis * Upgrade.GetThrowPower() * Time.deltaTime;
     }
 
     /// <summary>
@@ -87,7 +87,7 @@ public class BombController : MonoBehaviour
     {
         GameObject explosion = Instantiate(explosionPrefab, transform.position, Quaternion.identity);
         Bomb.ExplosionEffect effect = explosion.GetComponent<Bomb.ExplosionEffect>();
-        effect.Initialize(Status.GetExplosionRadius(), Status.GetStrength());
+        effect.Initialize(Upgrade.GetExplosionRadius(), Upgrade.GetStrength());
         CameraShake.I.Shake(0.1f, 1f, 1f);
         AudioManager.I.PlaySE("Explosion");
 

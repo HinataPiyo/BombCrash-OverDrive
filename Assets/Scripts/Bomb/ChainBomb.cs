@@ -11,9 +11,9 @@ public class ChainBomb : MonoBehaviour, IBomb
     int currentChainCount = 0;
     ChainLine line;
     public PlayerSkill SkillType { get; private set; } = PlayerSkill.Chain;
-    public UpgradeCalculator Upgrader { get; private set; }
+    public UpgradeRunCalculator Upgrader { get; private set; }
 
-    public void Initialize(UpgradeCalculator upgrader)
+    public void Initialize(UpgradeRunCalculator upgrader)
     {
         Upgrader = upgrader;
         currentChainCount = 0;
@@ -23,7 +23,7 @@ public class ChainBomb : MonoBehaviour, IBomb
     public void Detonate(Vector3 position)
     {
         // チェーン爆発の最大回数を超えていないか確認
-        if (currentChainCount >= ChainMaxCount[Upgrader.CurrentPlayerSkillLevel]) return;
+        if (currentChainCount >= ChainMaxCount[Upgrader.Bomb.PlayerSkillLevel]) return;
 
         Collider2D hit = Physics2D.OverlapCircle(position, chainRadius, enemyLayer);
         if (hit != null)
@@ -32,7 +32,7 @@ public class ChainBomb : MonoBehaviour, IBomb
             if (line == null)
             {
                 line = Instantiate(chainLine, position, Quaternion.identity);
-                line.Initialize(ChainMaxCount[Upgrader.CurrentPlayerSkillLevel], position);
+                line.Initialize(ChainMaxCount[Upgrader.Bomb.PlayerSkillLevel], position);
             }
 
             if (damageHandler != null)

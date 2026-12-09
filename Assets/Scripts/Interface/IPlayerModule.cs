@@ -1,5 +1,5 @@
 public interface IPlayerModule
 {
-    UpgradeRunCalculator Status { get; }
+    UpgradeRunCalculator Upgrade { get; }
     void Initialize(UpgradeRunCalculator upgrader);
 }

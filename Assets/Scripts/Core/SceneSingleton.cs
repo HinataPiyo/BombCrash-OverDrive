@@ -21,6 +21,7 @@ public abstract class SceneSingleton<T> : MonoBehaviour where T : SceneSingleton
             return;
         }
 
+        DontDestroyOnLoad(gameObject);
         Instance = (T)this;
         OnSingletonAwake();
     }

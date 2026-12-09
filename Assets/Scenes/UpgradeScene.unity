@@ -322,6 +322,51 @@ MonoBehaviour:
   m_EffectColor: {r: 0, g: 0, b: 0, a: 1}
   m_EffectDistance: {x: 2, y: 2}
   m_UseGraphicAlpha: 1
+--- !u!1 &286298489
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 286298490}
+  - component: {fileID: 286298491}
+  m_Layer: 0
+  m_Name: GameManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &286298490
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 286298489}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &286298491
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 286298489}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f0b7d7ae66ccdbc499b31136880958c3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GameManager
+  player: {fileID: 11400000, guid: be85946c3706db2488541de2012b90c5, type: 2}
 --- !u!1 &326920175
 GameObject:
   m_ObjectHideFlags: 0
@@ -1342,6 +1387,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1088551280}
     m_Modifications:
+    - target: {fileID: 556702548079693843, guid: e92d8a4ea35033e4a94430a363719f57, type: 3}
+      propertyPath: type
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 5034717823107526858, guid: e92d8a4ea35033e4a94430a363719f57, type: 3}
       propertyPath: m_text
       value: "\u7206\u5F3E\u91CD\u91CF"
@@ -1850,6 +1899,7 @@ GameObject:
   - component: {fileID: 1088551280}
   - component: {fileID: 1088551282}
   - component: {fileID: 1088551281}
+  - component: {fileID: 1088551283}
   m_Layer: 5
   m_Name: Bomb
   m_TagString: Untagged
@@ -1918,6 +1968,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1088551279}
   m_CullTransparentMesh: 1
+--- !u!114 &1088551283
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1088551279}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 41eeb068b01e74444bd373123ee3b927, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UpgradeBombUIController
 --- !u!1001 &1351981407
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2021,6 +2083,10 @@ PrefabInstance:
     - target: {fileID: 3361539268756874188, guid: 2eb0f2acb95477f4293db9fc1fc421ad, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6281714314380208361, guid: 2eb0f2acb95477f4293db9fc1fc421ad, type: 3}
+      propertyPath: type
+      value: 3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -2743,6 +2809,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1088551280}
     m_Modifications:
+    - target: {fileID: 556702548079693843, guid: e92d8a4ea35033e4a94430a363719f57, type: 3}
+      propertyPath: type
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 5034717823107526858, guid: e92d8a4ea35033e4a94430a363719f57, type: 3}
       propertyPath: m_text
       value: "\u88FD\u9020\u901F\u5EA6"
@@ -3084,3 +3154,4 @@ SceneRoots:
   - {fileID: 749675704}
   - {fileID: 1784155592}
   - {fileID: 913144621}
+  - {fileID: 286298490}

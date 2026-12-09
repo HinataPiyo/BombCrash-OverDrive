@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class PlayerMovement : MonoBehaviour, IPlayerModule
+public class PlayerMovement : MonoBehaviour
 {
     [SerializeField] PlayerInput playerInput;
     [SerializeField] Transform moveArea;
@@ -9,28 +9,26 @@ public class PlayerMovement : MonoBehaviour, IPlayerModule
     [SerializeField] float otomoMoveSpeed;
     [SerializeField] float otomoOffsetY = 0.2f;
     SpriteRenderer spriteRenderer;
-    InputAction moveAction;
     float minX;
     float maxX;
     float direction;
 
-    public UpgradeRunCalculator Status { get; private set; }
-
-    public void Initialize(UpgradeRunCalculator upgrader)
-    {
-        Status = upgrader;
-    }
+    UpgradeRunCalculator upgrade;
 
     void Awake()
     {
         spriteRenderer = GetComponentInChildren<SpriteRenderer>();
-        moveAction = playerInput.actions.FindAction("Move");
 
         // 移動範囲をあらかじめ計算
         float halfWidth = moveArea.localScale.x / 2;
         float offsetX = moveArea.position.x;
         minX = offsetX - halfWidth;
         maxX = offsetX + halfWidth;
+    }
+
+    void Start()
+    {
+        upgrade = GameManager.Instance.RunCalculator;
     }
 
     void Update()
@@ -42,7 +40,7 @@ public class PlayerMovement : MonoBehaviour, IPlayerModule
         }
 
         // 移動量計算(dirが0でないときは移動する)
-        float moveAmount = direction * Status.GetMoveSpeed() * Time.deltaTime;
+        float moveAmount = direction * upgrade.GetMoveSpeed() * Time.deltaTime;
         Vector3 nextPos = transform.position + Vector3.right * moveAmount;
         nextPos.x = Mathf.Clamp(nextPos.x, minX, maxX);
 
