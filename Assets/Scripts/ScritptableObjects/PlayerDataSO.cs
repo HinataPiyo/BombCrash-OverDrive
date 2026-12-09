@@ -21,9 +21,9 @@ public class PlayerDataSO : ScriptableObject
     public GameObject explosionPrefab;
     [SerializeField] float explosionRadius = 1f;
 
-    public UpgradeCalculator InitializeUpgrader()
+    public UpgradeRunCalculator InitializeUpgrader()
     {
-        return new UpgradeCalculator(
+        return new UpgradeRunCalculator(
             strength,
             moveSpeed,
             throwPower,
