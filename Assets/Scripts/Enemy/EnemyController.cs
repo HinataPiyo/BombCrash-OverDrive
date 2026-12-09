@@ -46,6 +46,8 @@ public class EnemyController : MonoBehaviour, IPlayerAffectable
         modules.ForEach(m => m.Initialize(data, Random.Range(data.moveSpeedMin, data.moveSpeedMax)));
 
         damageHandler.Initialize(data.durability, HitAnimation, DieAction);
+
+        anim.SetTrigger("Spawn");
     }
 
     /// <summary>

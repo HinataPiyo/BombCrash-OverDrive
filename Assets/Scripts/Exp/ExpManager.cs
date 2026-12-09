@@ -168,6 +168,7 @@ public class ExpManager : MonoBehaviour, IResultable
         {
             currentExpAmount = 0;
             upgrader.LevelUp();
+            levelBar.SetLevel(GetRequiredExp(upgrader.CurrentLevel), currentExpAmount, upgrader.CurrentLevel);
             skillPanel.Show();
             Debug.Log("Required Exp for next level: " + GetRequiredExp(upgrader.CurrentLevel));
         }
