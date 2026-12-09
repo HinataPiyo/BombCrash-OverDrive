@@ -204,4 +204,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 42c5c274e2704de45bbabea2f953417e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FadeScreen
+  dontDestroy: 1
   canvasGroup: {fileID: 3246884125094405755}

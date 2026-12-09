@@ -517,9 +517,9 @@ Material:
     - _OutlineWidth: 0.6
     - _PerspectiveFilter: 0.875
     - _Reflectivity: 10
-    - _ScaleRatioA: 0.7746278
-    - _ScaleRatioB: 0.31166667
-    - _ScaleRatioC: 0.31166667
+    - _ScaleRatioA: 0.77256763
+    - _ScaleRatioB: 0.31083778
+    - _ScaleRatioC: 0.31083778
     - _ScaleX: 1
     - _ScaleY: 1
     - _ShaderFlags: 0

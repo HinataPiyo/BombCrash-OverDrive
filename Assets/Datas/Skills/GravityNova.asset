@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: GravityNova
   m_EditorClassIdentifier: Assembly-CSharp::Data
   skillName: "\u30B0\u30E9\u30D3\u30C6\u30A3\u30CE\u30F4\u30A1"
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: cd6e196e9613efc48b03b2055e334ffa, type: 3}
   cooldown: 5
   explosion:
     <DetonateCount>k__BackingField: 3

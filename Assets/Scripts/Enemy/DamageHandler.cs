@@ -28,7 +28,7 @@ public class DamageHandler : MonoBehaviour
 
         if(currentDurability <= 0f)
         {
-            m_dieAction.Invoke();
+            m_dieAction?.Invoke();
             return;
         }
 

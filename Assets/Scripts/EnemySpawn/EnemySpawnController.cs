@@ -50,6 +50,9 @@ public class EnemySpawnController : SceneSingleton<EnemySpawnController>, IResul
 
     List<EnemyController> spawnedEnemies = new List<EnemyController>();
 
+    public event System.Action<Vector2, float> OnDamage;
+    public event System.Action OnDie;
+
     protected override void OnSingletonAwake()
     {
         SpawnArea = new Area(enemySpawnArea);
@@ -71,6 +74,7 @@ public class EnemySpawnController : SceneSingleton<EnemySpawnController>, IResul
         // }
 
         ResultManager.Instance.OnTotalingResultData += OnResult;
+        OnDamage += SetDamageUI;
     }
 
     void Update()
@@ -125,7 +129,8 @@ public class EnemySpawnController : SceneSingleton<EnemySpawnController>, IResul
         EnemyController ctrl = obj.GetComponent<EnemyController>();
         DamageHandler dh = ctrl.GetComponent<DamageHandler>();
         ctrl.Initialize(data, spawnedEnemies.Count); // ソートオーダーは生成順にする
-        dh.m_onDamage += SetDamageUI;
+        dh.m_onDamage += OnDamage;
+        dh.m_dieAction += OnDie;
         spawnedEnemies.Add(ctrl);
     }
 
