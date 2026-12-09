@@ -1,0 +1,6 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <Style src="project://database/Assets/UI%20Toolkit/Style/text-score.uss?fileID=7433441132597879392&amp;guid=37ead13c92975744cab78353c861ff2b&amp;type=3#text-score"/>
+    <ui:VisualElement name="root" style="align-self: flex-start;">
+        <ui:Label text="+999" name="value" class="popup" style="margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 10px; padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0; font-size: 28px; -unity-text-align: middle-left; -unity-font-definition: url(&quot;project://database/Assets/Fonts/CP_Revenge.ttf?fileID=12800000&amp;guid=dd2dc37ca2e0d904395af3c02d0141b7&amp;type=3#CP_Revenge&quot;); -unity-text-outline-width: 3px; -unity-text-outline-color: rgb(0, 0, 0); color: rgb(255, 255, 255);"/>
+    </ui:VisualElement>
+</ui:UXML>

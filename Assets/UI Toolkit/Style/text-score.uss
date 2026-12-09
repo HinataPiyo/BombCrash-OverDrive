@@ -1,0 +1,16 @@
+:root {
+}
+
+.popup {
+    transition-duration: 0.3s;
+    transition-timing-function: ease;
+    translate: 0 -30px;
+    opacity: 0;
+}
+
+.idle {
+    translate: 0 0;
+    transition-duration: 0.3s;
+    transition-timing-function: ease-out-bounce;
+    opacity: 1;
+}

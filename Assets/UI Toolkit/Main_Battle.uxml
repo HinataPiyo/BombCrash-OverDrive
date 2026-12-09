@@ -4,8 +4,10 @@
     <Style src="project://database/Assets/UI%20Toolkit/Style/level-bar.uss?fileID=7433441132597879392&amp;guid=c255daf9f7e661543be8391f2c8b02ed&amp;type=3#level-bar"/>
     <Style src="project://database/Assets/UI%20Toolkit/Style/bomb-cooltime-bar.uss?fileID=7433441132597879392&amp;guid=89a5601e7c0bd5a4ba745440ba067f8d&amp;type=3#bomb-cooltime-bar"/>
     <ui:VisualElement name="root" style="flex-grow: 1;">
-        <ui:Label text="time:9999s" name="elapsed-time-text" class="default-text" style="-unity-text-align: middle-center;"/>
-        <ui:Label text="score:2000000" name="score-text" class="default-text" style="color: rgb(255, 218, 0); -unity-text-align: middle-center; font-size: 32px; margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0;"/>
+        <ui:Label text="タイム:999s" name="elapsed-time-text" class="default-text" style="-unity-text-align: middle-left; align-self: center; width: 30%; left: 3%; -unity-font-definition: url(&quot;project://database/Assets/Fonts/CP_Revenge.ttf?fileID=12800000&amp;guid=dd2dc37ca2e0d904395af3c02d0141b7&amp;type=3#CP_Revenge&quot;); font-size: 54px; margin-top: 8px;"/>
+        <ui:VisualElement name="score-container" style="align-items: center; width: 60%; flex-direction: row; align-self: center; left: 22%; height: 4%;">
+            <ui:Label text="スコア:2000000" name="score-text" class="default-text" style="color: rgb(255, 218, 0); -unity-text-align: middle-center; font-size: 26px; margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0; -unity-text-outline-color: rgb(0, 0, 0); -unity-text-outline-width: 2px; -unity-font-definition: url(&quot;project://database/Assets/Fonts/CP_Revenge.ttf?fileID=12800000&amp;guid=dd2dc37ca2e0d904395af3c02d0141b7&amp;type=3#CP_Revenge&quot;);"/>
+        </ui:VisualElement>
         <ui:VisualElement name="info-content" style="right: 165px; position: absolute; bottom: 200px; width: 350px;">
             <ui:VisualElement name="level-view" style="flex-direction: row-reverse; align-items: center;">
                 <ui:Label text="Lv 10" name="level-value" class="default-text" style="-unity-text-align: middle-right; font-size: 42px; color: rgb(255, 255, 255); padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0; margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0; width: 25%;"/>

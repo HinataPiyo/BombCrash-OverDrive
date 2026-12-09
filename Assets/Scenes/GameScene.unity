@@ -4868,8 +4868,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1222c91dbd7ba8f4a838e3c729482eee, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ScoreCalculator
-  scorePopupPrefab: {fileID: 2041821445647642121, guid: 90b73e4b96d4ab44cb9fe05a89456d9f, type: 3}
-  displayCanvas: {fileID: 1716930779}
+  scorePopup: {fileID: 9197481963319205126, guid: c9882848e40e4244e9b6fb127e215ec3, type: 3}
+  panel: {fileID: 1520268657}
 --- !u!1001 &1451994463
 PrefabInstance:
   m_ObjectHideFlags: 0
