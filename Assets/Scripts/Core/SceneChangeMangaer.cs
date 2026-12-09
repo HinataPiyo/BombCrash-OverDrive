@@ -14,6 +14,6 @@ public class SceneChangeManager : SceneSingleton<SceneChangeManager>
 
     public void ChangeScene(SceneName name)
     {
-        SceneManager.LoadScene(ScenePaths[name]);
+        FadeScreen.Instance.StartFadeInToFadeOut(() => SceneManager.LoadScene(ScenePaths[name]));
     }
 }
