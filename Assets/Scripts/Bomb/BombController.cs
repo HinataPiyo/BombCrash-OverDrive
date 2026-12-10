@@ -25,10 +25,13 @@ public class BombController : MonoBehaviour
         IBomb[] skills = GetComponents<IBomb>();
         foreach(var s in skills)
         {
-            if(s.SkillType == Upgrade.Bomb.CharacteristicType) useSkill = s;
-            else s.Disable();       // 他のスキルは無効化
+            if(s.SkillType == Upgrade.Bomb.CharacteristicSO.type) 
+            {
+                useSkill = s;
+                useSkill.IsEnabled(true);
+                break;
+            }
         }
-        useSkill?.Initialize(upgrader);
     }
 
     void Update()

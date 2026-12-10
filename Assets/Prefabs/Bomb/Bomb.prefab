@@ -36,7 +36,7 @@ Transform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &2075174855299468617
 SpriteRenderer:
-  serializedVersion: 2
+  serializedVersion: 3
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -80,7 +80,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: -199547285
-  m_SortingLayer: 2
+  m_SortingLayer: 4
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: ebc0715a1ae740a4f944316737c986bd, type: 3}
@@ -93,6 +93,7 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+  m_BlendShapeWeights: []
 --- !u!114 &1459727884359303683
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -115,14 +116,13 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1325194240078632101}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b4c6c3d8fa63f1b4b83deeac07584c0e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ChainBomb
-  chainRadius: 3
   enemyLayer:
     serializedVersion: 2
     m_Bits: 8
   chainLine: {fileID: 6064471525377579396, guid: df5aafedb64858745b745818f10d23e6, type: 3}
-  explosionEffectPrefab: {fileID: 7484248082165353392, guid: 9b2886afa325b314fbbf920db15d8e11, type: 3}
+  chainData: {fileID: 11400000, guid: 12f437d01f129944b902322f28844333, type: 2}

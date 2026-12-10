@@ -4,7 +4,6 @@ public interface IBomb
 {
     BombCharacteristic SkillType { get; }
     UpgradeRunCalculator Upgrader { get; }
-    void Initialize(UpgradeRunCalculator upgrader);
-    void Disable();
+    void IsEnabled(bool enabled);
     void Detonate(Vector3 position);
 }

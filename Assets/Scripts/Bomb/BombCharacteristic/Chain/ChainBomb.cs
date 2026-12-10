@@ -11,19 +11,19 @@ public class ChainBomb : MonoBehaviour, IBomb
     public BombCharacteristic SkillType { get; private set; } = BombCharacteristic.Chain;
     public UpgradeRunCalculator Upgrader { get; private set; }
 
-    public void Initialize(UpgradeRunCalculator upgrader)
+    void Start()
     {
-        Upgrader = upgrader;
+        Upgrader = GameManager.Instance.RunCalculator;
         currentChainCount = 0;
         line = null;
     }
 
-    public void Disable() { enabled = false; }
-
+    public void IsEnabled(bool enabled) { this.enabled = enabled; }
+    
     public void Detonate(Vector3 position)
     {
         // チェーン爆発の最大回数を超えていないか確認
-        if (currentChainCount >= chainData.chainMaxCount[Upgrader.Bomb.PlayerSkillLevel]) return;
+        if (currentChainCount >= chainData.chainMaxCount[Upgrader.Bomb.BombCharacteristicLevel]) return;
 
         Collider2D hit = Physics2D.OverlapCircle(position, chainData.chainRadius, enemyLayer);
         if (hit != null)
@@ -32,7 +32,7 @@ public class ChainBomb : MonoBehaviour, IBomb
             if (line == null)
             {
                 line = Instantiate(chainLine, position, Quaternion.identity);
-                line.Initialize(chainData.chainMaxCount[Upgrader.Bomb.PlayerSkillLevel], position);
+                line.Initialize(chainData.chainMaxCount[Upgrader.Bomb.BombCharacteristicLevel], position);
             }
 
             if (damageHandler != null)

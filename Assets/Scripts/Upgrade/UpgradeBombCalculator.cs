@@ -1,7 +1,8 @@
+
 public class UpgradeBombCalculator
 {
     public enum UpgradeType { Strength, ThrowPower, ThrowDuration, ExplosionRadius }
-    public BombCharacteristic CharacteristicType { get; private set; } = BombCharacteristic.None;
+    public BombCharacteristicSO CharacteristicSO { get; private set; } = null;
     public int StrengthLevel { get; private set; }
     public int ThrowPowerLevel { get; private set; }
     public int ThrowDurationLevel { get; private set; }
@@ -73,13 +74,13 @@ public class UpgradeBombCalculator
         return false;
     }
 
-#region PlayerSkill
-    static readonly int PlayerSkillLevelUpInterval = 5;    // プレイヤースキルのレベルアップ間隔
-    public int PlayerSkillLevel { get; private set; } = 0;
+#region BombCharacteristicLevel
+    static readonly int BombCharacteristicLevelUpInterval = 5;
+    public int BombCharacteristicLevel { get; private set; } = 0;
     public void PlayerSkillLevelUp(int current)
     {
-        if(current % PlayerSkillLevelUpInterval == 0)
-            PlayerSkillLevel++;
+        if(current % BombCharacteristicLevelUpInterval == 0)
+            BombCharacteristicLevel++;
     }
 #endregion
 
@@ -118,5 +119,5 @@ public class UpgradeBombCalculator
     public string GetStringExplosionRadius() => GetExplosionRadiusByLevel() + "m";
 #endregion
 
-    public void SetBombCharacteristic(BombCharacteristic t) => CharacteristicType = t;
+    public void SetBombCharacteristic(BombCharacteristicSO so) => CharacteristicSO = so;
 }

@@ -78,7 +78,7 @@ public class BombCharacteristicSelectPanel : MonoBehaviour
                 States[selectedCharacteristic] = State.Equipped;
                 UpdateEquippedIcon();
                 // 装着処理
-                GameManager.Instance.RunCalculator.Bomb.SetBombCharacteristic(selectedCharacteristic.type);
+                GameManager.Instance.RunCalculator.Bomb.SetBombCharacteristic(selectedCharacteristic);
                 break;
             case State.Locked: States[selectedCharacteristic] = State.Unlocked; break;
         }
@@ -86,12 +86,18 @@ public class BombCharacteristicSelectPanel : MonoBehaviour
         UpdateUI();
     }
 
+    /// <summary>
+    /// 装着中のアイコン更新(装着処理も)
+    /// </summary>
     public void UpdateEquippedIcon()
     {
         foreach(var s in States)
         {
             if(s.Value == State.Equipped)
+            {
                 equippedIcon.SetIcon(s.Key.icon);
+                GameManager.Instance.RunCalculator.Bomb.SetBombCharacteristic(s.Key);
+            }
         }
     }
 
