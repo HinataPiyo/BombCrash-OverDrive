@@ -80,8 +80,10 @@ public class SkillSelectPanel : MonoBehaviour
 
         for (int i = 0; i < cards.Count; i++)
         {
-            if(logic.Count() > i) cards[i].SetSkillData(logic[i]);
-            else cards[i].SetSkillData(null);
+            if (i < logic.Length)
+                cards[i].SetSkillData(logic[i], skillHandler.HasSkill(logic[i].GetSkillData().SkillType));
+            else
+                cards[i].SetSkillData(null, false);
         }
 
         LogicBase[] owneds = skillHandler.GetOwnedSkillArray();

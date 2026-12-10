@@ -114,6 +114,8 @@ namespace Skill
         {
             ResultManager.Instance.SetSkill(new List<LogicBase>(OwnedSkills.Values));
         }
+
+        public bool HasSkill(SkillType type) => OwnedSkills.ContainsKey(type);
     }
 
 }

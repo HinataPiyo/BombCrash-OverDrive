@@ -56,6 +56,8 @@ public class UpgradeRunCalculator
     {
         CurrentLevel++;
         OnLevelUp?.Invoke();
+
+        if(Bomb.CharacteristicSO == null) return;
         Bomb.BombCharacteristicLevelUp(CurrentLevel);
     }
 }

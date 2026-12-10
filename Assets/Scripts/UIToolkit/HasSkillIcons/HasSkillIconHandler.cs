@@ -62,7 +62,13 @@ public class HasSkillIconHandler : MonoBehaviour
     void UpdateBombCharacteristicIcon()
     {
         UpgradeRunCalculator calc = GameManager.Instance.RunCalculator;
-        bombCharacteristicIcon.sprite = calc.Bomb.CharacteristicSO?.icon;
+        if(calc.Bomb.CharacteristicSO == null)
+        {
+            bombCharacteristicIcon.sprite = null;
+            bombLabel.text = "";
+            return;
+        }
+        bombCharacteristicIcon.sprite = calc.Bomb.CharacteristicSO.icon;
         bombLabel.text = "Lv " + (calc.Bomb.BombCharacteristicLevel + 1);
     }
 }

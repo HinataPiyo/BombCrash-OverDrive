@@ -59,6 +59,7 @@ public class ExpManager : MonoBehaviour, IResultable
 
     void Update()
     {
+        if(GameManager.Instance.State != GameState.Playing) return;
         // 生成された経験値を弧を描く様に移動させる
         var expsCopy = new List<GameObject>(exps); // 安全な反復用
 
@@ -133,7 +134,7 @@ public class ExpManager : MonoBehaviour, IResultable
 
         // ! テスト強制的にEpic固定
         ExpType type = ExpType.Epic;
-        
+
         GameObject exp = Instantiate(expPrefabs[(int)type] , spawnPosition, Quaternion.identity);
         exps.Add(exp);
         expDataDict[exp] = new ExpData

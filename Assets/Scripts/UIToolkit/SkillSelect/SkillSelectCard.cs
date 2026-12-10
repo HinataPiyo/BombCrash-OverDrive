@@ -22,7 +22,7 @@ public class SkillSelectCard
         icon = root.Q<Image>("icon-image");
     }
 
-    public void SetSkillData(LogicBase logic)
+    public void SetSkillData(LogicBase logic, bool isOwned)
     {
         if(logic == null) 
         {
@@ -35,8 +35,8 @@ public class SkillSelectCard
         Logic = logic;
         var data = logic.GetSkillData();
         skillName.text = data.SkillType.ToString();
-        skillLevel.text = "レベル" + (logic.Level + 1);
-        Debug.Log($"<color=green>Level: {logic.Level}, Display: {logic.Level + 1}</color>");
+        skillLevel.text = "レベル" + (logic.Level + (isOwned ? 2 : 1));
+        Debug.Log($"表示: {data.SkillType}, ID: {logic.GetEntityId()}, Level: {logic.Level}, frame: {Time.frameCount}");
         description.text = data.GetDescriptionByLevel(logic.Level);
         icon.sprite = data.icon;
     }
