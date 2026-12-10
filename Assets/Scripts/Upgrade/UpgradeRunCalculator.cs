@@ -1,8 +1,6 @@
 public class UpgradeRunCalculator
 {
     public int CurrentLevel { get; private set; } = 0;
-    
-    public PlayerSkill m_playerSkill { get; private set; }
     public UpgradeBombCalculator Bomb { get; private set; }
 
 
@@ -14,7 +12,7 @@ public class UpgradeRunCalculator
 
     float m_moveSpeed;
 
-    public UpgradeRunCalculator(float moveSpeed, PlayerSkill playerSkill)
+    public UpgradeRunCalculator(float moveSpeed)
     {
         Bomb = new UpgradeBombCalculator();
         m_currentStrength = Bomb.GetStrengthByLevel();
@@ -23,7 +21,6 @@ public class UpgradeRunCalculator
         m_explosionRadius = Bomb.GetExplosionRadiusByLevel();
 
         m_moveSpeed = moveSpeed;
-        m_playerSkill = playerSkill;
     }
 
     public float GetMoveSpeed()

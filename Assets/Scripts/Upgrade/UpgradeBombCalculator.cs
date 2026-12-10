@@ -1,8 +1,7 @@
-using UnityEngine;
-
 public class UpgradeBombCalculator
 {
     public enum UpgradeType { Strength, ThrowPower, ThrowDuration, ExplosionRadius }
+    public BombCharacteristic CharacteristicType { get; private set; } = BombCharacteristic.None;
     public int StrengthLevel { get; private set; }
     public int ThrowPowerLevel { get; private set; }
     public int ThrowDurationLevel { get; private set; }
@@ -118,4 +117,6 @@ public class UpgradeBombCalculator
     public int GetExplosionRadiusCost() => ExplosionRadiusCost[ExplosionRadiusLevel];
     public string GetStringExplosionRadius() => GetExplosionRadiusByLevel() + "m";
 #endregion
+
+    public void SetBombCharacteristic(BombCharacteristic t) => CharacteristicType = t;
 }

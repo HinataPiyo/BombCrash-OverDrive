@@ -25,8 +25,6 @@ public class EnemyController : MonoBehaviour, IPlayerAffectable
     public void SetAffectedByPlayer(bool affected) => IsAffectedByPlayer = affected;
     // ---
 
-    public event System.Action<float> OnDamage;
-
     public void Initialize(EnemyDataSO.CopyData _data, int sortingOrder)
     {
         data = _data;

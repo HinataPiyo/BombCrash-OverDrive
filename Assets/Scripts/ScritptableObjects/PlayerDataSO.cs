@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public enum PlayerSkill { Chain, }
+
     
 [CreateAssetMenu(fileName = "PlayerDataSO", menuName = "Config/PlayerDataSO")]
 public class PlayerDataSO : ScriptableObject
@@ -10,7 +10,6 @@ public class PlayerDataSO : ScriptableObject
     [Header("プレイヤー自身の設定")]
     [SerializeField] float moveSpeed = 5f;
     public float aimVerticalSpeed = 8f;
-    public PlayerSkill skill;
     
 
     [Header("爆弾設定")]
@@ -19,9 +18,6 @@ public class PlayerDataSO : ScriptableObject
 
     public UpgradeRunCalculator InitializeUpgrader()
     {
-        return new UpgradeRunCalculator(
-            moveSpeed,
-            skill
-        );
+        return new UpgradeRunCalculator(moveSpeed);
     }
 }

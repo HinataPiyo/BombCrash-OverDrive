@@ -1,4 +1,3 @@
-using System.Linq;
 using UnityEngine;
 
 public class BombController : MonoBehaviour
@@ -23,7 +22,12 @@ public class BombController : MonoBehaviour
         transform.localScale = new Vector3(defaultScale, defaultScale, 1f);
         
         // プレイヤーのスキルに対応するIBombを取得して初期化する
-        useSkill = GetComponents<IBomb>().FirstOrDefault(b => b.SkillType == Upgrade.m_playerSkill);
+        IBomb[] skills = GetComponents<IBomb>();
+        foreach(var s in skills)
+        {
+            if(s.SkillType == Upgrade.Bomb.CharacteristicType) useSkill = s;
+            else s.Disable();       // 他のスキルは無効化
+        }
         useSkill?.Initialize(upgrader);
     }
 

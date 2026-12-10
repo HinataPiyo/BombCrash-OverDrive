@@ -11,6 +11,7 @@ public class IconUI : MonoBehaviour
     public void SetCount(string c) { count.text = c; }
     public void SetIcon(Sprite s) { icon.sprite = s; }
 
+
     public void Initialize(string c, Sprite s)
     {
         SetCount(c);

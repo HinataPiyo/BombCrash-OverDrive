@@ -2,8 +2,9 @@ using UnityEngine;
 
 public interface IBomb
 {
-    PlayerSkill SkillType { get; }
+    BombCharacteristic SkillType { get; }
     UpgradeRunCalculator Upgrader { get; }
     void Initialize(UpgradeRunCalculator upgrader);
+    void Disable();
     void Detonate(Vector3 position);
 }

@@ -12,8 +12,11 @@ public class LightAnimation : MonoBehaviour
 
     void OnDamage()
     {
-        anim.SetTrigger("Damage");
-        isAnimating = true;
+        if(!isAnimating)
+        {
+            anim.SetTrigger("Damage");
+            isAnimating = true;
+        }
     }
 
     /// <summary>
