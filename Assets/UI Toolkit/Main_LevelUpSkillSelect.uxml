@@ -3,7 +3,7 @@
     <ui:Template name="Temp_SkillSelect" src="project://database/Assets/UI%20Toolkit/Temp_SkillSelect.uxml?fileID=9197481963319205126&amp;guid=7322ff7adf7c0fc48ba358a5cc81c231&amp;type=3#Temp_SkillSelect"/>
     <Style src="project://database/Assets/UI%20Toolkit/Style/text_style.uss?fileID=7433441132597879392&amp;guid=4a97e3238253ed740aaee30efd77f9d2&amp;type=3#text_style"/>
     <Style src="project://database/Assets/UI%20Toolkit/Style/skill-select_style.uss?fileID=7433441132597879392&amp;guid=1988f7d17484fc74fb430ba955da98ce&amp;type=3#skill-select_style"/>
-    <ui:VisualElement name="root" style="flex-grow: 1; align-items: center; border-top-width: 20px; border-right-width: 20px; border-bottom-width: 20px; border-left-width: 20px; border-left-color: rgb(0, 0, 0); border-right-color: rgb(0, 0, 0); border-top-color: rgb(0, 0, 0); border-bottom-color: rgb(0, 0, 0); background-color: rgba(0, 0, 0, 0.8); justify-content: flex-start; display: none;">
+    <ui:VisualElement name="root" style="flex-grow: 1; align-items: center; border-top-width: 20px; border-right-width: 20px; border-bottom-width: 20px; border-left-width: 20px; border-left-color: rgb(0, 0, 0); border-right-color: rgb(0, 0, 0); border-top-color: rgb(0, 0, 0); border-bottom-color: rgb(0, 0, 0); background-color: rgba(0, 0, 0, 0.8); justify-content: flex-start; display: flex;">
         <ui:Button text="リロール" style="position: absolute; top: 13%; right: 12%; width: 10%; font-size: 26px; -unity-font-definition: url(&quot;project://database/Assets/Fonts/Kosugi-Regular.ttf?fileID=12800000&amp;guid=e9fc421c995df1d41b21f1b19ad378f2&amp;type=3#Kosugi-Regular&quot;); background-color: rgba(233, 162, 63, 0.5); border-left-color: rgb(233, 177, 120); border-right-color: rgb(233, 177, 120); border-top-color: rgb(233, 177, 120); border-bottom-color: rgb(233, 177, 120); border-top-width: 3px; border-right-width: 3px; border-bottom-width: 3px; border-left-width: 3px; border-top-left-radius: 10px; border-top-right-radius: 10px; border-bottom-right-radius: 10px; border-bottom-left-radius: 10px; display: none;"/>
         <ui:Label text="レベルアップ" name="level-up-text" class="default-text-jp" style="color: rgb(245, 245, 245); font-size: 82px; margin-top: 16px; margin-right: 16px; margin-bottom: 16px; margin-left: 16px; -unity-font-definition: url(&quot;project://database/Assets/Fonts/CP_Revenge.ttf?fileID=12800000&amp;guid=dd2dc37ca2e0d904395af3c02d0141b7&amp;type=3#CP_Revenge&quot;); -unity-text-align: middle-center;"/>
         <ui:Label text="オトモスキルを選択" name="level-up-text" class="default-text-jp" style="color: rgb(245, 245, 245); font-size: 37px; margin-top: 16px; margin-right: 16px; margin-bottom: 16px; margin-left: 16px; -unity-font-definition: url(&quot;project://database/Assets/Fonts/CP_Revenge.ttf?fileID=12800000&amp;guid=dd2dc37ca2e0d904395af3c02d0141b7&amp;type=3#CP_Revenge&quot;);"/>
@@ -13,14 +13,15 @@
             <ui:Instance template="Temp_SkillSelect"/>
         </ui:VisualElement>
         <ui:Label text="所持中" name="has-skill-text" class="default-text-jp" style="color: rgb(245, 245, 245); -unity-font-definition: url(&quot;project://database/Assets/Fonts/CP_Revenge.ttf?fileID=12800000&amp;guid=dd2dc37ca2e0d904395af3c02d0141b7&amp;type=3#CP_Revenge&quot;); margin-top: 16px; margin-right: 16px; margin-bottom: 16px; margin-left: 16px;"/>
-        <ui:VisualElement name="has-skill-container" style="flex-direction: row; width: 80%; background-color: rgba(84, 78, 152, 0.5); padding-top: 25px; padding-right: 25px; padding-bottom: 25px; padding-left: 25px; border-left-color: rgb(106, 97, 204); border-right-color: rgb(106, 97, 204); border-top-color: rgb(106, 97, 204); border-bottom-color: rgb(106, 97, 204); border-top-width: 5px; border-right-width: 5px; border-bottom-width: 5px; border-left-width: 5px; border-top-left-radius: 10px; border-top-right-radius: 10px; border-bottom-right-radius: 10px; border-bottom-left-radius: 10px; justify-content: center; height: 20%; align-items: center;">
-            <ui:VisualElement name="buff-has-skill-container" style="flex-direction: row; justify-content: space-around;">
+        <ui:VisualElement name="has-skill-container" style="width: 45%; background-color: rgba(84, 78, 152, 0.5); padding-top: 15px; padding-right: 15px; padding-bottom: 15px; padding-left: 15px; border-left-color: rgb(106, 97, 204); border-right-color: rgb(106, 97, 204); border-top-color: rgb(106, 97, 204); border-bottom-color: rgb(106, 97, 204); border-top-width: 5px; border-right-width: 5px; border-bottom-width: 5px; border-left-width: 5px; border-top-left-radius: 10px; border-top-right-radius: 10px; border-bottom-right-radius: 10px; border-bottom-left-radius: 10px; justify-content: center; height: 15%; align-items: center;">
+            <ui:VisualElement name="buff-has-skill-container" style="flex-direction: row; justify-content: space-around; align-items: center; height: 150px;">
+                <ui:Instance template="Temp_Icon" name="has-skill-icon">
+                    <AttributeOverrides element-name="icon-image" source="project://database/Assets/Sprites/UI/Resource_Icon.png?fileID=21300000&amp;guid=564f7539ad5c65c448a2f25c16dffbf6&amp;type=3#Resource_Icon"/>
+                </ui:Instance>
                 <ui:Instance template="Temp_Icon" name="has-skill-icon"/>
-                <ui:Instance template="Temp_Icon" name="has-skill-icon"/>
-                <ui:Instance template="Temp_Icon" name="has-skill-icon"/>
-                <ui:Instance template="Temp_Icon" name="has-skill-icon"/>
-                <ui:Instance template="Temp_Icon" name="has-skill-icon"/>
-                <ui:Instance template="Temp_Icon" name="has-skill-icon"/>
+                <ui:Instance template="Temp_Icon" name="has-skill-icon">
+                    <AttributeOverrides element-name="icon-image" source="project://database/Assets/Sprites/SkillEffect/-1.png?fileID=21300000&amp;guid=d072e8ae681fa1843b52632397438797&amp;type=3#-1"/>
+                </ui:Instance>
             </ui:VisualElement>
         </ui:VisualElement>
         <ui:Label text="プレイヤーのスキル解放まであと「レベル５」" name="player-skill-release-level-text" class="default-text-jp" style="color: rgb(245, 245, 245); font-size: 42px; -unity-text-align: middle-center; top: 25px; display: none;"/>
