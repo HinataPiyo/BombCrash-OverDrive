@@ -3,7 +3,6 @@ namespace Skill
     using System.Collections.Generic;
     using System.Linq;
     using UnityEngine;
-    using UnityEngine.InputSystem;
 
     public class SkillHandler : MonoBehaviour, IResultable
     {
@@ -13,8 +12,8 @@ namespace Skill
         Dictionary<SkillType, LogicBase> SkillLogicMap = new();        // 全スキルのマップ
         static readonly Dictionary<SkillType, LogicBase> OwnedSkills = new(); // プレイヤーが習得しているスキルのタイプとLogicのマップ
 
+        static readonly int MaxSkills = 3;
 
-        List<SkillType> randomSelected = new();
 
         public LogicBase[] GetOwnedSkillArray() => OwnedSkills.Values.ToArray();
 
@@ -67,20 +66,40 @@ namespace Skill
         /// </summary>
         public LogicBase[] GetRandomSkills()
         {
-            // ランダム選択
-            for (int i = 0; i < SkillSelectPanel.MaxSkillCards; i++)
+            var candidates = new List<LogicBase>();
+
+            // 候補スキルを集める
+            foreach (var skill in SkillLogicMap)
             {
-                // もし、最大回数よりスキルの数が少なかったら抜ける
-                var keys = new List<SkillType>(SkillLogicMap.Keys);
-                if (keys.Count <= i) break;
-                SkillType t = keys[Random.Range(0, keys.Count)];
-                while (randomSelected.Contains(t)) t = keys[Random.Range(0, keys.Count)];        // 重複回避
-                randomSelected.Add(t);
+                // 既に持ってるか
+                bool owned = OwnedSkills.TryGetValue(skill.Key, out LogicBase ownedSkill);
+
+                // 最大レベルなら除外
+                if (owned && ownedSkill.Level >= SkillBaseSO.MaxLevel) continue;
+
+                // 最大数なら除外
+                if (!owned && OwnedSkills.Count >= MaxSkills) continue;
+
+                // 候補に追加
+                candidates.Add(owned ? ownedSkill : skill.Value);
             }
 
-            var ret = randomSelected.ConvertAll(t => SkillLogicMap[t]).ToArray();
-            randomSelected.Clear();
-            return ret;
+            var selected = new List<LogicBase>();
+
+            // 選択済みスキルが少ない場合はランダムで選ぶ
+            while (selected.Count < SkillSelectPanel.MaxSkillCards && candidates.Count > 0)
+            {
+                // ランダムで選ぶ
+                int index = Random.Range(0, candidates.Count);
+
+                // 選んだスキルを追加
+                selected.Add(candidates[index]);
+
+                // 候補から削除
+                candidates.RemoveAt(index);
+            }
+
+            return selected.ToArray();
         }
 
         public void OnResult()

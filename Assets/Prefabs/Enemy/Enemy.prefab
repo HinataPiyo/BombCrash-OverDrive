@@ -197,8 +197,8 @@ MeshRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 118501879
-  m_SortingLayer: 2
+  m_SortingLayerID: -828890827
+  m_SortingLayer: 5
   m_SortingOrder: 1
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
@@ -401,7 +401,6 @@ MonoBehaviour:
   spriteRenderer: {fileID: 8724036770208892311}
   anim: {fileID: 7052373368450283800}
   sortingGroup: {fileID: 1074175839758232664}
-  gameOverEffect: {fileID: 2511539475350396145, guid: a3e58730d399f3746b22ec66fb5d2cbf, type: 3}
 --- !u!210 &1074175839758232664
 SortingGroup:
   m_ObjectHideFlags: 0

@@ -67,9 +67,15 @@ public class SkillSelectPanel : MonoBehaviour
 
     public void Show()
     {
+        LogicBase[] logic = skillHandler.GetRandomSkills();
+        if (logic.Length == 0)
+        {
+            Debug.LogWarning("選択可能なスキルがないため、スキル選択画面を表示しません。");
+            return;
+        }
+
         GameManager.Instance.ChangeState(GameState.Paused);
         root.style.display = DisplayStyle.Flex;
-        LogicBase[] logic = skillHandler.GetRandomSkills();
 
         for (int i = 0; i < cards.Count; i++)
         {
