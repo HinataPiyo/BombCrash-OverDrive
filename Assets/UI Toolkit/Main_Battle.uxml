@@ -1,5 +1,5 @@
 <ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
-    <ui:Template name="Temp_Icon" src="project://database/Assets/UI%20Toolkit/Temp_Icon.uxml?fileID=9197481963319205126&amp;guid=1150b132dc6fd3643bc23e2fa6a7f0a5&amp;type=3#Temp_Icon"/>
+    <ui:Template name="Temp_IconWithLabel" src="project://database/Assets/UI%20Toolkit/Temp_IconWithLabel.uxml?fileID=9197481963319205126&amp;guid=dd5a502f3c588db4883ac56708160882&amp;type=3#Temp_IconWithLabel"/>
     <Style src="project://database/Assets/UI%20Toolkit/Style/text_style.uss?fileID=7433441132597879392&amp;guid=4a97e3238253ed740aaee30efd77f9d2&amp;type=3#text_style"/>
     <Style src="project://database/Assets/UI%20Toolkit/Style/level-bar.uss?fileID=7433441132597879392&amp;guid=c255daf9f7e661543be8391f2c8b02ed&amp;type=3#level-bar"/>
     <Style src="project://database/Assets/UI%20Toolkit/Style/bomb-cooltime-bar.uss?fileID=7433441132597879392&amp;guid=89a5601e7c0bd5a4ba745440ba067f8d&amp;type=3#bomb-cooltime-bar"/>
@@ -19,11 +19,12 @@
         </ui:VisualElement>
         <ui:VisualElement name="bomb-characteristic" style="background-color: rgb(53, 53, 53); width: 100px; height: 100px; position: absolute; bottom: 181px; left: 36%; border-left-color: rgb(46, 130, 219); border-right-color: rgb(46, 130, 219); border-top-color: rgb(46, 130, 219); border-bottom-color: rgb(46, 130, 219); border-top-width: 5px; border-right-width: 5px; border-bottom-width: 5px; border-left-width: 5px; border-top-left-radius: 4px; border-top-right-radius: 4px; border-bottom-right-radius: 4px; border-bottom-left-radius: 4px; padding-top: 5px; padding-right: 5px; padding-bottom: 5px; padding-left: 5px;">
             <ui:Image name="icon" source="project://database/Assets/Sprites/SkillIcons/%E3%82%B8%E3%83%A3%E3%83%B3%E3%82%AF%E8%B5%B7%E7%88%86%E3%82%B3%E3%83%B3%E3%83%88%E3%83%AD%E3%83%BC%E3%83%A9.png?fileID=21300000&amp;guid=0602b3789cfa36c4a91133d829f4e6fa&amp;type=3#ジャンク起爆コントローラ" style="flex-grow: 1;"/>
+            <ui:Label text="Lv 10" style="font-size: 35px; -unity-text-align: upper-right; position: absolute; right: 0; bottom: 0; -unity-font-definition: url(&quot;project://database/Assets/Fonts/x16y32pxGridGazer.ttf?fileID=12800000&amp;guid=4a4e3d76ceebae3438f041ee8e3be203&amp;type=3#x16y32pxGridGazer&quot;); color: rgb(255, 255, 255); text-shadow: 3px 3px 0 rgb(0, 0, 0);"/>
         </ui:VisualElement>
         <ui:VisualElement name="has-skills" style="position: absolute; bottom: 181px; left: 13%; width: 22%; height: 110px; background-color: rgb(84, 84, 84); flex-direction: row; padding-top: 5px; padding-right: 5px; padding-bottom: 5px; padding-left: 5px; justify-content: flex-start; border-top-width: 5px; border-right-width: 5px; border-bottom-width: 5px; border-left-width: 5px; border-top-left-radius: 12px; border-top-right-radius: 12px; border-bottom-right-radius: 12px; border-bottom-left-radius: 12px; border-left-color: rgb(202, 180, 33); border-right-color: rgb(202, 180, 33); border-top-color: rgb(202, 180, 33); border-bottom-color: rgb(202, 180, 33);">
-            <ui:Instance template="Temp_Icon"/>
-            <ui:Instance template="Temp_Icon" style="display: flex;"/>
-            <ui:Instance template="Temp_Icon"/>
+            <ui:Instance template="Temp_IconWithLabel"/>
+            <ui:Instance template="Temp_IconWithLabel"/>
+            <ui:Instance template="Temp_IconWithLabel"/>
         </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>

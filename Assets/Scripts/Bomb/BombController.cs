@@ -23,11 +23,7 @@ public class BombController : MonoBehaviour
         
         // プレイヤーのスキルに対応するIBombを取得して初期化する
         IBomb[] skills = GetComponents<IBomb>();
-        if(Upgrade.Bomb.CharacteristicSO == null)
-        {
-            Debug.Log("No characteristic");
-            return;
-        }
+        if(Upgrade.Bomb.CharacteristicSO == null) return;
 
         foreach(var s in skills)
         {

@@ -24,7 +24,7 @@ public class BombCharacteristicSelectPanel : MonoBehaviour
     void Awake()
     {
         IconUI[] icons = skillContainer.GetComponentsInChildren<IconUI>();
-        foreach(var i in icons) Destroy(i.gameObject);
+        foreach (var i in icons) Destroy(i.gameObject);
 
         for (int i = 0; i < characteristics.Length; i++)
         {
@@ -33,7 +33,7 @@ public class BombCharacteristicSelectPanel : MonoBehaviour
             button.GetComponent<IconUI>().SetIcon(characteristics[index].icon);
             button.onClick.AddListener(() => Select(characteristics[index]));
             buttons.Add(characteristics[index], button);
-            if(!States.ContainsKey(characteristics[index]))
+            if (!States.ContainsKey(characteristics[index]))
                 States.Add(characteristics[index], State.Locked);
         }
 
@@ -62,6 +62,8 @@ public class BombCharacteristicSelectPanel : MonoBehaviour
         selectedCharacteristic = characteristic;
         skillName.text = characteristic.characteristicName;
         skillDescription.text = characteristic.description;
+        bool hasEnoughScrap = ScrapResource.Has(selectedCharacteristic.releaseCost);
+        releaseButton.interactable = hasEnoughScrap;
 
         UpdateUI();
     }
@@ -72,7 +74,7 @@ public class BombCharacteristicSelectPanel : MonoBehaviour
     void ReleaseButtonOnClick()
     {
         State s = States[selectedCharacteristic];
-        switch(s)
+        switch (s)
         {
             case State.Unlocked:
                 States[selectedCharacteristic] = State.Equipped;
@@ -80,7 +82,10 @@ public class BombCharacteristicSelectPanel : MonoBehaviour
                 // 装着処理
                 GameManager.Instance.RunCalculator.Bomb.SetBombCharacteristic(selectedCharacteristic);
                 break;
-            case State.Locked: States[selectedCharacteristic] = State.Unlocked; break;
+            case State.Locked:
+                States[selectedCharacteristic] = State.Unlocked;
+                ScrapResource.Sub(selectedCharacteristic.releaseCost);
+                break;
         }
 
         UpdateUI();
@@ -91,9 +96,9 @@ public class BombCharacteristicSelectPanel : MonoBehaviour
     /// </summary>
     public void UpdateEquippedIcon()
     {
-        foreach(var s in States)
+        foreach (var s in States)
         {
-            if(s.Value == State.Equipped)
+            if (s.Value == State.Equipped)
             {
                 equippedIcon.SetIcon(s.Key.icon);
                 GameManager.Instance.RunCalculator.Bomb.SetBombCharacteristic(s.Key);
@@ -149,7 +154,7 @@ public class BombCharacteristicSelectPanel : MonoBehaviour
     // 解放時のコスト取得 解放済みなら表示しない
     string GetReleaseCost()
     {
-        if(States[selectedCharacteristic] != State.Locked) return "";
+        if (States[selectedCharacteristic] != State.Locked) return "";
         return selectedCharacteristic.releaseCost.ToString("#,###");
     }
 }

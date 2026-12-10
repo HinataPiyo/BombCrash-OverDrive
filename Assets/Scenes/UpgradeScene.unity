@@ -1621,7 +1621,7 @@ MonoBehaviour:
   m_Transition: 1
   m_Colors:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
-    m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    m_HighlightedColor: {r: 1, g: 0.5707547, b: 0.5707547, a: 1}
     m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
     m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
@@ -3087,7 +3087,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5034717823107526858, guid: e92d8a4ea35033e4a94430a363719f57, type: 3}
       propertyPath: m_fontSize
-      value: 20
+      value: 14.45
       objectReference: {fileID: 0}
     - target: {fileID: 6808731209148610800, guid: e92d8a4ea35033e4a94430a363719f57, type: 3}
       propertyPath: m_Name
@@ -3593,7 +3593,7 @@ MonoBehaviour:
   m_Transition: 1
   m_Colors:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
-    m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    m_HighlightedColor: {r: 1, g: 0.7783019, b: 0.7783019, a: 1}
     m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
     m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
@@ -3990,7 +3990,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1534046082766522416, guid: 2eb0f2acb95477f4293db9fc1fc421ad, type: 3}
       propertyPath: m_fontSize
-      value: 20
+      value: 14.45
       objectReference: {fileID: 0}
     - target: {fileID: 3361539268756874188, guid: 2eb0f2acb95477f4293db9fc1fc421ad, type: 3}
       propertyPath: m_Pivot.x
@@ -5569,7 +5569,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5034717823107526858, guid: e92d8a4ea35033e4a94430a363719f57, type: 3}
       propertyPath: m_fontSize
-      value: 20
+      value: 14.45
       objectReference: {fileID: 0}
     - target: {fileID: 6808731209148610800, guid: e92d8a4ea35033e4a94430a363719f57, type: 3}
       propertyPath: m_Name

@@ -9,9 +9,10 @@ using UnityEngine.UIElements;
 public class HasSkillIconHandler : MonoBehaviour
 {
     VisualElement container;
-    List<Image> icons = new List<Image>();
+    List<VisualElement> icons = new List<VisualElement>();
 
     Image bombCharacteristicIcon;
+    Label bombLabel;
 
     void OnEnable()
     {
@@ -21,16 +22,23 @@ public class HasSkillIconHandler : MonoBehaviour
     void OnDestroy()
     {
         GetComponent<PanelRenderer>().UnregisterUIReloadCallback(OnUIReload);
+        GameManager.Instance.RunCalculator.OnLevelUp -= UpdateBombCharacteristicIcon;
     }
 
     void OnUIReload(PanelRenderer panel, VisualElement root, int version)
     {
         container = root.Q("has-skills");
-        icons = container.Query<Image>("icon-image").ToList();
+        icons = container.Query<VisualElement>("root").ToList();
         bombCharacteristicIcon = root.Q<VisualElement>("bomb-characteristic").Q<Image>();
+        bombLabel = root.Q<VisualElement>("bomb-characteristic").Q<Label>();
 
         UpdateSkillIcons(new List<LogicBase>());
-        UpdateBombCharacteristicIcon(GameManager.Instance.RunCalculator.Bomb.CharacteristicSO?.icon);
+        UpdateBombCharacteristicIcon();
+    }
+
+    void Start()
+    {
+        GameManager.Instance.RunCalculator.OnLevelUp += UpdateBombCharacteristicIcon;
     }
 
     // 更新スキルアイコン
@@ -44,14 +52,17 @@ public class HasSkillIconHandler : MonoBehaviour
                 continue;
             }
             
-            icons[i].sprite = skills[i].GetSkillData().icon;
+            icons[i].Q<Image>().sprite = skills[i].GetSkillData().icon;
+            icons[i].Q<Label>().text = "Lv " + (skills[i].Level + 1);
             icons[i].style.display = DisplayStyle.Flex;
         }
     }
 
     // 更新爆弾特性アイコン
-    public void UpdateBombCharacteristicIcon(Sprite icon)
+    void UpdateBombCharacteristicIcon()
     {
-        bombCharacteristicIcon.sprite = icon;
+        UpgradeRunCalculator calc = GameManager.Instance.RunCalculator;
+        bombCharacteristicIcon.sprite = calc.Bomb.CharacteristicSO?.icon;
+        bombLabel.text = "Lv " + (calc.Bomb.BombCharacteristicLevel + 1);
     }
 }

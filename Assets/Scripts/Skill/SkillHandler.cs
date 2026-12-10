@@ -41,11 +41,19 @@ namespace Skill
         public void AcquireSkill(SkillType skillType)
         {
             if (!SkillLogicMap.TryGetValue(skillType, out LogicBase logic)) return;
-            if (OwnedSkills.TryGetValue(skillType, out LogicBase owend)) { owend.LevelUp(); return; }
+
+            // 既に持っていればレベルアップ
+            if (OwnedSkills.TryGetValue(skillType, out LogicBase owend))
+            {
+                owend.LevelUp();
+                hasSkillIconHandler.UpdateSkillIcons(new List<LogicBase>(OwnedSkills.Values));
+                Debug.Log($"Acquired skill: {skillType}, Current Level: {logic.Level}");
+                return;
+            }
 
             OwnedSkills.Add(skillType, logic);
             hasSkillIconHandler.UpdateSkillIcons(new List<LogicBase>(OwnedSkills.Values));
-            
+
             Debug.Log($"Acquired skill: {skillType}, Current Level: {logic.Level}");
         }
 

@@ -2,6 +2,7 @@ public class UpgradeRunCalculator
 {
     public int CurrentLevel { get; private set; } = 0;
     public UpgradeBombCalculator Bomb { get; private set; }
+    public event System.Action OnLevelUp;
 
 
     // 爆弾設定
@@ -54,7 +55,7 @@ public class UpgradeRunCalculator
     public void LevelUp()
     {
         CurrentLevel++;
-        // プレイヤースキルはRun中のレベルが上がった時に能力がさらに上昇する
-        Bomb.PlayerSkillLevelUp(CurrentLevel);
+        OnLevelUp?.Invoke();
+        Bomb.BombCharacteristicLevelUp(CurrentLevel);
     }
 }

@@ -27,11 +27,18 @@ public class LevelBar : MonoBehaviour
         level.text = "Lv1";
     }
 
-    public void SetLevel(int maxValue, int currentValue, int level)
+    void Start()
     {
-        if(bar == null || this.level == null) return;
-        bar.highValue = maxValue;
-        bar.value = currentValue;
-        this.level.text = "Lv" + (level + 1);
+        GameManager.Instance.RunCalculator.OnLevelUp += SetLevel;
+        ExpManager.I.OnExpGain += SetLevel;
+    }
+
+    void SetLevel()
+    {
+        if(bar == null || level == null) return;
+        UpgradeRunCalculator calc = GameManager.Instance.RunCalculator;
+        bar.highValue = ExpManager.GetRequiredExp(calc.CurrentLevel);
+        bar.value = ExpManager.I.CurrentExpAmount;
+        level.text = "Lv" + (calc.CurrentLevel + 1);
     }
 }

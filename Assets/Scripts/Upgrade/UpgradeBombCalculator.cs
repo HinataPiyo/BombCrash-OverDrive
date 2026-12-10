@@ -75,9 +75,9 @@ public class UpgradeBombCalculator
     }
 
 #region BombCharacteristicLevel
-    static readonly int BombCharacteristicLevelUpInterval = 5;
+    static readonly int BombCharacteristicLevelUpInterval = 1;
     public int BombCharacteristicLevel { get; private set; } = 0;
-    public void PlayerSkillLevelUp(int current)
+    public void BombCharacteristicLevelUp(int current)
     {
         if(current % BombCharacteristicLevelUpInterval == 0)
             BombCharacteristicLevel++;

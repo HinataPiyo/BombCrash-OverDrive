@@ -21,6 +21,7 @@ public class SkillSelectPanel : MonoBehaviour
     void OnDisable()
     {
         GetComponent<PanelRenderer>().UnregisterUIReloadCallback(OnUIReload);
+        GameManager.Instance.RunCalculator.OnLevelUp -= Show;
     }
 
     void OnUIReload(PanelRenderer panel, VisualElement root, int version)
@@ -32,7 +33,7 @@ public class SkillSelectPanel : MonoBehaviour
 
     void Start()
     {
-        // Show();
+        GameManager.Instance.RunCalculator.OnLevelUp += Show;     // レベルアップ時に表示
     }
 
     void Reset()
@@ -65,7 +66,7 @@ public class SkillSelectPanel : MonoBehaviour
         }
     }
 
-    public void Show()
+    void Show()
     {
         LogicBase[] logic = skillHandler.GetRandomSkills();
         if (logic.Length == 0)

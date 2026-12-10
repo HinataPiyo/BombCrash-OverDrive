@@ -36,6 +36,7 @@ public class SkillSelectCard
         var data = logic.GetSkillData();
         skillName.text = data.SkillType.ToString();
         skillLevel.text = "レベル" + (logic.Level + 1);
+        Debug.Log($"<color=green>Level: {logic.Level}, Display: {logic.Level + 1}</color>");
         description.text = data.GetDescriptionByLevel(logic.Level);
         icon.sprite = data.icon;
     }

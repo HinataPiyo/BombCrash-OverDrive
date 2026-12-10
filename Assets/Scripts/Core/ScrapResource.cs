@@ -7,4 +7,5 @@ public static class ScrapResource
     public static void Sub(int v) { Value -= v; OnChange?.Invoke(); }
     public static void Reset() { Value = 0; OnChange?.Invoke(); }
     public static string GetString() { return Value.ToString("#,###"); }
+    public static bool Has(int v) { return Value >= v; }
 }

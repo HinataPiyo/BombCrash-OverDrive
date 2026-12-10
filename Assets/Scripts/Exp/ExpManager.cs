@@ -14,11 +14,10 @@ public class ExpManager : MonoBehaviour, IResultable
     [SerializeField] float speedAcceleration = 2f; // 加速度（1.0が等速、2.0で2倍まで加速）
     [SerializeField] GameObject[] expPrefabs;
 
-    [SerializeField] SkillSelectPanel skillPanel;
-    [SerializeField] LevelBar levelBar;
-
-    int currentExpAmount = 0;
+    public int CurrentExpAmount { get; private set; } = 0;
     UpgradeRunCalculator upgrader;
+
+    public event System.Action OnExpGain;
 
     /// <summary>
     /// 経験値の移動に必要なデータを保持するクラス
@@ -88,7 +87,6 @@ public class ExpManager : MonoBehaviour, IResultable
                 expDataDict.Remove(exp);
 
                 AddExp(data.type);
-                CheckLevelUp();
                 continue;
             }
 
@@ -131,7 +129,11 @@ public class ExpManager : MonoBehaviour, IResultable
     /// </summary>
     public void SpawnExp(Vector3 spawnPosition)
     {
-        ExpType type = GetRandomExpType();
+        // ExpType type = GetRandomExpType();
+
+        // ! テスト強制的にEpic固定
+        ExpType type = ExpType.Epic;
+        
         GameObject exp = Instantiate(expPrefabs[(int)type] , spawnPosition, Quaternion.identity);
         exps.Add(exp);
         expDataDict[exp] = new ExpData
@@ -155,8 +157,9 @@ public class ExpManager : MonoBehaviour, IResultable
 
     void AddExp(ExpType type)
     {
-        currentExpAmount += getExpAmountByType[type];
-        levelBar.SetLevel(GetRequiredExp(upgrader.CurrentLevel), currentExpAmount, upgrader.CurrentLevel);
+        CurrentExpAmount += getExpAmountByType[type];
+        CheckLevelUp();
+        OnExpGain?.Invoke();
     }
 
     /// <summary>
@@ -164,12 +167,10 @@ public class ExpManager : MonoBehaviour, IResultable
     /// </summary>
     void CheckLevelUp()
     {
-        if(currentExpAmount >= GetRequiredExp(upgrader.CurrentLevel))
+        if(CurrentExpAmount >= GetRequiredExp(upgrader.CurrentLevel))
         {
-            currentExpAmount = 0;
+            CurrentExpAmount = 0;
             upgrader.LevelUp();
-            levelBar.SetLevel(GetRequiredExp(upgrader.CurrentLevel), currentExpAmount, upgrader.CurrentLevel);
-            skillPanel.Show();
             Debug.Log("Required Exp for next level: " + GetRequiredExp(upgrader.CurrentLevel));
         }
     }
