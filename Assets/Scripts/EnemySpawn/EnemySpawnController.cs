@@ -13,6 +13,9 @@ public class EnemySpawnController : SceneSingleton<EnemySpawnController>, IResul
     [SerializeField] GameObject shieldBreakText;
     [SerializeField] float breakTextOffsetY = 0.2f;
 
+    [Header("ボスの出現演出")]
+    [SerializeField] Animator boss_warningAnim;
+
     [Header("テスト: ボス生成")]
     [SerializeField] bool initialBossSpawn;
     public Area SpawnArea { get; private set; }
@@ -22,7 +25,11 @@ public class EnemySpawnController : SceneSingleton<EnemySpawnController>, IResul
 
     bool isBossSpawned = false;
     int bossSpawnedCount = 0;
-    public void BossKilled() => isBossSpawned = false;
+    public void BossKilled()
+    {
+        boss_warningAnim.SetTrigger("EndBossWarning");
+        isBossSpawned = false;
+    }
 
     public EnemyDataSO GetEnemyDataByType(MovementType type) => spawnSchedule.GetEnemyDataByType(type);
 
@@ -189,6 +196,7 @@ public class EnemySpawnController : SceneSingleton<EnemySpawnController>, IResul
 
     public void SpawnBoss()
     {
+        boss_warningAnim.SetTrigger("StartBossWarning");
         SpawnEnemy(EnemyType.Boss);
         bossSpawnedCount++;
         isBossSpawned = true;
