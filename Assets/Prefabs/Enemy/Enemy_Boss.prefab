@@ -16,6 +16,10 @@ PrefabInstance:
       propertyPath: m_fontSizeBase
       value: 7.41
       objectReference: {fileID: 0}
+    - target: {fileID: 1855407109235714097, guid: c3ff83d023a86d144ac2e17c4beea50a, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6110319829249534906, guid: c3ff83d023a86d144ac2e17c4beea50a, type: 3}
       propertyPath: m_SizeDelta.x
       value: 1.8475
@@ -72,6 +76,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7052373368450283800, guid: c3ff83d023a86d144ac2e17c4beea50a, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 22100000, guid: a2ac00af216875e428273ab6007bcca3, type: 2}
     - target: {fileID: 7286056155762153013, guid: c3ff83d023a86d144ac2e17c4beea50a, type: 3}
       propertyPath: m_Name
       value: Enemy_Boss
@@ -88,6 +96,10 @@ PrefabInstance:
       propertyPath: m_Offset.y
       value: -0.18381715
       objectReference: {fileID: 0}
+    - target: {fileID: 8527040411019572518, guid: c3ff83d023a86d144ac2e17c4beea50a, type: 3}
+      propertyPath: m_Events.m_Events.Array.data[0].m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 0}
     - target: {fileID: 8724036770208892311, guid: c3ff83d023a86d144ac2e17c4beea50a, type: 3}
       propertyPath: m_Sprite
       value: 
@@ -100,6 +112,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 7286056155762153013, guid: c3ff83d023a86d144ac2e17c4beea50a, type: 3}
       insertIndex: 4
       addedObject: {fileID: 8684044408956851372}
+    - targetCorrespondingSourceObject: {fileID: 7286056155762153013, guid: c3ff83d023a86d144ac2e17c4beea50a, type: 3}
+      insertIndex: 5
+      addedObject: {fileID: 8003848275375062667}
   m_SourcePrefab: {fileID: 100100000, guid: c3ff83d023a86d144ac2e17c4beea50a, type: 3}
 --- !u!210 &1276867074403878468 stripped
 SortingGroup:
@@ -156,9 +171,23 @@ MonoBehaviour:
   anim: {fileID: 9119642856997491460}
   sortingGroup: {fileID: 1276867074403878468}
   baseSummonCount: 3
-  idleTime: 3
-  stunTime: 5
+  idleTime: 1
+  actionDuration: 1
   nextActionTime: 2
+  summoned: []
+--- !u!114 &8003848275375062667
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8812752352393346089}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: be779cef3dd593441b27b9d925223fc3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyBossSummonEnemiesHandler
+  moveSpeedUpPercent: 0.5
 --- !u!95 &9119642856997491460 stripped
 Animator:
   m_CorrespondingSourceObject: {fileID: 7052373368450283800, guid: c3ff83d023a86d144ac2e17c4beea50a, type: 3}

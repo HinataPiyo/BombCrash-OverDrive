@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using TMPro;
@@ -11,14 +12,16 @@ public class EnemyController : MonoBehaviour, IPlayerAffectable
     [Header("時間を表示するテキスト"), SerializeField] TextMeshPro durationText;
     [Header("その他")]
     [SerializeField] SpriteRenderer spriteRenderer;
-    [SerializeField] Animator anim;
+    [SerializeField] protected Animator anim;
     [SerializeField] SortingGroup sortingGroup;
     
     protected EnemyDataSO.CopyData data;
-    List<IEnemyModule> modules = new List<IEnemyModule>();
+    protected List<IEnemyModule> modules = new List<IEnemyModule>();
     public float ElapsedTime { get; private set; } = 0f;
     public bool IsTimeUp { get; private set; } = false;
     public float Durability => data.durability;   // 耐久値を外部から参照できるようにするプロパティ
+
+    public Vector2 WarpPos { get; private set; } = Vector2.zero;
 
     // 敵がプレイヤーから影響を受けているかのフラグとセッター ---
     public bool IsAffectedByPlayer { get; private set; } = false;
@@ -120,4 +123,19 @@ public class EnemyController : MonoBehaviour, IPlayerAffectable
         AudioManager.Instance.TimeUp();
         anim.SetBool("BeforeExplosion", true);
     }
+
+#region Warp
+    public void RandomPositionWarp(Vector2 warpPos)
+    {
+        WarpPos = warpPos;
+        anim.SetTrigger("BeforeWarp");
+        StartCoroutine(WarpCoroutine());
+    }
+
+    IEnumerator WarpCoroutine()
+    {
+        yield return new WaitForSeconds(0.25f);
+        transform.position = WarpPos;
+    }
+#endregion
 }

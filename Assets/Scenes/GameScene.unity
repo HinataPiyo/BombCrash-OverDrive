@@ -2814,6 +2814,9 @@ MonoBehaviour:
   spawnSchedule: {fileID: 11400000, guid: 674ed59db5832504ba21800b3594b77c, type: 2}
   damageUI: {fileID: 1734244684411663912, guid: 99396f4f0ff1e6c4b8d3196ccc1dcfa2, type: 3}
   displayCnavas: {fileID: 676935766}
+  shieldBreakText: {fileID: 4177474336248088576, guid: c2ca6912554aeac44ac524704ed660ee, type: 3}
+  breakTextOffsetY: 0.2
+  initialBossSpawn: 1
 --- !u!1 &825084471
 GameObject:
   m_ObjectHideFlags: 0
@@ -5970,6 +5973,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SceneChangeButton
   targetScene: 0
+  isGoToBattle: 0
 --- !u!1 &1984782374
 GameObject:
   m_ObjectHideFlags: 0

@@ -7,6 +7,18 @@ public interface IEnemyModule
     void SetEnabled(bool enabled);
 }
 
+public interface IMoveSpeedEffect
+{
+    void SetMoveSpeedEffect(float percent);
+    void ResetMoveSpeedEffect(float percent);
+}
+
+public interface IAssinShield
+{
+    bool HasShield { get; }
+    void SetShield(bool active);
+}
+
 /// <summary>
 /// 敵がプレイヤーから影響を受けているかを確認するためのインターフェース
 /// </summary>

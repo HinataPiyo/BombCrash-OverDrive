@@ -6,42 +6,55 @@ using UnityEngine;
 /// 通常の敵のIEnemyModuleを使用し、ランダムに移動する
 /// 攻撃方法
 /// 1. 周囲にランダムな敵を複数召喚する
-/// 2. 召喚した敵のカウント減少
+/// 2. 召喚した敵にshieldを持たせ硬くする(1度の攻撃で壊せるが、逆に考えると必ず1度は攻撃を当てなければいけなくなる)
 /// 3. 召喚した敵を加速(移動速度増加)させる
 /// 4. 召喚した敵をArea内でランダムに移動させる
 /// 召喚された敵がいなくなったら再び召喚する
 ///
-/// 召喚数はBossのカウントとにより決定
+/// 召喚数はbaseSummonCountにより決定
 /// 召喚された敵のDurabilityは、従来の敵強化と同様
 /// </summary>
 public class EnemyBossController : EnemyController
 {
-    enum BossState { None = -1, Idle, Summon, CountDown, MoveSpeedUp, RandomMove, Stun }
+    enum BossState { None = -1, Idle, Move, Summon, Action }
+    enum ActionType { None = -1, AssinShield, SpeedUp, RandomWarp, Max}
     [SerializeField] int baseSummonCount = 3;
-    [SerializeField] float idleTime = 3f;
-    [SerializeField] float stunTime = 5f;
+    [SerializeField] float idleTime = 1f;
+    [SerializeField] float actionDuration = 1f;
     [SerializeField] float nextActionTime = 2f;
     BossState state = BossState.Idle;
-    int stunCounter = 0;
-    bool isSummoned = false;
+    ActionType action = ActionType.None;
+    int summonCount;
+
+    EnemyBossSummonEnemiesHandler handler;
     float actionTimer = 0f;
 
-    BossState[] actionState = { BossState.CountDown, BossState.MoveSpeedUp, BossState.RandomMove };
+    static readonly MovementType[] movementTypes =
+    {
+        MovementType.UpDown,
+        MovementType.LeftRight,
+        MovementType.Bounce
+    };
 
-    List<EnemyController> summoned = new List<EnemyController>();
+    [field: SerializeField] public List<EnemyController> summoned = new List<EnemyController>();
+    IEnemyModule[] movementModules;
 
     public override void Initialize(EnemyDataSO.CopyData _data, int sortingOrder)
     {
         base.Initialize(_data, sortingOrder);
+        movementModules = GetComponents<IEnemyModule>();
+        handler = GetComponent<EnemyBossSummonEnemiesHandler>();
+        BossMovementStop();
     }
 
     void ChangeState(BossState newState)
     {
         if (state == newState) return;
 
+        Debug.Log($"<color=green>前の状態: {state} / 新: {newState}</color>");
         state = newState;
+
         actionTimer = 0f;
-        if (state == BossState.Stun) stunCounter++;
     }
 
     public override void DeltaTimeUpdate(float deltaTime)
@@ -53,22 +66,26 @@ public class EnemyBossController : EnemyController
         switch (state)
         {
             case BossState.Idle:
-                if (!HasLivingSummonedEnemies() && isSummoned)
-                {
-                    Stun();
-                    break;
-                }
-
                 actionTimer += deltaTime;
                 if (actionTimer < idleTime) break;
 
-                if (!HasLivingSummonedEnemies())
+                BossMovement();
+                ChangeState(BossState.Move);
+                break;
+
+            case BossState.Move:
+                actionTimer += deltaTime;
+                if (actionTimer >= nextActionTime)
                 {
-                    ChangeState(BossState.Summon);
-                }
-                else
-                {
-                    NextAction();
+                    BossMovementStop();
+                    if (!HasLivingSummonedEnemies())
+                    {
+                        ChangeState(BossState.Summon);
+                    }
+                    else
+                    {
+                        NextAction();
+                    }
                 }
                 break;
 
@@ -77,30 +94,29 @@ public class EnemyBossController : EnemyController
                 ChangeState(BossState.Idle);
                 break;
 
-            case BossState.CountDown:
-            case BossState.MoveSpeedUp:
-            case BossState.RandomMove:
+            case BossState.Action:
+                // 行動中の処理
                 if (!HasLivingSummonedEnemies())
                 {
-                    Stun();
+                    ResetActionEffect();
+                    ChangeState(BossState.Idle);
                     break;
                 }
 
                 actionTimer += deltaTime;
-                if (actionTimer >= nextActionTime) ChangeState(BossState.Idle);
-                break;
-
-            case BossState.Stun:
-                actionTimer += deltaTime;
-                if (actionTimer >= stunTime)
+                // 行動時間が経過したら待機へ（Animationのため）
+                if (actionTimer >= actionDuration)
                 {
-                    isSummoned = false;
+                    ResetActionEffect();        // 行動効果をリセット
                     ChangeState(BossState.Idle);
                 }
                 break;
         }
     }
 
+    /// <summary>
+    /// 召喚した敵が生きているか
+    /// </summary>
     bool HasLivingSummonedEnemies()
     {
         for (int i = summoned.Count - 1; i >= 0; i--)
@@ -112,28 +128,105 @@ public class EnemyBossController : EnemyController
     }
 
     /// <summary>
-    /// 召喚する敵の数はBossのスタン数に応じて増加する
+    /// 設定された数の敵を召喚する
     /// </summary>
     void SummonEnemies()
     {
-        int summonCount = baseSummonCount + stunCounter;
-        summoned = EnemySpawnController.Instance.BossOrderSummomEnemies(summonCount);
-        isSummoned = true;
+        anim.SetTrigger("BossAction");
+        summoned = EnemySpawnController.Instance.BossOrderSummomEnemies(baseSummonCount + summonCount);
+        summonCount++;
     }
 
+    /// <summary>
+    /// 召喚した敵の動きを制御する処理を決める
+    /// </summary>
     void NextAction()
     {
-        ChangeState(actionState[Random.Range(0, actionState.Length)]);
+        // randomに次の行動を決める
+        action = (ActionType)Random.Range(0, (int)ActionType.Max);
+
+        switch(action)
+        {
+            case ActionType.AssinShield:
+                handler.ApplyShield();
+                break;
+            case ActionType.SpeedUp:
+                handler.ApplyMoveSpeedUp();
+                break;
+            case ActionType.RandomWarp:
+                handler.ApplyRandomWarp();
+                break;
+        }
+
+        anim.SetTrigger("BossAction");
+        ChangeState(BossState.Action);
     }
 
-    void Stun()
+    /// <summary>
+    /// NextActionで適用した効果をリセットする
+    /// </summary>
+    void ResetActionEffect()
     {
-        ChangeState(BossState.Stun);
+        switch(action)
+        {
+            case ActionType.AssinShield:
+                handler.ResetShield();
+                break;
+            case ActionType.SpeedUp:
+                handler.ResetMoveSpeed();
+                break;
+        }
+
+        action = ActionType.None;
     }
 
     protected override void DieAction()
     {
+        ResetActionEffect();
         EnemySpawnController.Instance.BossKilled();
         base.DieAction();
+    }
+
+    /// <summary>
+    /// MovementTypeからランダムな組み合わせを選んでボスに適用する
+    /// </summary>
+    void BossMovement()
+    {
+        // ランダムに移動タイプを選ぶ
+        int movementMask = Random.Range(1, 1 << movementTypes.Length);
+        MovementType selectedMovement = MovementType.Idle;
+
+        // 選ばれた移動タイプを決定
+        for (int i = 0; i < movementTypes.Length; i++)
+        {
+            if ((movementMask & (1 << i)) != 0)
+                selectedMovement |= movementTypes[i];
+        }
+
+        data.moveType = selectedMovement;
+        modules.Clear();        // 前のモジュールをクリア
+
+        // 選ばれたモジュールを有効化
+        foreach (IEnemyModule module in movementModules)
+        {
+            bool isSelected = selectedMovement.HasFlag(module.Type);        // モジュールが選ばれたか
+            module.SetEnabled(isSelected);      // 選ばれた場合のみ有効化
+
+            if (!isSelected) continue;
+
+            module.Initialize(data, Random.Range(data.moveSpeedMin, data.moveSpeedMax));
+            modules.Add(module);
+        }
+    }
+
+    void BossMovementStop()
+    {
+        data.moveType = MovementType.Idle;
+        modules.Clear();
+
+        foreach (IEnemyModule module in movementModules)
+        {
+            module.SetEnabled(false);
+        }
     }
 }
