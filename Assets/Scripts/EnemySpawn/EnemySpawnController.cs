@@ -13,6 +13,10 @@ public class EnemySpawnController : SceneSingleton<EnemySpawnController>, IResul
     float m_elapsed;
     int addedEnemyCount = 0;
 
+    bool isBossSpawned = false;
+    int bossSpawnedCount = 0;
+    public void BossKilled() => isBossSpawned = false;
+
     public EnemyDataSO GetEnemyDataByType(MovementType type) => spawnSchedule.GetEnemyDataByType(type);
 
     public class Area
@@ -37,6 +41,8 @@ public class EnemySpawnController : SceneSingleton<EnemySpawnController>, IResul
         {
             return new Vector2(Random.Range(minX, maxX), Random.Range(minY, maxY));
         }
+
+        public Vector2 GetCenter() => new Vector2((minX + maxX) / 2, (minY + maxY) / 2);
 
         /// <summary>
         /// マージンを考慮したランダムな位置を取得する
@@ -80,24 +86,34 @@ public class EnemySpawnController : SceneSingleton<EnemySpawnController>, IResul
     void Update()
     {
         bool paused = GameManager.Instance.State != GameState.Playing;
-        if(paused) return;
+        if (paused) return;
 
         // ゲーム開始からの経過時間を更新する
         ElapsedTime += Time.deltaTime;
         BattleUIManager.I.TimerUI(ElapsedTime);
 
-        // 経過時間に応じて敵を生成する
-        m_elapsed += Time.deltaTime;
-        float spawnInterval = spawnSchedule.GetSpawnInterval(ElapsedTime);
-        if(m_elapsed >= spawnInterval)
+        if (!isBossSpawned)
         {
-            spawnSchedule.AddCheckEnemy(out addedEnemyCount, ElapsedTime);
-            SpawnEnemy();       // 敵を生成する
-            m_elapsed = 0f;
+            // ボス出現時間をチェック
+            if (ElapsedTime > spawnSchedule.GetBossSpawnInterval())
+            {
+                SpawnBoss();
+                return;
+            }
+
+            // 経過時間に応じて敵を生成する
+            m_elapsed += Time.deltaTime;
+            float spawnInterval = spawnSchedule.GetSpawnInterval(ElapsedTime);
+            if (m_elapsed >= spawnInterval)
+            {
+                spawnSchedule.AddCheckEnemy(out addedEnemyCount, ElapsedTime);
+                SpawnEnemy();       // 敵を生成する
+                m_elapsed = 0f;
+            }
         }
 
         // Update処理は一元管理する（後ろから走査することでRemoveAt後のインデックス補正が不要）
-        for(int i = spawnedEnemies.Count - 1; i >= 0; i--)
+        for (int i = spawnedEnemies.Count - 1; i >= 0; i--)
         {
             EnemyController enemy = spawnedEnemies[i];
             if (enemy == null)
@@ -119,11 +135,19 @@ public class EnemySpawnController : SceneSingleton<EnemySpawnController>, IResul
     /// <summary>
     /// 敵を生成する
     /// </summary>
-    void SpawnEnemy(EnemyType type = EnemyType.Normal)
+    EnemyController SpawnEnemy(EnemyType type = EnemyType.Normal)
     {
-        Vector2 spawnPos = SpawnArea.GetRandomPosition();
         EnemyDataSO.CopyData data = new EnemyDataSO.CopyData(spawnSchedule.GetEnemyData(addedEnemyCount, type));
-        data.durability = spawnSchedule.GetIncrementedDurability(data.durability, ElapsedTime);     // 経過時間に応じて耐久力を増加させる
+        Vector2 spawnPos;
+        if (type == EnemyType.Boss)
+        {
+            spawnPos = SpawnArea.GetCenter();
+        }
+        else
+        {
+            spawnPos = SpawnArea.GetRandomPosition();
+            data.durability = spawnSchedule.GetIncrementedDurability(data.durability, ElapsedTime);     // 経過時間に応じて耐久力を増加させる
+        }
 
         GameObject obj = Instantiate(data.enemyBasePrefab, spawnPos, Quaternion.identity);
         EnemyController ctrl = obj.GetComponent<EnemyController>();
@@ -132,7 +156,29 @@ public class EnemySpawnController : SceneSingleton<EnemySpawnController>, IResul
         dh.m_onDamage += OnDamage;
         dh.m_dieAction += OnDie;
         spawnedEnemies.Add(ctrl);
+        return ctrl;
     }
+
+    #region Boss
+
+    public List<EnemyController> BossOrderSummomEnemies(int summonCount)
+    {
+        List<EnemyController> list = new List<EnemyController>();
+        for (int i = 0; i < summonCount; i++)
+        {
+            list.Add(SpawnEnemy());
+        }
+        return list;
+    }
+
+    public void SpawnBoss()
+    {
+        DestroyEnemies();       // フィールド上の敵を一度すべて消す
+        SpawnEnemy(EnemyType.Boss);
+        isBossSpawned = true;
+    }
+
+    #endregion
 
     /// <summary>
     /// 耐久力の低い敵を指定した数だけ取得する
@@ -146,7 +192,7 @@ public class EnemySpawnController : SceneSingleton<EnemySpawnController>, IResul
         spawnedEnemies.Sort((a, b) => a.Durability.CompareTo(b.Durability));
         // ソートされたリストから指定された数だけ耐久力の低い敵を取得する
         // Mathf.Minの使用方法：取得したい敵の数とスポーンされている敵の数を比較して、少ない方を上限としてループする
-        for(int i = 0; i < Mathf.Min(getEnemyAmount, spawnedEnemies.Count); i++)
+        for (int i = 0; i < Mathf.Min(getEnemyAmount, spawnedEnemies.Count); i++)
         {
             lowerDurabilityEnemies.Add(spawnedEnemies[i]);
         }
@@ -158,8 +204,9 @@ public class EnemySpawnController : SceneSingleton<EnemySpawnController>, IResul
     /// </summary>
     public void DestroyEnemies()
     {
-        for(int i = spawnedEnemies.Count - 1; i >= 0; i--)
+        for (int i = spawnedEnemies.Count - 1; i >= 0; i--)
         {
+            if(spawnedEnemies[i] == null) continue;
             Destroy(spawnedEnemies[i].gameObject);
             spawnedEnemies.RemoveAt(i);
         }
@@ -173,7 +220,7 @@ public class EnemySpawnController : SceneSingleton<EnemySpawnController>, IResul
 
     void SetDamageUI(Vector2 pos, float damage)
     {
-        TextUI ui = Instantiate(damageUI,pos, Quaternion.identity, displayCnavas.transform);
+        TextUI ui = Instantiate(damageUI, pos, Quaternion.identity, displayCnavas.transform);
         ui.SetText(damage.ToString("F0"));
     }
 }

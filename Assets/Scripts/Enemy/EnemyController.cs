@@ -14,7 +14,7 @@ public class EnemyController : MonoBehaviour, IPlayerAffectable
     [SerializeField] Animator anim;
     [SerializeField] SortingGroup sortingGroup;
     
-    EnemyDataSO.CopyData data;
+    protected EnemyDataSO.CopyData data;
     List<IEnemyModule> modules = new List<IEnemyModule>();
     public float ElapsedTime { get; private set; } = 0f;
     public bool IsTimeUp { get; private set; } = false;
@@ -25,7 +25,7 @@ public class EnemyController : MonoBehaviour, IPlayerAffectable
     public void SetAffectedByPlayer(bool affected) => IsAffectedByPlayer = affected;
     // ---
 
-    public void Initialize(EnemyDataSO.CopyData _data, int sortingOrder)
+    public virtual void Initialize(EnemyDataSO.CopyData _data, int sortingOrder)
     {
         data = _data;
         sortingGroup.sortingOrder = sortingOrder;
@@ -56,7 +56,7 @@ public class EnemyController : MonoBehaviour, IPlayerAffectable
     /// 敵を管理するクラスでUpdateは一元管理する
     /// </summary>
     /// <param name="deltaTime">Time.deltaTime</param>
-    public void DeltaTimeUpdate(float deltaTime)
+    public virtual void DeltaTimeUpdate(float deltaTime)
     {
         bool paused = GameManager.Instance.State != GameState.Playing;
         if(paused) return;
@@ -104,7 +104,7 @@ public class EnemyController : MonoBehaviour, IPlayerAffectable
     /// <summary>
     /// 敵が破壊されたときの処理
     /// </summary>
-    void DieAction()
+    protected virtual void DieAction()
     {
         ExpManager.I.SpawnExp(transform.position);
         ScoreCalculator.I.AddScore(transform.position, data.duration, Mathf.CeilToInt(ElapsedTime));

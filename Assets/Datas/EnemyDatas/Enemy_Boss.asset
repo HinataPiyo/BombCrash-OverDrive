@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 053092986e59d0449ab52c13884c4b93, type: 3}
+  m_Name: Enemy_Boss
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyDataSO
+  movetype: 0
+  enemyType: 1
+  enemyBasePrefab: {fileID: 8812752352393346089, guid: ed4a584ea05ef0e44a793b61132a8d38, type: 3}
+  sprite: {fileID: 21300000, guid: dd8a11f100be0684d92d2f93d732c678, type: 3}
+  duration: 5
+  moveSpeedMin: 1
+  moveSpeedMax: 3
+  durability: 30

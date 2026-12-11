@@ -12,6 +12,11 @@ public class SpawnScheduleSO : ScriptableObject
     [SerializeField] float minimumSpawnInterval = 0.3f;         // 最小スポーン間隔
     [SerializeField] float difficultyIncreaseInterval = 10f;    // 難易度が上がる間隔
 
+    [Header("ボス")]
+    [SerializeField] EnemyDataSO bossData;
+    [SerializeField] float bossSpawnInterval = 30f;
+    
+
     /// <summary>
     /// 経過時間に応じたスポーン間隔を取得する
      /// 経過時間が長くなるほどスポーン間隔が短くなり、ゲームの難易度が上がるようにする
@@ -57,7 +62,7 @@ public class SpawnScheduleSO : ScriptableObject
         // 追加する敵の種類を決定する
         if(type == EnemyType.Boss)
         {
-            return null;    // ボスは未実装
+            return bossData;
         }
 
         int index = addedEnemyCount % enemyDatas.Length;        // 敵の種類を順番に選ぶ
@@ -71,4 +76,6 @@ public class SpawnScheduleSO : ScriptableObject
     {
         return enemyDatas.FirstOrDefault(e => e.movetype == type);
     }
+
+    public float GetBossSpawnInterval() { return bossSpawnInterval; }
 }
