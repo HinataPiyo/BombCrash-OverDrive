@@ -14,7 +14,7 @@ public class EnemyController : MonoBehaviour, IPlayerAffectable
     [SerializeField] SpriteRenderer spriteRenderer;
     [SerializeField] protected Animator anim;
     [SerializeField] SortingGroup sortingGroup;
-    
+
     protected EnemyDataSO.CopyData data;
     protected List<IEnemyModule> modules = new List<IEnemyModule>();
     public float ElapsedTime { get; private set; } = 0f;
@@ -38,7 +38,7 @@ public class EnemyController : MonoBehaviour, IPlayerAffectable
 
         // 移動タイプに応じてモジュールを有効/無効化し、有効なものだけを更新対象にする
         var allModules = GetComponents<IEnemyModule>().ToList();
-        foreach(IEnemyModule module in allModules)
+        foreach (IEnemyModule module in allModules)
         {
             bool isActive = data.moveType.HasFlag(module.Type);
             module.SetEnabled(isActive);
@@ -62,16 +62,16 @@ public class EnemyController : MonoBehaviour, IPlayerAffectable
     public virtual void DeltaTimeUpdate(float deltaTime)
     {
         bool paused = GameManager.Instance.State != GameState.Playing;
-        if(paused) return;
+        if (paused) return;
 
         ElapsedTime -= deltaTime;
         DurationText(ElapsedTime);
 
         // プレイヤーから影響を受けていないときだけモジュールの更新を行う
-        if(!IsAffectedByPlayer)
+        if (!IsAffectedByPlayer)
             modules.ForEach(m => m.mUpdate(deltaTime));
 
-        if(!IsTimeUp && ElapsedTime <= 0)
+        if (!IsTimeUp && ElapsedTime <= 0)
         {
             TimeUp();
         }
@@ -92,16 +92,16 @@ public class EnemyController : MonoBehaviour, IPlayerAffectable
     /// </summary>
     void TimeUp()
     {
-        if(GameManager.Instance.State == GameState.Result)
+        if (GameManager.Instance.State == GameState.Result)
         {
             Destroy(gameObject);
             return;
         }
-        
+
         IsTimeUp = true;
         GameManager.Instance.ChangeState(GameState.Paused);
         ResultManager.Instance.StartResult(this);
-        
+
         Debug.Log("TimeUp");
     }
 
@@ -125,7 +125,7 @@ public class EnemyController : MonoBehaviour, IPlayerAffectable
         anim.SetBool("BeforeExplosion", true);
     }
 
-#region Warp
+    #region Warp
     public void RandomPositionWarp(Vector2 warpPos)
     {
         WarpPos = warpPos;
@@ -138,13 +138,16 @@ public class EnemyController : MonoBehaviour, IPlayerAffectable
         yield return new WaitForSeconds(0.25f);
         transform.position = WarpPos;
     }
-#endregion
+    #endregion
 
     // durationに応じた色を返す
     // 割合で決める
     static Color GetColorByDuration(float duration)
     {
-        float t = duration / 10f;
-        return Color.Lerp(Color.red, Color.green, t);
+        float t = Mathf.Clamp01(duration / 10f);
+        if (t >= 0.5f)
+            return Color.Lerp(Color.yellow, Color.green, (t - 0.5f) * 2f);
+
+        return Color.Lerp(Color.red, Color.yellow, t * 2f);
     }
 }
