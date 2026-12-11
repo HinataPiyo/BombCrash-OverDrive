@@ -59,6 +59,7 @@ public class BombCharacteristicSelectPanel : MonoBehaviour
     /// </summary>
     void Select(BombCharacteristicSO characteristic)
     {
+        AudioManager.Instance.ButtonClick();
         selectedCharacteristic = characteristic;
         skillName.text = characteristic.characteristicName;
         skillDescription.text = characteristic.description;
@@ -74,15 +75,18 @@ public class BombCharacteristicSelectPanel : MonoBehaviour
     void ReleaseButtonOnClick()
     {
         State s = States[selectedCharacteristic];
+        
         switch (s)
         {
             case State.Unlocked:
+                AudioManager.Instance.ButtonClick();
                 States[selectedCharacteristic] = State.Equipped;
                 UpdateEquippedIcon();
                 // 装着処理
                 GameManager.Instance.RunCalculator.Bomb.SetBombCharacteristic(selectedCharacteristic);
                 break;
             case State.Locked:
+                AudioManager.Instance.ReleaseButtonClick();
                 States[selectedCharacteristic] = State.Unlocked;
                 ScrapResource.Sub(selectedCharacteristic.releaseCost);
                 break;

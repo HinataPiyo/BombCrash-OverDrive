@@ -15,7 +15,11 @@ public class UpgradeBombUIElement : MonoBehaviour
     public event System.Action<UpgradeBombCalculator.UpgradeType> onUpgrade;
     void Start()
     {
-        upgradeButton.onClick.AddListener(() => onUpgrade?.Invoke(type));
+        upgradeButton.onClick.AddListener(() => 
+        {
+            AudioManager.Instance.UpgradeButtonClick();
+            onUpgrade?.Invoke(type);
+        });
     }
 
     public void UpdateUI(string lvl, string c, string param, bool canUpgrade)

@@ -113,5 +113,11 @@ public class EnemyController : MonoBehaviour, IPlayerAffectable
     }
 
     void HitAnimation() => anim.SetTrigger("Hit");
-    public void BeforeExplosionAnimation() => anim.SetBool("BeforeExplosion", true);
+
+    // 爆発前の演出
+    public void BeforeExplosionAnimation()
+    {
+        AudioManager.Instance.TimeUp();
+        anim.SetBool("BeforeExplosion", true);
+    }
 }

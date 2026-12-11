@@ -25,7 +25,6 @@ public class PlayerController : MonoBehaviour
     void Start()
     {
         bombThrow.Initialize(data.bombPrefab, data.explosionPrefab, data.aimVerticalSpeed, ThrowAnimation);
-        AudioManager.I.PlayBGM("Battle");
     }
 
     public void ThrowAnimation() => anim.SetTrigger("Throw");

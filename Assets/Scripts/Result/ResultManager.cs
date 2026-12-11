@@ -109,6 +109,7 @@ public class ResultManager : SceneSingleton<ResultManager>
 
     IEnumerator ResultRoutine()
     {
+        AudioManager.Instance.StopBgm();
         float defaultSize = cam.Lens.OrthographicSize;
 
         // ゲームオーバーとなった原因の敵をズームイン
@@ -130,8 +131,7 @@ public class ResultManager : SceneSingleton<ResultManager>
         // ゲームオーバー時の演出(大爆発)
         Instantiate(gameOverEffect, gameOver_Enemy.transform.position, Quaternion.identity);
         EnemySpawnController.Instance.TargetDestroyed(gameOver_Enemy);
-
-        // yield return WaitStartResult;
+        AudioManager.Instance.BombBigExplosion();
 
         // 敵を全て破壊
         EnemySpawnController.Instance.DestroyEnemies();
@@ -139,8 +139,11 @@ public class ResultManager : SceneSingleton<ResultManager>
         // ムービー再生
         result_Director.Play();
 
+        AudioManager.Instance.ResultBgm();
+
         // ムービーが停止するまで待機
         yield return new WaitUntil(() => result_Director.state == PlayState.Paused);
+        
 
         ui.SetResultText(ResultData);
         ScrapResource.Add(ResultData.GetScraps);        // スクラップを追加する

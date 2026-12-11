@@ -22,7 +22,6 @@ public class HasSkillIconHandler : MonoBehaviour
     void OnDestroy()
     {
         GetComponent<PanelRenderer>().UnregisterUIReloadCallback(OnUIReload);
-        GameManager.Instance.RunCalculator.OnLevelUp -= UpdateBombCharacteristicIcon;
     }
 
     void OnUIReload(PanelRenderer panel, VisualElement root, int version)

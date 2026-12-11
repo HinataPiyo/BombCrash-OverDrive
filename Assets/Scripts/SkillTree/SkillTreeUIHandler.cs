@@ -56,6 +56,7 @@ public class SkillTreeUIHandler : MonoBehaviour
     void ButtonOnClick()
     {
         if (selectedNode == null) return;
+        AudioManager.Instance.ButtonClick();
 
         // ノードを解放状態にする
         selectedNode.ChangeState(SkillNode.State.Released);

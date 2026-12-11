@@ -901,6 +901,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SceneChangeButton
   targetScene: 1
+  isGoToBattle: 1
 --- !u!1 &865832616
 GameObject:
   m_ObjectHideFlags: 0
@@ -1109,10 +1110,10 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\u3088\u3053\u79FB\u52D5"
+  m_text: "\u6A2A\u79FB\u52D5"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 54b4e04dbd88a9b4284ee28c0a461fa1, type: 2}
-  m_sharedMaterial: {fileID: 6568496041284875001, guid: 54b4e04dbd88a9b4284ee28c0a461fa1, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: dfc13d4d37ccdff40a59ac6edd066793, type: 2}
+  m_sharedMaterial: {fileID: -4026677971142235931, guid: dfc13d4d37ccdff40a59ac6edd066793, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -2050,6 +2051,67 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1586824081}
   m_CullTransparentMesh: 1
+--- !u!1001 &1664444172
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1810087329754020064, guid: fb2a68d082a87364e8bbe825cce62eb4, type: 3}
+      propertyPath: m_Name
+      value: AudioManager
+      objectReference: {fileID: 0}
+    - target: {fileID: 2342263149694568205, guid: fb2a68d082a87364e8bbe825cce62eb4, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 256.97073
+      objectReference: {fileID: 0}
+    - target: {fileID: 2342263149694568205, guid: fb2a68d082a87364e8bbe825cce62eb4, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 268.03543
+      objectReference: {fileID: 0}
+    - target: {fileID: 2342263149694568205, guid: fb2a68d082a87364e8bbe825cce62eb4, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2342263149694568205, guid: fb2a68d082a87364e8bbe825cce62eb4, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2342263149694568205, guid: fb2a68d082a87364e8bbe825cce62eb4, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2342263149694568205, guid: fb2a68d082a87364e8bbe825cce62eb4, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2342263149694568205, guid: fb2a68d082a87364e8bbe825cce62eb4, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2342263149694568205, guid: fb2a68d082a87364e8bbe825cce62eb4, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2342263149694568205, guid: fb2a68d082a87364e8bbe825cce62eb4, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2342263149694568205, guid: fb2a68d082a87364e8bbe825cce62eb4, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3223609568642353629, guid: fb2a68d082a87364e8bbe825cce62eb4, type: 3}
+      propertyPath: audioData
+      value: 
+      objectReference: {fileID: 11400000, guid: 1fa4241c98beab740a680b7fe1bdf07e, type: 2}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: fb2a68d082a87364e8bbe825cce62eb4, type: 3}
 --- !u!1 &1734745572
 GameObject:
   m_ObjectHideFlags: 0
@@ -2315,6 +2377,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SceneChangeButton
   targetScene: 2
+  isGoToBattle: 0
 --- !u!1 &1970956230
 GameObject:
   m_ObjectHideFlags: 0
@@ -2412,8 +2475,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\u7206\u5F3E\u6295\u3066\u304D"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 54b4e04dbd88a9b4284ee28c0a461fa1, type: 2}
-  m_sharedMaterial: {fileID: 6568496041284875001, guid: 54b4e04dbd88a9b4284ee28c0a461fa1, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: dfc13d4d37ccdff40a59ac6edd066793, type: 2}
+  m_sharedMaterial: {fileID: -4026677971142235931, guid: dfc13d4d37ccdff40a59ac6edd066793, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -2653,8 +2716,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\u7167\u6E96"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 54b4e04dbd88a9b4284ee28c0a461fa1, type: 2}
-  m_sharedMaterial: {fileID: 6568496041284875001, guid: 54b4e04dbd88a9b4284ee28c0a461fa1, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: dfc13d4d37ccdff40a59ac6edd066793, type: 2}
+  m_sharedMaterial: {fileID: -4026677971142235931, guid: dfc13d4d37ccdff40a59ac6edd066793, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -2720,7 +2783,7 @@ MonoBehaviour:
   m_margin: {x: 0, y: 0, z: 0, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
-  m_hasFontAssetChanged: 1
+  m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
 --- !u!222 &1988288430
@@ -3458,3 +3521,4 @@ SceneRoots:
   - {fileID: 2200271113443490658}
   - {fileID: 912843814005368690}
   - {fileID: 2091117886}
+  - {fileID: 1664444172}

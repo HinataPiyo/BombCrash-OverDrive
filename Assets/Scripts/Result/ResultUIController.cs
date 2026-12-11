@@ -42,10 +42,11 @@ public class ResultUIController : MonoBehaviour
 
     public void SetResultText(ResultData data)
     {
+        AudioManager.Instance.CountUpIsPlaying(true);
         StartCoroutine(CountUpAnimation(time, data.Time));
         StartCoroutine(CountUpAnimation(score, data.Score, 1f, true));
         StartCoroutine(CountUpAnimation(level, data.Level, 2f, true));
-        StartCoroutine(CountUpAnimation(getScraps, data.GetScraps, 3f, true));
+        StartCoroutine(CountUpAnimation(getScraps, data.GetScraps, 3f, true, true));
 
         foreach (var kill in data.Kills)
         {
@@ -68,7 +69,7 @@ public class ResultUIController : MonoBehaviour
     /// <summary>
     /// カウントアップ表示
     /// </summary>
-    IEnumerator CountUpAnimation(TextMeshProUGUI text, float target, float startDely = 0f, bool isInt = false)
+    IEnumerator CountUpAnimation(TextMeshProUGUI text, float target, float startDely = 0f, bool isInt = false, bool isScrap = false)
     {
         yield return new WaitForSeconds(startDely);
 
@@ -81,7 +82,12 @@ public class ResultUIController : MonoBehaviour
             text.text = isInt ? $"{(int)current}" : $"{current:F1}";
             yield return null;
         }
+
         text.text = isInt ? $"{(int)target}" : $"{target:F1}";
+        if(isScrap) 
+        {
+            AudioManager.Instance.ScrapCountUpEnd();
+        }
     }
 
     /// <summary>

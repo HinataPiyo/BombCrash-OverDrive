@@ -21,7 +21,6 @@ public class SkillSelectPanel : MonoBehaviour
     void OnDisable()
     {
         GetComponent<PanelRenderer>().UnregisterUIReloadCallback(OnUIReload);
-        GameManager.Instance.RunCalculator.OnLevelUp -= Show;
     }
 
     void OnUIReload(PanelRenderer panel, VisualElement root, int version)
@@ -52,6 +51,7 @@ public class SkillSelectPanel : MonoBehaviour
             button.clicked += () =>
             {
                 Hide();
+                AudioManager.Instance.ButtonClick();
                 SkillType type = card.Logic.GetSkillData().SkillType;
                 skillHandler.AcquireSkill(type);
             };

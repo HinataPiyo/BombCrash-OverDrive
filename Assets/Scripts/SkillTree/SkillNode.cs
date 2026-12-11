@@ -12,7 +12,7 @@ public abstract class SkillNode : MonoBehaviour
 
     [Header("前提ノード")]
     [SerializeField] SkillNode prerequisiteNode;
-    
+
 
     [Header("コスト")]
     [SerializeField, Range(0, 10000)] int cost;
@@ -26,7 +26,7 @@ public abstract class SkillNode : MonoBehaviour
         ChangeState(State.Locked);
 
         bool isUnlock = InUnlock();
-        if(isUnlock) ChangeState(State.Unlocked);
+        if (isUnlock) ChangeState(State.Unlocked);
     }
 
     public void ChangeState(State value)
@@ -48,14 +48,18 @@ public abstract class SkillNode : MonoBehaviour
     /// </summary>
     public void RegisterButtonClick(System.Action<SkillNode> action)
     {
-        button.onClick.AddListener(() => action(this));
+        button.onClick.AddListener(() =>
+        {
+            AudioManager.Instance.ButtonClick();
+            action(this);
+        });
     }
 
     public abstract string NodeDescription();
 
     Color GetColorByState()
     {
-        switch(CurrentState)
+        switch (CurrentState)
         {
             case State.Locked: return Color.gray;
             case State.Unlocked: return Color.white;

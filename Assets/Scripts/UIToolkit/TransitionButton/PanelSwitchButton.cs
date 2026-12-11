@@ -8,11 +8,16 @@ public class PanelSwitchButton : TransitionButtonBase
 
     protected override void Initialize()
     {
-        backButton.onClick.AddListener(() => targetPanel.SetActive(false));
+        backButton.onClick.AddListener(() =>
+        {
+            AudioManager.Instance.CancelClick();
+            targetPanel.SetActive(false);
+        });
     }
 
     protected override void ButtonOnClick()
     {
+        AudioManager.Instance.ButtonClick();
         targetPanel.SetActive(true);
     }
 }

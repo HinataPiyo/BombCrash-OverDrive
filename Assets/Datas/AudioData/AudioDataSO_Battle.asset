@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a30b79772bfe32d4d94b8cde284d243d, type: 3}
+  m_Name: AudioDataSO_Battle
+  m_EditorClassIdentifier: Assembly-CSharp::AudioDataSO
+  seClipDatas:
+  - tag: Explosion
+    clip: {fileID: 8300000, guid: ad99d839dd979854a919ece2868047a3, type: 3}
+  - tag: "\u5927\u7206\u767A"
+    clip: {fileID: 8300000, guid: e4e7dc800efc1204f81e633fd7b58464, type: 3}
+  - tag: "\u7206\u767A\u5BF8\u524D"
+    clip: {fileID: 8300000, guid: f50113bf1c9d897478e665ad7da57446, type: 3}
+  - tag: "\u4E3B\u4EBA\u516C\u304C\u753B\u9762\u306B\u3076\u3064\u304B\u308B"
+    clip: {fileID: 8300000, guid: 07b1ae9a3f8a8544298a5b6213bbb442, type: 3}
+  - tag: "\u30B9\u30AF\u30E9\u30C3\u30D7\u8868\u793A\u7D42\u4E86"
+    clip: {fileID: 8300000, guid: 8883cd95c4206064d94eba8dd3f41b24, type: 3}
+  bgmClipDatas:
+  - tag: Battle
+    clip: {fileID: 8300000, guid: 7fe074d78616b014991cbcf037eefcee, type: 3}
+  - tag: Result
+    clip: {fileID: 8300000, guid: 26e5aeb757eef7f40863d6fb74c6469e, type: 3}
