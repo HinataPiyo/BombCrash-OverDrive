@@ -84,6 +84,7 @@ public class EnemyController : MonoBehaviour, IPlayerAffectable
     void DurationText(float time)
     {
         durationText.text = Mathf.CeilToInt(time).ToString();
+        durationText.color = GetColorByDuration(time);
     }
 
     /// <summary>
@@ -138,4 +139,12 @@ public class EnemyController : MonoBehaviour, IPlayerAffectable
         transform.position = WarpPos;
     }
 #endregion
+
+    // durationに応じた色を返す
+    // 割合で決める
+    static Color GetColorByDuration(float duration)
+    {
+        float t = duration / 10f;
+        return Color.Lerp(Color.red, Color.green, t);
+    }
 }
