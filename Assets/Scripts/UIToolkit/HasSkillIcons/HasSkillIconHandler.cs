@@ -68,6 +68,6 @@ public class HasSkillIconHandler : MonoBehaviour
             return;
         }
         bombCharacteristicIcon.sprite = calc.Bomb.CharacteristicSO.icon;
-        bombLabel.text = "Lv " + (calc.Bomb.BombCharacteristicLevel + 1);
+        bombLabel.text = calc.Bomb.IsMaxBombCharacteristicLevel ? UpgradeBombCalculator.MaxLevelText : "Lv " + (calc.Bomb.BombCharacteristicLevel + 1);
     }
 }

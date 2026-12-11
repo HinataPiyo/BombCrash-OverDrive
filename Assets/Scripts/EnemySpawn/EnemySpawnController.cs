@@ -16,8 +16,6 @@ public class EnemySpawnController : SceneSingleton<EnemySpawnController>, IResul
     [Header("ボスの出現演出")]
     [SerializeField] Animator boss_warningAnim;
 
-    [Header("テスト: ボス生成")]
-    [SerializeField] bool initialBossSpawn;
     public Area SpawnArea { get; private set; }
     public float ElapsedTime { get; private set; } = 0f;
     float m_elapsed;
