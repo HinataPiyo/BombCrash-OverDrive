@@ -27,7 +27,7 @@ namespace Skill.Constants
 
         // 使用率はレベルごとに上昇
         public float ModifiedStrength(float bombStrength) {
-            return bombStrength * (1f + Level * StrengthGrowthRate) * UseBombStrengthPercent;
+            return bombStrength * (UseBombStrengthPercent + StrengthGrowthRate * Level);
         }
 
         public int ModifiedDetonateCount() {

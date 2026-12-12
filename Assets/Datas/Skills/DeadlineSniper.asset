@@ -24,7 +24,7 @@ MonoBehaviour:
     <DetonateCount>k__BackingField: 1
     <Prefab>k__BackingField: {fileID: 3690568874182487512, guid: 916cf41768676bb46b1114297a864cd5, type: 3}
     <Radius>k__BackingField: 0.5
-    <Strength>k__BackingField: 2
     <ExplosionDelay>k__BackingField: 0
     <RadiusGrowthRate>k__BackingField: 0.2
-    <StrengthGrowthRate>k__BackingField: 0.5
+    <UseBombStrengthPercent>k__BackingField: 0.2
+    <StrengthGrowthRate>k__BackingField: 0.1

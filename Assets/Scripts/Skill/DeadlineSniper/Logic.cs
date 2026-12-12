@@ -50,8 +50,9 @@ namespace Skill.DeadlineSniper
         float CalculateDamage(EnemyController target)
         {
             float baseDamage = data.Explosion.ModifiedStrength(GetBaseStrength());   // 基本ダメージを取得
-            float damageMultiplier = 1f / (target.Durability + 1);   // カウントが低いほどダメージが増加するように逆数を計算（+1はカウントが0の敵を考慮して）
-            return baseDamage * damageMultiplier;       // 最終的なダメージを計算して返す
+            float damageMultiplier = 1f / (target.Durability + 1);   // カウントが低いほどダメージが増加するように逆数を計算
+            Debug.Log($"<color=green>Base: {baseDamage} / Multiplier: {damageMultiplier} /Damage: {baseDamage * damageMultiplier}</color>");
+            return baseDamage * (1f + damageMultiplier);       // 最終的なダメージを計算して返す
         }
 
         public override void LevelUp()
