@@ -33,11 +33,21 @@ public class SceneChangeManager : SceneSingleton<SceneChangeManager>
     IEnumerator LoadScene(SceneName name)
     {
         GameManager.Instance.ChangeState(GameState.SceneChange);
-        yield return FadeScreen.Instance.FadeInToFadeOut(() => SceneManager.LoadScene(ScenePaths[name]));
-        SceneInitialize(name);
+        bool battleBgmStarted = false;
+        yield return FadeScreen.Instance.FadeInToFadeOut(() =>
+        {
+            SceneManager.LoadScene(ScenePaths[name]);
+            if(name == SceneName.Game)
+            {
+                AudioManager.Instance.StopBgm();
+                AudioManager.Instance.BattleBgm();
+                battleBgmStarted = true;
+            }
+        });
+        SceneInitialize(name, battleBgmStarted);
     }
 
-    void SceneInitialize(SceneName name)
+    void SceneInitialize(SceneName name, bool battleBgmStarted = false)
     {
         switch (name)
         {
@@ -47,7 +57,7 @@ public class SceneChangeManager : SceneSingleton<SceneChangeManager>
                 break;
             case SceneName.Game:
                 GameManager.Instance.ChangeState(GameState.Playing);
-                AudioManager.Instance.BattleBgm();
+                if(!battleBgmStarted) AudioManager.Instance.BattleBgm();
                 break;
             case SceneName.Upgrade:
                 GameManager.Instance.ChangeState(GameState.None);

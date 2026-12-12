@@ -150,4 +150,9 @@ public class ResultManager : SceneSingleton<ResultManager>
 
         GameManager.Instance.ChangeState(GameState.None);
     }
+
+    public void PlaySEPlayerFaceCollide()
+    {
+        AudioManager.Instance.PlayerFaceCollide();
+    }
 }

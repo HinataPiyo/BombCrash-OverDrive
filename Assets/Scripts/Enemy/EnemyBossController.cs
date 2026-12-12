@@ -50,8 +50,6 @@ public class EnemyBossController : EnemyController
     void ChangeState(BossState newState)
     {
         if (state == newState) return;
-
-        Debug.Log($"<color=green>前の状態: {state} / 新: {newState}</color>");
         state = newState;
 
         actionTimer = 0f;
