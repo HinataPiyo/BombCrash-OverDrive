@@ -20,6 +20,7 @@ public class BombThrow : MonoBehaviour
     float minY, maxY;
 
     bool isPressed;
+    InputAction bombThrowAction;
 
     UpgradeRunCalculator upgrade;
 
@@ -42,6 +43,7 @@ public class BombThrow : MonoBehaviour
     void Start()
     {
         upgrade = GameManager.Instance.RunCalculator;
+        bombThrowAction = playerInput.actions.FindAction("BombThrow", true);
     }
 
     void Update()
@@ -60,7 +62,7 @@ public class BombThrow : MonoBehaviour
 
         if (!IsThrowing)
         {
-            if (isPressed)
+            if (isPressed || bombThrowAction.IsPressed())
             {
                 throwAnim.Invoke();     // 投擲アニメーションを再生
                 GameObject bomb = Instantiate(bombPrefab, transform.position, Quaternion.identity);
@@ -82,12 +84,6 @@ public class BombThrow : MonoBehaviour
                 elapsed = 0f;
             }
         }
-    }
-
-    public void OnBombThrow(InputValue value)
-    {
-        if(value.isPressed)
-            isPressed = true;
     }
 
     public void OnAim(InputValue value)
