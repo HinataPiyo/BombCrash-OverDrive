@@ -24,8 +24,8 @@ namespace Skill.CountSnipe
             AdjustScale(m_data.Explosion.ModifiedRadius(level.Value));   // 円の直径に合わせてスケールを調整
             Activate();
         }
-
-        void Update()
+        
+        protected override void OnTick()
         {
             elapsedTime += Time.deltaTime;
             Tracking();   // ターゲットにエフェクトを追従させる

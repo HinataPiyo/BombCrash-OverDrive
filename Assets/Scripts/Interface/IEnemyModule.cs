@@ -14,6 +14,12 @@ public interface IMoveSpeedEffect
     void ResetMoveSpeedEffect(float percent, bool isSlow);
 }
 
+public interface ICountStop
+{
+    bool IsCountStop { get; }
+    void SetCountStop(bool stop);
+}
+
 public interface IAssinShield
 {
     bool HasShield { get; }

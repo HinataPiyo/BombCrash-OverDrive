@@ -35,7 +35,7 @@ namespace Skill.SlowField
             base_Sprite.localScale = new Vector3(scale, scale, 1f);
         }
 
-        void Update()
+        protected override void OnTick()
         {
             if (!isActive) return;
             elapsedTime += Time.deltaTime;

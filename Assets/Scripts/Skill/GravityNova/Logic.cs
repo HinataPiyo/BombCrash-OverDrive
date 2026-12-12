@@ -12,11 +12,6 @@
         void Start() => data = GetSkillData<Data>();
 
         /// <summary>
-        /// クールダウンの更新処理
-        /// </summary>
-        public override void UpdateCooldown() => Cooldown(data);
-
-        /// <summary>
         /// スキルを発動する処理
         /// </summary>
         public override void FireSkill()

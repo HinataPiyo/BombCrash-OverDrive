@@ -26,7 +26,7 @@ public class DamageHandler : MonoBehaviour, IAssinShield
     /// <param name="damage">ダメージ量</param>
     public void TakeDamage(float damage)
     {
-        if(GameManager.Instance.State != GameState.Playing) return;
+        if(GameManager.Instance.IsGamePaused) return;
 
         // シールドがある場合は消費してダメージ無効
         if(HasShield)

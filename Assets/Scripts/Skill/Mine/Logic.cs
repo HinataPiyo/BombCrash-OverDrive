@@ -9,8 +9,6 @@ namespace Skill.Mine
 
         void Start() => data = GetSkillData<Data>();
 
-        public override void UpdateCooldown() => Cooldown(data);
-
         public override void FireSkill()
         {
         }

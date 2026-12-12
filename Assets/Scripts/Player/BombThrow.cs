@@ -48,7 +48,7 @@ public class BombThrow : MonoBehaviour
 
     void Update()
     {
-        if(GameManager.Instance.State != GameState.Playing)
+        if(GameManager.Instance.IsGamePaused)
         {
             direction = 0;
             return;

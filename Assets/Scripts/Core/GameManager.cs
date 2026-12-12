@@ -8,6 +8,8 @@ public class GameManager : SceneSingleton<GameManager>
     public GameState State { get; private set; }
     public UpgradeRunCalculator RunCalculator { get; private set; }
 
+    public bool IsGamePaused => State != GameState.Playing;
+
     protected override void OnSingletonAwake()
     {
         if(RunCalculator == null)
@@ -21,7 +23,7 @@ public class GameManager : SceneSingleton<GameManager>
     public void ChangeState(GameState newState)
     {
         State = newState;
-        bool isVisible = !(State == GameState.Playing || State == GameState.SceneChange || State == GameState.Result);
+        bool isVisible = !(State == GameState.Playing || State == GameState.Result || State == GameState.SceneChange);
         cursor.SetVisibility(isVisible);
     }
 }

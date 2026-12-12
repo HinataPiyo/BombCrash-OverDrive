@@ -111,8 +111,7 @@ public class EnemySpawnController : SceneSingleton<EnemySpawnController>, IResul
 
     void Update()
     {
-        bool paused = GameManager.Instance.State != GameState.Playing;
-        if (paused) return;
+        if (GameManager.Instance.IsGamePaused) return;
 
         // ゲーム開始からの経過時間を更新する
         ElapsedTime += Time.deltaTime;
@@ -258,6 +257,18 @@ public class EnemySpawnController : SceneSingleton<EnemySpawnController>, IResul
             lowerDurabilityEnemies.Add(spawnedEnemies[i]);
         }
         return lowerDurabilityEnemies;
+    }
+
+    public List<EnemyController> GetNotCountStopEnemies(int getEnemyAmount)
+    {
+        List<EnemyController> list = new List<EnemyController>();
+        for (int i = 0; i < spawnedEnemies.Count && list.Count < getEnemyAmount; i++)
+        {
+            EnemyController enemy = spawnedEnemies[i];
+            if (enemy != null && !enemy.IsCountStop)
+                list.Add(enemy);
+        }
+        return list;
     }
 
     /// <summary>

@@ -17,13 +17,22 @@ namespace Skill
     /// Animator使用時はAnimatorコンポーネントがアタッチされているオブジェクトに
     /// 必ずAnimationEndDestroy.csをアタッチすること
     /// </summary>
-    public class EffectBase : MonoBehaviour
+    public abstract class EffectBase : MonoBehaviour
     {
         [SerializeField] protected Animator base_Anim;
         [SerializeField] protected Transform base_Sprite;
         protected Level m_level;
 
         protected float GetBaseStrength() => GameManager.Instance.RunCalculator.GetStrength();
+
+        void Update()
+        {
+            if(GameManager.Instance.IsGamePaused) return;
+                OnTick();
+        }
+
+        protected abstract void OnTick();
+
         protected virtual void Activate() { }
         protected virtual void Deactivate() { }
     }

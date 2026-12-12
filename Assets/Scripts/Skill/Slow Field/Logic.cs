@@ -8,8 +8,6 @@ namespace Skill.SlowField
 
         void Start() => data = GetSkillData<Data>();
 
-        public override void UpdateCooldown() => Cooldown(data);
-
         // スキル発動
         public override void FireSkill()
         {

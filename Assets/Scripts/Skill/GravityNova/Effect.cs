@@ -32,7 +32,7 @@ namespace Skill.GravityNova
             base_Sprite.localScale = new Vector3(scale, scale, 1f);
         }
 
-        void Update()
+        protected override void OnTick()
         {
             elapsedTime += Time.deltaTime;
             if(elapsedTime >= m_data.Duration(m_level.Value))

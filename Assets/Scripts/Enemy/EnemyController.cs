@@ -6,7 +6,7 @@ using UnityEngine;
 using UnityEngine.Rendering;
 
 [RequireComponent(typeof(DamageHandler))]
-public class EnemyController : MonoBehaviour, IPlayerAffectable
+public class EnemyController : MonoBehaviour, IPlayerAffectable, ICountStop
 {
     [Header("ダメージの受け取り担当"), SerializeField] DamageHandler damageHandler;
     [Header("時間を表示するテキスト"), SerializeField] TextMeshPro durationText;
@@ -28,6 +28,9 @@ public class EnemyController : MonoBehaviour, IPlayerAffectable
     public void SetAffectedByPlayer(bool affected) => IsAffectedByPlayer = affected;
     
     // ---
+
+    public bool IsCountStop { get; private set; } = false;
+    public void SetCountStop(bool stop) => IsCountStop = stop;
 
     public virtual void Initialize(EnemyDataSO.CopyData _data, int sortingOrder)
     {
@@ -62,11 +65,13 @@ public class EnemyController : MonoBehaviour, IPlayerAffectable
     /// <param name="deltaTime">Time.deltaTime</param>
     public virtual void DeltaTimeUpdate(float deltaTime)
     {
-        bool paused = GameManager.Instance.State != GameState.Playing;
-        if (paused) return;
+        if (GameManager.Instance.IsGamePaused) return;
 
-        ElapsedTime -= deltaTime;
-        DurationText(ElapsedTime);
+        if(!IsCountStop)
+        {
+            ElapsedTime -= deltaTime;
+            DurationText(ElapsedTime);
+        }
 
         // プレイヤーから影響を受けていないときだけモジュールの更新を行う
         if (!IsAffectedByPlayer)

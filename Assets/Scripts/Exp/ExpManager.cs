@@ -67,7 +67,7 @@ public class ExpManager : MonoBehaviour, IResultable
 
     void Update()
     {
-        if(GameManager.Instance.State != GameState.Playing) return;
+        if(GameManager.Instance.IsGamePaused) return;
         // 生成された経験値を弧を描く様に移動させる
         var expsCopy = new List<GameObject>(exps); // 安全な反復用
 

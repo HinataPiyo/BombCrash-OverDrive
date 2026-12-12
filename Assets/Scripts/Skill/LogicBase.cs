@@ -28,18 +28,18 @@ namespace Skill
 
 
         // 派生クラスで実装しCooldown()を呼び出し、HnadlerでUpdateCooldown()を呼び出す形にする
-        public abstract void UpdateCooldown();
+        public void UpdateCooldown() => Cooldown();
         protected float GetBaseStrength() => GameManager.Instance.RunCalculator.GetStrength();
 
         /// <summary>
         /// スキルのクールダウン処理
         /// </summary>
-        protected virtual void Cooldown(SkillBaseSO baseSO)
+        protected virtual void Cooldown()
         {
-            if (GameManager.Instance.State != GameState.Playing) return;
+            if (GameManager.Instance.IsGamePaused) return;
 
             elapsedTime += Time.deltaTime;
-            if (elapsedTime >= baseSO.cooldown)
+            if (elapsedTime >= Data.cooldown)
             {
                 FireSkill();
                 elapsedTime = 0f;

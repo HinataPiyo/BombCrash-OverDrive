@@ -59,8 +59,7 @@ public class EnemyBossController : EnemyController
     {
         base.DeltaTimeUpdate(deltaTime);
 
-        if (GameManager.Instance.State != GameState.Playing) return;
-
+        if (GameManager.Instance.IsGamePaused) return;
         switch (state)
         {
             case BossState.Idle:

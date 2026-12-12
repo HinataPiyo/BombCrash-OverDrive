@@ -2,7 +2,7 @@ using Skill;
 using Skill.Constants;
 using UnityEngine;
 
-public enum SkillType { CountSnipe, CountStop, GravityNova, SlowField, Mine, Expose, }
+public enum SkillType { CountSnipe, TimeLock, GravityNova, SlowField, Mine, Expose, }
 
 public abstract class SkillBaseSO : ScriptableObject
 {
