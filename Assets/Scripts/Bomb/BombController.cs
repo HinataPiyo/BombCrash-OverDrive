@@ -63,7 +63,9 @@ public class BombController : MonoBehaviour
     /// </summary>
     void UpdateScale()
     {
-        scaleProgress = Mathf.Clamp01(scaleProgress + scaleUpSpeed * Time.deltaTime);
+        // Upgrade.GetThrowPower()により、着弾速度を調整
+        float throwSpeedMultiplier = Upgrade.GetThrowPower() / UpgradeBombCalculator.ThrowPowerValues[0];
+        scaleProgress = Mathf.Clamp01(scaleProgress + scaleUpSpeed * throwSpeedMultiplier * Time.deltaTime);
         float traveled = scaleProgress;
         float scale;
 

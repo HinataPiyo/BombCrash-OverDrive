@@ -13,6 +13,8 @@ public class GameManager : SceneSingleton<GameManager>
         {
             RunCalculator = player.InitializeUpgrader();
         }
+
+        ScrapResource.Add(10000);
     }
 
     public void ChangeState(GameState newState)
