@@ -2818,7 +2818,6 @@ MonoBehaviour:
   shieldBreakText: {fileID: 4177474336248088576, guid: c2ca6912554aeac44ac524704ed660ee, type: 3}
   breakTextOffsetY: 0.2
   boss_warningAnim: {fileID: 858143382}
-  initialBossSpawn: 1
 --- !u!1 &825084471
 GameObject:
   m_ObjectHideFlags: 0
@@ -4920,7 +4919,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 651344fdd171ddf4f8fa7f79dd555405, type: 3}
+  m_Sprite: {fileID: 21300000, guid: dc8f0dc484156134a84975b3048a8b74, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -5229,7 +5228,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 651344fdd171ddf4f8fa7f79dd555405, type: 3}
+  m_Sprite: {fileID: 21300000, guid: dc8f0dc484156134a84975b3048a8b74, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0

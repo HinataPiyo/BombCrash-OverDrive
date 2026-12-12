@@ -133,7 +133,7 @@ public class ExpManager : MonoBehaviour, IResultable
         // ExpType type = GetRandomExpType();
 
         // ! テスト強制的にEpic固定
-        ExpType type = ExpType.Epic;
+        ExpType type = ExpType.Normal;
 
         GameObject exp = Instantiate(expPrefabs[(int)type] , spawnPosition, Quaternion.identity);
         exps.Add(exp);

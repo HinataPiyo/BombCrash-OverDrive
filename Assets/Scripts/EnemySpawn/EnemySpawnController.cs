@@ -26,6 +26,7 @@ public class EnemySpawnController : SceneSingleton<EnemySpawnController>, IResul
     public void BossKilled()
     {
         boss_warningAnim.SetTrigger("EndBossWarning");
+        OnBossDie?.Invoke();
         isBossSpawned = false;
     }
 
@@ -71,6 +72,8 @@ public class EnemySpawnController : SceneSingleton<EnemySpawnController>, IResul
     public event System.Action<Vector2, float> OnDamage;
     public event System.Action OnDie;
     public event System.Action<Vector2> OnShieldBreak;
+    public event System.Action OnBossSpawn;
+    public event System.Action OnBossDie;
 
     protected override void OnSingletonAwake()
     {
@@ -197,6 +200,7 @@ public class EnemySpawnController : SceneSingleton<EnemySpawnController>, IResul
         boss_warningAnim.SetTrigger("StartBossWarning");
         SpawnEnemy(EnemyType.Boss);
         bossSpawnedCount++;
+        OnBossSpawn?.Invoke();
         isBossSpawned = true;
     }
 
