@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine.SceneManagement;
 
@@ -14,20 +15,42 @@ public class SceneChangeManager : SceneSingleton<SceneChangeManager>
 
     void Start()
     {
-        if(SceneManager.GetActiveScene().name == "HomeScene") AudioManager.Instance.HomeBgm();
+        string current = SceneManager.GetActiveScene().name;
+        foreach (var kv in ScenePaths)
+        {
+            if (kv.Value == current)
+            {
+                SceneInitialize(kv.Key);
+            }
+        }
     }
 
     public void ChangeScene(SceneName name)
     {
-        FadeScreen.Instance.StartFadeInToFadeOut(() => SceneManager.LoadScene(ScenePaths[name]));
+        StartCoroutine(LoadScene(name));
+    }
 
-        switch(name)
+    IEnumerator LoadScene(SceneName name)
+    {
+        GameManager.Instance.ChangeState(GameState.SceneChange);
+        yield return FadeScreen.Instance.FadeInToFadeOut(() => SceneManager.LoadScene(ScenePaths[name]));
+        SceneInitialize(name);
+    }
+
+    void SceneInitialize(SceneName name)
+    {
+        switch (name)
         {
             case SceneName.Home:
+                GameManager.Instance.ChangeState(GameState.None);
                 AudioManager.Instance.HomeBgm();
                 break;
             case SceneName.Game:
+                GameManager.Instance.ChangeState(GameState.Playing);
                 AudioManager.Instance.BattleBgm();
+                break;
+            case SceneName.Upgrade:
+                GameManager.Instance.ChangeState(GameState.None);
                 break;
         }
     }

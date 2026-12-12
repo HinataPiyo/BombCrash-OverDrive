@@ -1,9 +1,10 @@
 using UnityEngine;
 
-public enum GameState { None = -1, Playing, Paused, Result }
+public enum GameState { None = -1, Playing, Paused, Result, SceneChange }
 public class GameManager : SceneSingleton<GameManager>
 {
     [SerializeField] PlayerDataSO player;
+    [SerializeField] CursorController cursor;
     public GameState State { get; private set; }
     public UpgradeRunCalculator RunCalculator { get; private set; }
 
@@ -20,5 +21,6 @@ public class GameManager : SceneSingleton<GameManager>
     public void ChangeState(GameState newState)
     {
         State = newState;
+        cursor.SetVisibility(newState != GameState.Playing);
     }
 }

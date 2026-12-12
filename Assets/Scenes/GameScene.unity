@@ -7043,6 +7043,9 @@ MonoBehaviour:
   spawnCtrl: {fileID: 747321781}
   damageResetTime: 0.2
   damageEffectIntensity: 0.3
+  bossEffectTime: 1
+  bossEffectIntensity_default: 1
+  bossEffectIntensity_spawned: 5
 --- !u!1 &2087891067
 GameObject:
   m_ObjectHideFlags: 0

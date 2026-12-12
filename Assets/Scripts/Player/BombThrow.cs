@@ -19,6 +19,8 @@ public class BombThrow : MonoBehaviour
     float elapsed = 0f;      // 経過時間
     float minY, maxY;
 
+    bool isPressed;
+
     UpgradeRunCalculator upgrade;
 
     void Awake()
@@ -58,7 +60,7 @@ public class BombThrow : MonoBehaviour
 
         if (!IsThrowing)
         {
-            if (Keyboard.current.spaceKey.isPressed)
+            if (isPressed)
             {
                 throwAnim.Invoke();     // 投擲アニメーションを再生
                 GameObject bomb = Instantiate(bombPrefab, transform.position, Quaternion.identity);
@@ -66,6 +68,7 @@ public class BombThrow : MonoBehaviour
                 ctrl.Initialize(throwPoint.position, explosionPrefab, upgrade);
                 cooltimeBar.SetValue(0f, upgrade.GetThrowDuration());
                 IsThrowing = true;
+                isPressed = false;
             }
         }
         else
@@ -79,6 +82,12 @@ public class BombThrow : MonoBehaviour
                 elapsed = 0f;
             }
         }
+    }
+
+    public void OnBombThrow(InputValue value)
+    {
+        if(value.isPressed)
+            isPressed = true;
     }
 
     public void OnAim(InputValue value)
