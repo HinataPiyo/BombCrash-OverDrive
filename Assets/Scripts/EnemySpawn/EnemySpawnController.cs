@@ -82,7 +82,7 @@ public class EnemySpawnController : SceneSingleton<EnemySpawnController>, IResul
     {
         SpawnArea = new Area(enemySpawnArea);
         // !テスト用に経過時間を進めておく（これにより開始直後から敵がスポーンする）
-        ElapsedTime = 50f;
+        // ElapsedTime = 50f;
     }
 
     public void OnResult()

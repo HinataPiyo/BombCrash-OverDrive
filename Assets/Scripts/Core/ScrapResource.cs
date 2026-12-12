@@ -8,4 +8,9 @@ public static class ScrapResource
     public static void Reset() { Value = 0; OnChange?.Invoke(); }
     public static string GetString() { return Value.ToString("#,###"); }
     public static bool Has(int v) { return Value >= v; }
+
+    public static int CalculateGetScrapsByResultScore(int kills, int score, float per)
+    {
+        return kills + (int)(score * per);
+    }
 }

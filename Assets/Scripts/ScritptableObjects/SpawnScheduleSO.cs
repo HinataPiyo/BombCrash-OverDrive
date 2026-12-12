@@ -9,14 +9,14 @@ public class SpawnScheduleSO : ScriptableObject
     [SerializeField] float durabilityIncrement = 0.1f;          // 耐久力の増加量(%)
     [SerializeField] float defaultSpawnInterval = 3f;           // 初期スポーン間隔
     [SerializeField] float spawnIntervalDecrement = 0.1f;       // スポーン間隔の減少量
-    [SerializeField] float minimumSpawnInterval = 0.3f;         // 最小スポーン間隔
+    [SerializeField] float minimumSpawnInterval = 0.1f;         // 最小スポーン間隔
     [SerializeField] float difficultyIncreaseInterval = 10f;    // 難易度が上がる間隔
     [SerializeField, Min(0.01f)] float spawnIntervalResetInterval = 60f; // スポーン間隔をリセットする間隔
     [SerializeField, Min(0f)] float defaultSpawnIntervalDecrement = 0.5f; // リセットごとの基準間隔の減少量
 
     [Header("ボス")]
     [SerializeField] EnemyDataSO bossData;
-    [SerializeField] float bossSpawnInterval = 30f;
+    [SerializeField] float bossSpawnInterval = 60f;
     
 
     /// <summary>

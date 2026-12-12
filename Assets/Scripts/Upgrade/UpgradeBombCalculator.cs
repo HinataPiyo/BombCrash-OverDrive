@@ -74,6 +74,19 @@ public class UpgradeBombCalculator
         return false;
     }
 
+    /// <summary>
+    /// 値段設定
+    /// - 初期プレイで獲得できるスクラップが300~400
+    /// - 1プレイごとに1レベル上げれるのが目安
+    /// - 連投速度と爆発範囲は戦闘への影響が大きいため、他の強化より高く設定する
+    /// - 出現数に応じて収入が増えることを想定し、レベルごとに費用を上げる
+    /// </summary>
+    /// 
+    /// ----
+    /// 出現間隔を基に試算すると、
+    /// ボス戦を10秒・通常敵を全撃破・平均70～90点と仮定した場合、約60秒で300～380、120秒で620～800スクラップです。
+    /// ----
+
 #region BombCharacteristicLevel
     static readonly int BombCharacteristicLevelUpInterval = 1;
     public int BombCharacteristicLevel { get; private set; } = 0;
@@ -91,15 +104,15 @@ public class UpgradeBombCalculator
     // 10%ずつ上昇
     static readonly float RawStrength = 10f;
     public float GetStrengthByLevel() => RawStrength + 0.8f * StrengthLevel;
-    static readonly int BaseStrengthCost = 10;
-    public int GetStrengthCost() => BaseStrengthCost * (StrengthLevel + 1);
+    static readonly int BaseStrengthCost = 250;
+    public int GetStrengthCost() => BaseStrengthCost + 15 * StrengthLevel;
     public string GetStringStrength() => GetStrengthByLevel() + "dmg";
 #endregion
 
 #region ThrowPower
     public static readonly float[] ThrowPowerValues = { 5f, 7f, 8f, 10f, 12f };
     public float GetThrowPowerByLevel() => ThrowPowerValues[ThrowPowerLevel];
-    public static readonly int[] ThrowPowerCost = { 50, 100, 180, 260, 350 };
+    public static readonly int[] ThrowPowerCost = { 275, 350, 450, 575, 575 };
     public int GetThrowPowerCost() => ThrowPowerCost[ThrowPowerLevel];
     static readonly float[] DisplayThrowPower = { 10f, 8f, 7f, 5f, 4f };
     // 爆弾を軽量化している設定
@@ -109,7 +122,7 @@ public class UpgradeBombCalculator
 #region ThrowDuration
     public static readonly float[] ThrowDurationValues = { 1.5f, 1.25f, 1f, 0.75f, 0.5f };
     public float GetThrowDurationByLevel() => ThrowDurationValues[ThrowDurationLevel];
-    public static readonly int[] ThrowDurationCost = { 60, 120, 200, 320, 450 };
+    public static readonly int[] ThrowDurationCost = { 325, 450, 625, 850, 850 };
     public int GetThrowDurationCost() => ThrowDurationCost[ThrowDurationLevel];
     public string GetStringThrowDuration() => GetThrowDurationByLevel() + "s";
 #endregion
@@ -117,7 +130,7 @@ public class UpgradeBombCalculator
 #region ExplosionRadius
     public static readonly float[] ExplosionRadiusValues = { 0.8f, 1f, 1.2f, 1.35f, 1.5f };
     public float GetExplosionRadiusByLevel() => ExplosionRadiusValues[ExplosionRadiusLevel];
-    public static readonly int[] ExplosionRadiusCost = { 70, 140, 250, 380, 500 };
+    public static readonly int[] ExplosionRadiusCost = { 350, 475, 650, 850, 850 };
     public int GetExplosionRadiusCost() => ExplosionRadiusCost[ExplosionRadiusLevel];
     public string GetStringExplosionRadius() => GetExplosionRadiusByLevel() + "m";
 #endregion

@@ -77,11 +77,6 @@ public class ResultManager : SceneSingleton<ResultManager>
         ResultData.Level = level;
     }
 
-    void CalculateScraps(int kills, int score)
-    {
-        ResultData.GetScraps = kills + (int)(score * ResultData.ScrapsPerScore);
-    }
-
     public void Reset()
     {
         ResultData.Score = 0;
@@ -102,7 +97,7 @@ public class ResultManager : SceneSingleton<ResultManager>
 
         // リザルト計算
         OnTotalingResultData?.Invoke();
-        CalculateScraps(ResultData.Kills.Count, ResultData.Score);
+        ResultData.GetScraps = ScrapResource.CalculateGetScrapsByResultScore(ResultData.Kills.Count, ResultData.Score, ResultData.ScrapsPerScore);
 
         StartCoroutine(ResultRoutine());
     }
