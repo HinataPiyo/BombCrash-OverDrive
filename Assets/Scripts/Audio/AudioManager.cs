@@ -14,6 +14,10 @@ public class AudioManager : SceneSingleton<AudioManager>
     const float bgmFadeDuration = 0.5f;
     float bgmVolume;
     Coroutine bgmFade;
+    enum BgmKind { Other, Battle, BossSpawn }
+    BgmKind playingBgm;
+    BgmKind requestedBgm;
+    int? battleBgmPosition;
 
     protected override void OnSingletonAwake()
     {
@@ -35,20 +39,52 @@ public class AudioManager : SceneSingleton<AudioManager>
         AudioClip clip = audioData.GetBgmClip(tag);
         if(clip == null) return;
 
+        BgmKind nextBgm = BgmKind.Other;
+        if(name == SceneChangeManager.SceneName.Game)
+        {
+            if(tag == "Battle") nextBgm = BgmKind.Battle;
+            else if(tag == "BossSpawn") nextBgm = BgmKind.BossSpawn;
+        }
+
+        bool resumeBattle = nextBgm == BgmKind.Battle
+            && (requestedBgm == BgmKind.BossSpawn || playingBgm == BgmKind.BossSpawn);
+        if(nextBgm != BgmKind.BossSpawn && !resumeBattle)
+            battleBgmPosition = null;
+        requestedBgm = nextBgm;
+
         if(bgmFade != null) StopCoroutine(bgmFade);
-        bgmFade = StartCoroutine(ChangeBgm(clip));
+        bgmFade = StartCoroutine(ChangeBgm(clip, nextBgm, resumeBattle));
     }
 
     /// <summary>
     /// BGMを切り替える処理
     /// </summary>
-    IEnumerator ChangeBgm(AudioClip clip)
+    IEnumerator ChangeBgm(AudioClip clip, BgmKind nextBgm, bool resumeBattle)
     {
+        if(resumeBattle && playingBgm == BgmKind.Battle && bgmAudioSource.isPlaying)
+        {
+            yield return FadeBgmVolume(bgmAudioSource.volume, bgmVolume);
+            bgmFade = null;
+            yield break;
+        }
+
         if(bgmAudioSource.isPlaying)
             yield return FadeBgmVolume(bgmAudioSource.volume, 0f);
 
+        // ボス用の処理
+        if(nextBgm == BgmKind.BossSpawn && playingBgm == BgmKind.Battle && bgmAudioSource.isPlaying)
+            battleBgmPosition = bgmAudioSource.timeSamples;
+
         bgmAudioSource.Stop();
         bgmAudioSource.clip = clip;
+        // 次のBGMに切り替え
+        if(resumeBattle && battleBgmPosition.HasValue) bgmAudioSource.timeSamples = battleBgmPosition.Value;
+
+        // 戻す場合はここで時間をセット
+        if(nextBgm == BgmKind.Battle) battleBgmPosition = null;
+
+        // 次のBGMに切り替え準備
+        playingBgm = nextBgm;
         bgmAudioSource.volume = 0f;
         bgmAudioSource.Play();
         yield return FadeBgmVolume(0f, bgmVolume);
@@ -88,6 +124,11 @@ public class AudioManager : SceneSingleton<AudioManager>
         PlayBGM(SceneChangeManager.SceneName.Game, "Result");
     }
 
+    public void BossSpawnBgm()
+    {
+        PlayBGM(SceneChangeManager.SceneName.Game, "BossSpawn");
+    }
+
     public void StopBgm()
     {
         if(bgmFade != null)
@@ -97,6 +138,9 @@ public class AudioManager : SceneSingleton<AudioManager>
         }
         bgmAudioSource.Stop();
         bgmAudioSource.volume = bgmVolume;
+        playingBgm = BgmKind.Other;
+        requestedBgm = BgmKind.Other;
+        battleBgmPosition = null;
     }
 
     /// <summary>
@@ -140,6 +184,16 @@ public class AudioManager : SceneSingleton<AudioManager>
     public void BombBigExplosion()
     {
         PlaySE(SceneChangeManager.SceneName.Game, "大爆発");
+    }
+
+    public void BossSpawn()
+    {
+        PlaySE(SceneChangeManager.SceneName.Game, "ボス出現");
+    }
+
+    public void BossDie()
+    {
+        PlaySE(SceneChangeManager.SceneName.Game, "ボス撃破");
     }
 
     /// <summary>
@@ -189,4 +243,5 @@ public class AudioManager : SceneSingleton<AudioManager>
     {
         PlaySE(SceneChangeManager.SceneName.Home, "UpgradeButtonClick");
     }
+
 }

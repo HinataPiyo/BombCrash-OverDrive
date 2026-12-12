@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -15,6 +16,7 @@ public class EnemySpawnController : SceneSingleton<EnemySpawnController>, IResul
 
     [Header("ボスの出現演出")]
     [SerializeField] Animator boss_warningAnim;
+    [SerializeField] float bossSpawnDelay = 1f;
 
     public Area SpawnArea { get; private set; }
     public float ElapsedTime { get; private set; } = 0f;
@@ -25,6 +27,8 @@ public class EnemySpawnController : SceneSingleton<EnemySpawnController>, IResul
     int bossSpawnedCount = 0;
     public void BossKilled()
     {
+        AudioManager.Instance.BattleBgm();
+        AudioManager.Instance.BossDie();
         boss_warningAnim.SetTrigger("EndBossWarning");
         OnBossDie?.Invoke();
         isBossSpawned = false;
@@ -78,7 +82,7 @@ public class EnemySpawnController : SceneSingleton<EnemySpawnController>, IResul
     {
         SpawnArea = new Area(enemySpawnArea);
         // !テスト用に経過時間を進めておく（これにより開始直後から敵がスポーンする）
-        ElapsedTime = 60f;
+        ElapsedTime = 55f;
     }
 
     public void OnResult()
@@ -195,11 +199,19 @@ public class EnemySpawnController : SceneSingleton<EnemySpawnController>, IResul
 
     public void SpawnBoss()
     {
+        AudioManager.Instance.BossSpawnBgm();
+        AudioManager.Instance.BossSpawn();
         boss_warningAnim.SetTrigger("StartBossWarning");
-        SpawnEnemy(EnemyType.Boss);
-        bossSpawnedCount++;
-        OnBossSpawn?.Invoke();
+        StartCoroutine(SpawnBossWithDelay());
         isBossSpawned = true;
+        bossSpawnedCount++;
+    }
+
+    IEnumerator SpawnBossWithDelay()
+    {
+        yield return new WaitForSeconds(bossSpawnDelay);
+        SpawnEnemy(EnemyType.Boss);
+        OnBossSpawn?.Invoke();
     }
 
     #endregion

@@ -23,8 +23,14 @@ MonoBehaviour:
     clip: {fileID: 8300000, guid: 07b1ae9a3f8a8544298a5b6213bbb442, type: 3}
   - tag: "\u30B9\u30AF\u30E9\u30C3\u30D7\u8868\u793A\u7D42\u4E86"
     clip: {fileID: 8300000, guid: 8883cd95c4206064d94eba8dd3f41b24, type: 3}
+  - tag: "\u30DC\u30B9\u51FA\u73FE"
+    clip: {fileID: 8300000, guid: 5f0a5c61516bf854397f42062538388c, type: 3}
+  - tag: "\u30DC\u30B9\u6483\u7834"
+    clip: {fileID: 8300000, guid: 2413417de9f34a048bf0ddbec91687ea, type: 3}
   bgmClipDatas:
   - tag: Battle
     clip: {fileID: 8300000, guid: 7fe074d78616b014991cbcf037eefcee, type: 3}
   - tag: Result
     clip: {fileID: 8300000, guid: 26e5aeb757eef7f40863d6fb74c6469e, type: 3}
+  - tag: BossSpawn
+    clip: {fileID: 8300000, guid: e3ee13e7b0a22a647ac9958e3555f4e7, type: 3}
