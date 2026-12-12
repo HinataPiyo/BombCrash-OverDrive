@@ -11,6 +11,8 @@ public class SpawnScheduleSO : ScriptableObject
     [SerializeField] float spawnIntervalDecrement = 0.1f;       // スポーン間隔の減少量
     [SerializeField] float minimumSpawnInterval = 0.3f;         // 最小スポーン間隔
     [SerializeField] float difficultyIncreaseInterval = 10f;    // 難易度が上がる間隔
+    [SerializeField, Min(0.01f)] float spawnIntervalResetInterval = 60f; // スポーン間隔をリセットする間隔
+    [SerializeField, Min(0f)] float defaultSpawnIntervalDecrement = 0.5f; // リセットごとの基準間隔の減少量
 
     [Header("ボス")]
     [SerializeField] EnemyDataSO bossData;
@@ -18,17 +20,18 @@ public class SpawnScheduleSO : ScriptableObject
     
 
     /// <summary>
-    /// 経過時間に応じたスポーン間隔を取得する
-     /// 経過時間が長くなるほどスポーン間隔が短くなり、ゲームの難易度が上がるようにする
-     /// 例えば、経過時間が10秒ごとにスポーン間隔を0.1秒減少させるなどの実装が考えられる
-     /// ただし、スポーン間隔はminimumSpawnIntervalを下回らないようにする
-     /// </summary>
-     /// <param name="elapsedTime"></param>>
+    /// リセットごとに基準間隔を短縮し、各周期内の経過時間に応じてスポーン間隔を減少させる。
+    /// スポーン間隔はminimumSpawnIntervalを下回らない。
+    /// </summary>
+    /// <param name="elapsedTime">ゲーム開始からの経過時間</param>
     public float GetSpawnInterval(float elapsedTime)
     {
-        // 経過時間に応じてスポーン間隔を減少させる
-        float interval = defaultSpawnInterval - (spawnIntervalDecrement * Mathf.Floor(elapsedTime / difficultyIncreaseInterval));
-        return Mathf.Max(interval, minimumSpawnInterval); // 最小スポーン間隔を下回らないようにする
+        float resetCount = Mathf.Floor(elapsedTime / spawnIntervalResetInterval);
+        float elapsedSinceReset = elapsedTime - resetCount * spawnIntervalResetInterval;
+        float interval = defaultSpawnInterval
+            - defaultSpawnIntervalDecrement * resetCount
+            - spawnIntervalDecrement * Mathf.Floor(elapsedSinceReset / difficultyIncreaseInterval);
+        return Mathf.Max(interval, minimumSpawnInterval);
     }
 
     /// <summary>

@@ -71,7 +71,6 @@ public class EnemySpawnController : SceneSingleton<EnemySpawnController>, IResul
 
     public event System.Action<Vector2, float> OnDamage;
     public event System.Action OnDie;
-    public event System.Action<Vector2> OnShieldBreak;
     public event System.Action OnBossSpawn;
     public event System.Action OnBossDie;
 
@@ -79,7 +78,7 @@ public class EnemySpawnController : SceneSingleton<EnemySpawnController>, IResul
     {
         SpawnArea = new Area(enemySpawnArea);
         // !テスト用に経過時間を進めておく（これにより開始直後から敵がスポーンする）
-        ElapsedTime = 60f;
+        // ElapsedTime = 60f;
     }
 
     public void OnResult()
@@ -97,7 +96,6 @@ public class EnemySpawnController : SceneSingleton<EnemySpawnController>, IResul
 
         ResultManager.Instance.OnTotalingResultData += OnResult;
         OnDamage += SetDamageUI;
-        OnShieldBreak += SetShieldBreakUI;
 
 
         //! テスト

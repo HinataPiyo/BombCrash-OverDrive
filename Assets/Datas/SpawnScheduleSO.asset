@@ -24,5 +24,7 @@ MonoBehaviour:
   spawnIntervalDecrement: 0.1
   minimumSpawnInterval: 0.1
   difficultyIncreaseInterval: 10
+  spawnIntervalResetInterval: 60
+  defaultSpawnIntervalDecrement: 0.5
   bossData: {fileID: 11400000, guid: 88f9a87c4f433f043a5143e0452edbe9, type: 2}
   bossSpawnInterval: 60
