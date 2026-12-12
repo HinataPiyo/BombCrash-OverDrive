@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace Skill.DeadlineSniper
+namespace Skill.CountSniper
 {
     public class Effect : EffectBase, IAdjustScaleable
     {

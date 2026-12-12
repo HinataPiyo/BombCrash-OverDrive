@@ -1,14 +1,14 @@
 using UnityEngine;
 using Skill.Constants;
 
-namespace Skill.DeadlineSniper
+namespace Skill.CountSniper
 {
     /// <summary>
     /// 敵のカウントが低いほどダメージが増加するスキル。
     /// カウントが低い敵を狙う
     /// レベルが上がるにつれ狙える数が増える
     /// </summary>
-    [CreateAssetMenu(fileName = "DeadlineSniper", menuName = "SkillData/DeadlineSniper")]
+    [CreateAssetMenu(fileName = "CountSniper", menuName = "SkillData/CountSniper")]
     public class Data : SkillBaseSO, IMultiable, IDurationable, IExplosionable
     {
         [SerializeField] MultiEffect multiEffect;       // 複数回発動するため
@@ -18,7 +18,7 @@ namespace Skill.DeadlineSniper
         public Duration Duration => duration;
         public Explosion Explosion => explosion;
 
-        public override SkillType SkillType => SkillType.DeadlineSniper;
+        public override SkillType SkillType => SkillType.CountSniper;
         public override void SetUp(int skillLevel = 0)
         {
             SkillInterfaceBase[] interfaces = { multiEffect, duration, explosion };

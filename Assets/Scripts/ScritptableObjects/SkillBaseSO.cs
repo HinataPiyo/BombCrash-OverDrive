@@ -8,7 +8,8 @@ public interface ISkillTypeable {
     SkillType SkillType { get; }
 }
 
-public enum SkillType { ChainVoltex, DeadlineSniper, GravityNova }
+public enum SkillType { CountSniper, GravityNova }
+
 public abstract class SkillBaseSO : ScriptableObject, ISkillTypeable
 {
     public static readonly int MaxLevel = 5;
