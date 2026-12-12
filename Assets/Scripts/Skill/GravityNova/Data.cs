@@ -4,37 +4,21 @@ using Skill.Constants;
 namespace Skill.GravityNova
 {
     [CreateAssetMenu(fileName = "GravityNova", menuName = "SkillData/GravityNova")]
-    public class Data : SkillBaseSO, ICircleTargetable, IDurationable, IPowerable, IEffectSpawnMarginable, IExplosionable
+    public class Data : SkillBaseSO
     {
-        // ベースとなる値
+        public override SkillType SkillType => SkillType.GravityNova;
+        [Header("引っ張る力")]
+        [SerializeField] float pullForce = 1f;
+        [SerializeField, Range(0f, 1f)] float pullGrowthRate = 0.2f;
+
         [SerializeField] Explosion explosion;
         [SerializeField] CircleTarget circleTarget;
-        [SerializeField] Duration duration;
-        [SerializeField] Power power;
         [SerializeField] float base_SpawnMargin;    // エフェクトのスポーン位置にマージンを設ける
 
-        // ISkillTypeableの実装
-        public override SkillType SkillType => SkillType.GravityNova;
-
-        // インターフェースの実装
         public CircleTarget CircleTarget => circleTarget;
-        public Duration Duration => duration;
-        public Power Power => power;
         public Explosion Explosion => explosion;
 
-        /// <summary>
-        /// スキルのレベルに応じて、各種パラメータを成長させるためのセットアップ関数。
-        /// </summary>
-        public override void SetUp(int skillLevel = 0)
-        {
-            SkillInterfaceBase[] skillDataArray = { circleTarget, duration, power, explosion };
-            foreach (var skillData in skillDataArray)
-            {
-                skillData.SetLevel(skillLevel);
-            }
-        }
-
-        public float SpawnMargin => base_SpawnMargin;
+        public float PullForce(int level) => SkillUtils.GetValueByLevel(pullForce, pullGrowthRate, level);
 
         public override string GetDescriptionByLevel(int skillLevel)
         {

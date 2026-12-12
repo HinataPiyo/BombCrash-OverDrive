@@ -1,6 +1,7 @@
 namespace Skill.GravityNova
 {
     using System.Collections.Generic;
+    using GlobalConstants;
     using UnityEngine;
 
     public class Effect : EffectBase, ICircleDamageable, IAdjustScaleable, ISubEffectable
@@ -10,15 +11,16 @@ namespace Skill.GravityNova
         bool isActivate = false;
         List<Collider2D> m_targets = new List<Collider2D>();
         float elapsedTime = 0f;
-
+        
         public Vector2 CenterPosition { get; private set;}
 
-        public void Initialize(Data data, Vector2 center)
+        public void Initialize(Data data, Level level, Vector2 center)
         {
             m_data = data;
+            m_level = level;
             CenterPosition = center;
             transform.position = CenterPosition;
-            AdjustScale(m_data.CircleTarget.ModifiedRadius() * 2f);   // 円の直径に合わせてスケールを調整
+            AdjustScale(m_data.CircleTarget.ModifiedRadius(level.Value) * 2f);   // 円の直径に合わせてスケールを調整
             Activate();
         }
 
@@ -33,7 +35,7 @@ namespace Skill.GravityNova
         void Update()
         {
             elapsedTime += Time.deltaTime;
-            if(elapsedTime >= m_data.Duration.ModifiedDuration())
+            if(elapsedTime >= m_data.Duration(m_level.Value))
             {
                 if(isActivate) Deactivate();       // 一定時間経過で非アクティブ化
                 return;
@@ -56,7 +58,7 @@ namespace Skill.GravityNova
                     if(target == null) continue;   // 破壊された敵がnullになる可能性があるため、nullチェックを行う
                     // 吸い寄せる処理
                     // DataのPowerに従って吸い寄せる強さを調整する
-                    target.transform.position = Vector2.MoveTowards(target.transform.position, CenterPosition, m_data.Power.ModifiedPower() * Time.deltaTime);
+                    target.transform.position = Vector2.MoveTowards(target.transform.position, CenterPosition, m_data.PullForce(m_level.Value) * Time.deltaTime);
                     target.GetComponent<IPlayerAffectable>().SetAffectedByPlayer(true);   // 対象がプレイヤーに影響を受ける場合はフラグを立てる
                 }
             }
@@ -72,7 +74,7 @@ namespace Skill.GravityNova
         /// </summary>
         public Collider2D[] GetCircleAllColliders()
         {
-            return Physics2D.OverlapCircleAll(CenterPosition, m_data.CircleTarget.ModifiedRadius(), m_data.CircleTarget.TargetLayer);
+            return Physics2D.OverlapCircleAll(CenterPosition, m_data.CircleTarget.ModifiedRadius(m_level.Value), m_data.CircleTarget.TargetLayer);
         }
 
         /// <summary>
@@ -107,7 +109,7 @@ namespace Skill.GravityNova
         public void CreateSubEffect()
         {
             SubEffect subEffect = Instantiate(subEffectPrefab);
-            subEffect.Initialize(m_data, CenterPosition, GetBaseStrength());
+            subEffect.Initialize(m_level, CenterPosition, m_data.Explosion, GetBaseStrength());
         }
 
         void OnDrawGizmos()
@@ -115,7 +117,7 @@ namespace Skill.GravityNova
             if(m_data != null)
             {
                 Gizmos.color = Color.red;
-                Gizmos.DrawWireSphere(CenterPosition, m_data.CircleTarget.ModifiedRadius());   // スキルレベル0の半径を表示
+                Gizmos.DrawWireSphere(CenterPosition, m_data.CircleTarget.ModifiedRadius(m_level.Value));   // スキルレベル0の半径を表示
             }
         }
     }

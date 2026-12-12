@@ -12,20 +12,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 54a3680f4d329d348be5cbc66067c228, type: 3}
   m_Name: CountSnipe
   m_EditorClassIdentifier: Assembly-CSharp::Skill.DeadlineSniper.Data
+  effect: {fileID: -2586879787288757710, guid: 72fdf7c4dc68b1147a5b4165eca90bf9, type: 3}
   skillName: "\u30AB\u30A6\u30F3\u30C8\u30B9\u30CA\u30A4\u30D7"
   icon: {fileID: 21300000, guid: 2108091b11491654da40c94322ca2abe, type: 3}
-  cooldown: 3
-  effect: {fileID: -2586879787288757710, guid: 72fdf7c4dc68b1147a5b4165eca90bf9, type: 3}
+  cooldown: 7
+  baseDuration: 2
+  durationGrowthRate: 0
+  spawnMargin: 0
   multiEffect:
     <MultiCount>k__BackingField: 01000000030000000400000006000000080000000a000000i
-  duration:
-    <BaseDuration>k__BackingField: 1
-    <DurationGrowthRate>k__BackingField: 0
   explosion:
-    <DetonateCount>k__BackingField: 1
     <Prefab>k__BackingField: {fileID: 3690568874182487512, guid: 916cf41768676bb46b1114297a864cd5, type: 3}
+    <DetonateCount>k__BackingField: 1
+    <ExplosionDelay>k__BackingField: 0.5
     <Radius>k__BackingField: 0.5
-    <ExplosionDelay>k__BackingField: 0
     <RadiusGrowthRate>k__BackingField: 0.2
     <UseBombStrengthPercent>k__BackingField: 0.2
     <StrengthGrowthRate>k__BackingField: 0.1

@@ -7,21 +7,11 @@ namespace Skill.SlowField
     {
         Data data;
 
-        void Start()
-        {
-            data = GetSkillData<Data>();
-            data.SetUp();
-        }
+        void Start() => data = GetSkillData<Data>();
 
-        public override void UpdateCooldown()
-        {
-        }
+        public override void UpdateCooldown() => Cooldown(data);
 
         public override void FireSkill()
-        {
-        }
-
-        public override void LevelUp()
         {
         }
     }

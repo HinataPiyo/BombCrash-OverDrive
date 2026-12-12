@@ -1,6 +1,8 @@
+using GlobalConstants;
+
 public class UpgradeRunCalculator
 {
-    public int CurrentLevel { get; private set; } = 0;
+    public Level PlayerCurrentLevel { get; private set; } = new Level(0, 18);
     public UpgradeBombCalculator Bomb { get; private set; }
     public event System.Action OnLevelUp;
 
@@ -43,10 +45,10 @@ public class UpgradeRunCalculator
     /// </summary>
     public void LevelUp()
     {
-        CurrentLevel++;
+        PlayerCurrentLevel.LevelUp();
         OnLevelUp?.Invoke();
 
-        if(Bomb.CharacteristicSO == null) return;
-        Bomb.BombCharacteristicLevelUp(CurrentLevel);
+        if (Bomb.CharacteristicSO == null) return;
+        Bomb.BombCharacteristicLevelUp(PlayerCurrentLevel.Value);
     }
 }

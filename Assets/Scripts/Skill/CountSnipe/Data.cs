@@ -9,23 +9,13 @@ namespace Skill.CountSnipe
     /// レベルが上がるにつれ狙える数が増える
     /// </summary>
     [CreateAssetMenu(fileName = "CountSnipe", menuName = "SkillData/CountSnipe")]
-    public class Data : SkillBaseSO, IMultiable, IDurationable, IExplosionable
+    public class Data : SkillBaseSO
     {
+        public override SkillType SkillType => SkillType.CountSnipe;
         [SerializeField] MultiEffect multiEffect;       // 複数回発動するため
-        [SerializeField] Duration duration;             // 効果の持続時間
         [SerializeField] Explosion explosion;           // 爆発エフェクト
         public MultiEffect MultiEffect => multiEffect;
-        public Duration Duration => duration;
         public Explosion Explosion => explosion;
-
-        public override SkillType SkillType => SkillType.CountSnipe;
-        public override void SetUp(int skillLevel = 0)
-        {
-            SkillInterfaceBase[] interfaces = { multiEffect, duration, explosion };
-            foreach (var i in interfaces) {
-                i.SetLevel(skillLevel);
-            }
-        }
 
         public override string GetDescriptionByLevel(int skillLevel)
         {

@@ -1,3 +1,4 @@
+using GlobalConstants;
 using UnityEngine;
 
 
@@ -20,6 +21,7 @@ namespace Skill
     {
         [SerializeField] protected Animator base_Anim;
         [SerializeField] protected Transform base_Sprite;
+        protected Level m_level;
 
         protected float GetBaseStrength() => GameManager.Instance.RunCalculator.GetStrength();
         protected virtual void Activate() { }

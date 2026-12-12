@@ -1,3 +1,4 @@
+using GlobalConstants;
 using UnityEngine;
 
 namespace Skill.CountSnipe
@@ -8,16 +9,19 @@ namespace Skill.CountSnipe
         bool isActivate = false;
         float elapsedTime = 0f;
 
+        Level level;
         float damage;
         Transform target;
 
-        public void Inicialize(Data data, Transform target, float power)
+        public void Inicialize(Data data,Level level, Transform target, float power)
         {
             m_data = data;
+            this.level = level;
             this.target = target;
+
             transform.position = target.position;
             damage = power;
-            AdjustScale(m_data.Explosion.ModifiedRadius());   // 円の直径に合わせてスケールを調整
+            AdjustScale(m_data.Explosion.ModifiedRadius(level.Value));   // 円の直径に合わせてスケールを調整
             Activate();
         }
 
@@ -26,13 +30,13 @@ namespace Skill.CountSnipe
             elapsedTime += Time.deltaTime;
             Tracking();   // ターゲットにエフェクトを追従させる
 
-            if(elapsedTime >= m_data.Duration.ModifiedDuration())
+            if(elapsedTime >= m_data.Duration(level.Value))
             {
                 if(isActivate)
                 {
                     // ダメージを与える処理
                     Bomb.ExplosionEffect explosion = Instantiate(m_data.Explosion.Prefab, transform.position, Quaternion.identity);
-                    explosion.Initialize(m_data.Explosion.ModifiedRadius(), damage);
+                    explosion.Initialize(m_data.Explosion.ModifiedRadius(level.Value), damage);
                     Deactivate();       // 一定時間経過で非アクティブ化
                 }
             }

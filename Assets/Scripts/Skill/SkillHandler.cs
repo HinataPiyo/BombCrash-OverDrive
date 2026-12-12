@@ -54,14 +54,14 @@ namespace Skill
             {
                 owend.LevelUp();
                 hasSkillIconHandler.UpdateSkillIcons(new List<LogicBase>(OwnedSkills.Values));
-                Debug.Log($"Acquired skill: {skillType}, Current Level: {logic.Level}");
+                Debug.Log($"Acquired skill: {skillType}, Current Level: {logic.CurrentLevel.Value}");
                 return;
             }
 
             OwnedSkills.Add(skillType, logic);
             hasSkillIconHandler.UpdateSkillIcons(new List<LogicBase>(OwnedSkills.Values));
 
-            Debug.Log($"Acquired skill: {skillType}, Current Level: {logic.Level}");
+            Debug.Log($"Acquired skill: {skillType}, Current Level: {logic.CurrentLevel.Value}");
         }
 
         void Update()
@@ -90,7 +90,7 @@ namespace Skill
                 bool owned = OwnedSkills.TryGetValue(skill.Key, out LogicBase ownedSkill);
 
                 // 最大レベルなら除外
-                if (owned && ownedSkill.Level >= SkillBaseSO.MaxLevel) continue;
+                if (owned && ownedSkill.CurrentLevel.IsMax()) continue;
 
                 // 最大数なら除外
                 if (!owned && OwnedSkills.Count >= MaxSkills) continue;

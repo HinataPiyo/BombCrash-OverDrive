@@ -12,16 +12,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 31a4152f6acf36d4db39ce1e981634bd, type: 3}
   m_Name: GravityNova
   m_EditorClassIdentifier: Assembly-CSharp::Data
+  effect: {fileID: 2129527268777159655, guid: 877fa39ddc0c5444a806663d5a91698e, type: 3}
   skillName: "\u30B0\u30E9\u30D3\u30C6\u30A3\u30CE\u30F4\u30A1"
   icon: {fileID: 21300000, guid: cd6e196e9613efc48b03b2055e334ffa, type: 3}
-  cooldown: 5
-  effect: {fileID: 2129527268777159655, guid: 877fa39ddc0c5444a806663d5a91698e, type: 3}
+  cooldown: 7
+  baseDuration: 2
+  durationGrowthRate: 0.5
+  spawnMargin: 0
+  pullForce: 1
+  pullGrowthRate: 0.2
   explosion:
-    <DetonateCount>k__BackingField: 3
     <Prefab>k__BackingField: {fileID: 3690568874182487512, guid: 9a41040882d6eca41aab63f3d9b4669b, type: 3}
+    <DetonateCount>k__BackingField: 3
+    <ExplosionDelay>k__BackingField: 0
     <Radius>k__BackingField: 0.3
-    <ExplosionDelay>k__BackingField: 0.5
-    <RadiusGrowthRate>k__BackingField: 0.5
+    <RadiusGrowthRate>k__BackingField: 0.2
     <UseBombStrengthPercent>k__BackingField: 0.5
     <StrengthGrowthRate>k__BackingField: 0.5
   circleTarget:
@@ -29,11 +34,5 @@ MonoBehaviour:
       serializedVersion: 2
       m_Bits: 8
     <BaseRadius>k__BackingField: 1.5
-    <RadiusGrowthRate>k__BackingField: 0.1
-  duration:
-    <BaseDuration>k__BackingField: 2
-    <DurationGrowthRate>k__BackingField: 0.2
-  power:
-    <BasePower>k__BackingField: 0.5
-    <PowerGrowthRate>k__BackingField: 0.5
+    <RadiusGrowthRate>k__BackingField: 0.2
   base_SpawnMargin: 1

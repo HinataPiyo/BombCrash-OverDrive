@@ -7,12 +7,7 @@ namespace Skill.CountSnipe
     {
         Data data;
 
-        void Start()
-        {
-            // データの初期化
-            data = GetSkillData<Data>();
-            data.SetUp();
-        }
+        void Start() => data = GetSkillData<Data>();
 
         /// <summary>
         /// クールダウンの更新処理
@@ -24,7 +19,7 @@ namespace Skill.CountSnipe
         /// </summary>
         public override void FireSkill()
         {
-            int targetCount = data.MultiEffect.GetMultiCount();   // 現在のレベルに応じた狙う敵の数を取得
+            int targetCount = data.MultiEffect.GetMultiCount(CurrentLevel.Value);   // 現在のレベルに応じた狙う敵の数を取得
             List<EnemyController> targets = EnemySpawnController.Instance.GetLowerDurabilityEnemies(targetCount);   // カウントが低い敵を取得
             int count = 0;
             foreach (var target in targets)
@@ -35,7 +30,7 @@ namespace Skill.CountSnipe
                 {
                     float damage = CalculateDamage(target);
                     Effect effect = Instantiate(data.GetEffect<Effect>(), target.transform.position, Quaternion.identity);
-                    effect.Inicialize(data, target.transform, damage);     // データとダメージを渡して初期化
+                    effect.Inicialize(data, CurrentLevel, target.transform, damage);     // データとダメージを渡して初期化
                 }
                 count++;
             }
@@ -52,16 +47,9 @@ namespace Skill.CountSnipe
         /// <returns></returns>
         float CalculateDamage(EnemyController target)
         {
-            float baseDamage = data.Explosion.ModifiedStrength(GetBaseStrength());   // 基本ダメージを取得
+            float baseDamage = data.Explosion.ModifiedStrength(GetBaseStrength(), CurrentLevel.Value);   // 基本ダメージを取得
             float damageMultiplier = 1f / (target.Durability + 1);   // カウントが低いほどダメージが増加するように逆数を計算
             return baseDamage * (1f + damageMultiplier);       // 最終的なダメージを計算して返す
-        }
-
-        public override void LevelUp()
-        {
-            if (Level >= SkillBaseSO.MaxLevel) return;   // 既に最大レベルの場合はこれ以上レベルアップできないようにする
-            Level++;
-            data.SetUp(Level);  // レベルアップに伴うデータの成長を反映させるため、再度SetUp()を呼び出す
         }
     }
 }

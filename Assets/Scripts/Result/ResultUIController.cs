@@ -59,7 +59,7 @@ public class ResultUIController : MonoBehaviour
         foreach (var skill in data.Skills)
         {
             IconUI icon = Instantiate(iconUIPrefab, skillContent);
-            icon.Initialize($"Lv{skill.Level + 1}", skill.GetSkillData<SkillBaseSO>().icon);
+            icon.Initialize($"Lv{skill.CurrentLevel.Value + 1}", skill.GetSkillData<SkillBaseSO>().icon);
             icons.Add(icon);
         }
 

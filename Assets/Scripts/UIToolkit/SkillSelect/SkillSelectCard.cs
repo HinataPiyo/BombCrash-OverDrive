@@ -34,10 +34,11 @@ public class SkillSelectCard
         root.style.display = DisplayStyle.Flex;
         Logic = logic;
         var data = logic.GetSkillData<SkillBaseSO>();
+        int level = logic.CurrentLevel.Value;
         skillName.text = data.skillName.ToString();
-        skillLevel.text = "レベル" + (logic.Level + (isOwned ? 2 : 1));
-        Debug.Log($"表示: {data.SkillType}, ID: {logic.GetEntityId()}, Level: {logic.Level}, frame: {Time.frameCount}");
-        description.text = data.GetDescriptionByLevel(logic.Level);
+        skillLevel.text = "レベル" + (level + (isOwned ? 2 : 1));
+        Debug.Log($"表示: {data.SkillType}, ID: {logic.GetEntityId()}, Level: {level}, frame: {Time.frameCount}");
+        description.text = data.GetDescriptionByLevel(level);
         icon.sprite = data.icon;
     }
 }

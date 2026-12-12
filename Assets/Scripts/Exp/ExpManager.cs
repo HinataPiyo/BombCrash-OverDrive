@@ -176,16 +176,16 @@ public class ExpManager : MonoBehaviour, IResultable
     /// </summary>
     void CheckLevelUp()
     {
-        if(CurrentExpAmount >= GetRequiredExp(upgrader.CurrentLevel))
+        if(CurrentExpAmount >= GetRequiredExp(upgrader.PlayerCurrentLevel.Value))
         {
             CurrentExpAmount = 0;
             upgrader.LevelUp();
-            Debug.Log("Required Exp for next level: " + GetRequiredExp(upgrader.CurrentLevel));
+            Debug.Log("Required Exp for next level: " + GetRequiredExp(upgrader.PlayerCurrentLevel.Value));
         }
     }
 
     public void OnResult()
     {
-        ResultManager.Instance.SetLevel(upgrader.CurrentLevel);
+        ResultManager.Instance.SetLevel(upgrader.PlayerCurrentLevel.Value);
     }
 }

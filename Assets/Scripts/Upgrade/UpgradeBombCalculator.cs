@@ -1,12 +1,13 @@
+using GlobalConstants;
 
 public class UpgradeBombCalculator
 {
     public enum UpgradeType { Strength, ThrowPower, ThrowDuration, ExplosionRadius }
     public BombCharacteristicSO CharacteristicSO { get; private set; } = null;
-    public int StrengthLevel { get; private set; }
-    public int ThrowPowerLevel { get; private set; }
-    public int ThrowDurationLevel { get; private set; }
-    public int ExplosionRadiusLevel { get; private set; }
+    public Level StrengthLevel { get; private set; } = new Level(0, MaxLevelStrength);
+    public Level ThrowPowerLevel { get; private set; } = new Level(0, MaxLevelThrowPower);
+    public Level ThrowDurationLevel { get; private set; } = new Level(0, MaxLevelThrowDuration);
+    public Level ExplosionRadiusLevel { get; private set; } = new Level(0, MaxLevelExplosionRadius);
 
     public static readonly string MaxLevelText = "MAX";
 
@@ -15,10 +16,10 @@ public class UpgradeBombCalculator
     {
         switch(type)
         {
-            case UpgradeType.Strength: StrengthLevel++; break;
-            case UpgradeType.ThrowPower: ThrowPowerLevel++; break;
-            case UpgradeType.ThrowDuration: ThrowDurationLevel++; break;
-            case UpgradeType.ExplosionRadius: ExplosionRadiusLevel++; break;
+            case UpgradeType.Strength: StrengthLevel.LevelUp(); break;
+            case UpgradeType.ThrowPower: ThrowPowerLevel.LevelUp(); break;
+            case UpgradeType.ThrowDuration: ThrowDurationLevel.LevelUp(); break;
+            case UpgradeType.ExplosionRadius: ExplosionRadiusLevel.LevelUp(); break;
         }
     }
 
@@ -27,10 +28,10 @@ public class UpgradeBombCalculator
     {
         switch(type)
         {
-            case UpgradeType.Strength: return StrengthLevel;
-            case UpgradeType.ThrowPower: return ThrowPowerLevel;
-            case UpgradeType.ThrowDuration: return ThrowDurationLevel;
-            case UpgradeType.ExplosionRadius: return ExplosionRadiusLevel;
+            case UpgradeType.Strength: return StrengthLevel.Value;
+            case UpgradeType.ThrowPower: return ThrowPowerLevel.Value;
+            case UpgradeType.ThrowDuration: return ThrowDurationLevel.Value;
+            case UpgradeType.ExplosionRadius: return ExplosionRadiusLevel.Value;
         }
         return 0;
     }
@@ -65,10 +66,10 @@ public class UpgradeBombCalculator
     {
         switch(type)
         {
-            case UpgradeType.Strength: return StrengthLevel >= 99;
-            case UpgradeType.ThrowPower: return ThrowPowerLevel >= ThrowPowerValues.Length - 1;
-            case UpgradeType.ThrowDuration: return ThrowDurationLevel >= ThrowDurationValues.Length - 1;
-            case UpgradeType.ExplosionRadius: return ExplosionRadiusLevel >= ExplosionRadiusValues.Length - 1;
+            case UpgradeType.Strength: return StrengthLevel.IsMax();
+            case UpgradeType.ThrowPower: return ThrowPowerLevel.IsMax();
+            case UpgradeType.ThrowDuration: return ThrowDurationLevel.IsMax();
+            case UpgradeType.ExplosionRadius: return ExplosionRadiusLevel.IsMax();
         }
         
         return false;
@@ -102,36 +103,40 @@ public class UpgradeBombCalculator
 
 #region Strength
     // 10%ずつ上昇
+    static readonly int MaxLevelStrength = 99;
     static readonly float RawStrength = 10f;
-    public float GetStrengthByLevel() => RawStrength + 0.8f * StrengthLevel;
+    public float GetStrengthByLevel() => RawStrength + 0.8f * StrengthLevel.Value;
     static readonly int BaseStrengthCost = 250;
-    public int GetStrengthCost() => BaseStrengthCost + 15 * StrengthLevel;
+    public int GetStrengthCost() => BaseStrengthCost + 15 * StrengthLevel.Value;
     public string GetStringStrength() => GetStrengthByLevel() + "dmg";
 #endregion
 
 #region ThrowPower
+    static readonly int MaxLevelThrowPower = 4;
     public static readonly float[] ThrowPowerValues = { 5f, 7f, 8f, 10f, 12f };
-    public float GetThrowPowerByLevel() => ThrowPowerValues[ThrowPowerLevel];
+    public float GetThrowPowerByLevel() => ThrowPowerValues[ThrowPowerLevel.Value];
     public static readonly int[] ThrowPowerCost = { 275, 350, 450, 575, 575 };
-    public int GetThrowPowerCost() => ThrowPowerCost[ThrowPowerLevel];
+    public int GetThrowPowerCost() => ThrowPowerCost[ThrowPowerLevel.Value];
     static readonly float[] DisplayThrowPower = { 10f, 8f, 7f, 5f, 4f };
     // 爆弾を軽量化している設定
-    public string GetStringThrowPower() =>  DisplayThrowPower[ThrowPowerLevel] + "kg";
+    public string GetStringThrowPower() =>  DisplayThrowPower[ThrowPowerLevel.Value] + "kg";
 #endregion
 
 #region ThrowDuration
+    static readonly int MaxLevelThrowDuration = 4;
     public static readonly float[] ThrowDurationValues = { 1.5f, 1.25f, 1f, 0.75f, 0.5f };
-    public float GetThrowDurationByLevel() => ThrowDurationValues[ThrowDurationLevel];
+    public float GetThrowDurationByLevel() => ThrowDurationValues[ThrowDurationLevel.Value];
     public static readonly int[] ThrowDurationCost = { 325, 450, 625, 850, 850 };
-    public int GetThrowDurationCost() => ThrowDurationCost[ThrowDurationLevel];
+    public int GetThrowDurationCost() => ThrowDurationCost[ThrowDurationLevel.Value];
     public string GetStringThrowDuration() => GetThrowDurationByLevel() + "s";
 #endregion
 
 #region ExplosionRadius
+    static readonly int MaxLevelExplosionRadius = 4;
     public static readonly float[] ExplosionRadiusValues = { 0.8f, 1f, 1.2f, 1.35f, 1.5f };
-    public float GetExplosionRadiusByLevel() => ExplosionRadiusValues[ExplosionRadiusLevel];
+    public float GetExplosionRadiusByLevel() => ExplosionRadiusValues[ExplosionRadiusLevel.Value];
     public static readonly int[] ExplosionRadiusCost = { 350, 475, 650, 850, 850 };
-    public int GetExplosionRadiusCost() => ExplosionRadiusCost[ExplosionRadiusLevel];
+    public int GetExplosionRadiusCost() => ExplosionRadiusCost[ExplosionRadiusLevel.Value];
     public string GetStringExplosionRadius() => GetExplosionRadiusByLevel() + "m";
 #endregion
 

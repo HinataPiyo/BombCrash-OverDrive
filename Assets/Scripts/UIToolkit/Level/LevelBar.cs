@@ -58,8 +58,8 @@ public class LevelBar : PanelUIBehaviour
     void SetLevel()
     {
         if(bar == null || level == null) return;
-        bar.highValue = ExpManager.GetRequiredExp(calculator.CurrentLevel);
+        bar.highValue = ExpManager.GetRequiredExp(calculator.PlayerCurrentLevel.Value);
         bar.value = expManager.CurrentExpAmount;
-        level.text = "Lv" + (calculator.CurrentLevel + 1);
+        level.text = "Lv" + (calculator.PlayerCurrentLevel.Value + 1);
     }
 }

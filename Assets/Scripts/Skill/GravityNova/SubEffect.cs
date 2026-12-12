@@ -1,3 +1,4 @@
+using GlobalConstants;
 using UnityEngine;
 
 namespace Skill.GravityNova
@@ -8,27 +9,29 @@ namespace Skill.GravityNova
     /// </summary>
     public class SubEffect : MonoBehaviour
     {
-        Data m_data;
         public Vector2 CenterPosition { get; private set;}
         float elapsedTime = 0;
         int detonateCount = 0;
-        float baseStrength;
+        Constants.Explosion m_explosion;
+        Level level;
+        float damage;
 
-        public void Initialize(Data data, Vector2 center, float baseStrength)
+        public void Initialize(Level level, Vector2 center, Constants.Explosion explosion, float damage)
         {
-            m_data = data;
             CenterPosition = center;
-            this.baseStrength = baseStrength;
+            m_explosion = explosion;
+            this.level = level;
+            this.damage = damage;
         }
 
         void Update()
         {
             elapsedTime += Time.deltaTime;
-            if(elapsedTime >= m_data.Explosion.ExplosionDelay)
+            if(elapsedTime >= m_explosion.ExplosionDelay)
             {
                 Detonate();
                 elapsedTime = 0f;   // 爆発の遅延時間ごとに爆発させるため、経過時間をリセット
-                if(detonateCount >= m_data.Explosion.ModifiedDetonateCount())
+                if(detonateCount >= m_explosion.ModifiedDetonateCount(level.Value))
                 {
                     Destroy(gameObject);   // 一定回数爆発させたらオブジェクトを破壊
                 }
@@ -41,8 +44,8 @@ namespace Skill.GravityNova
         void Detonate()
         {
             detonateCount++;
-            Bomb.ExplosionEffect explosion = Instantiate(m_data.Explosion.Prefab, CenterPosition, Quaternion.identity);
-            explosion.Initialize(m_data.Explosion.ModifiedRadius(), m_data.Explosion.ModifiedStrength(baseStrength));
+            Bomb.ExplosionEffect explosion = Instantiate(m_explosion.Prefab, CenterPosition, Quaternion.identity);
+            explosion.Initialize(m_explosion.ModifiedRadius(level.Value), damage);
             CameraShake.I.Shake(0.1f, 0.5f);
         }
     }
