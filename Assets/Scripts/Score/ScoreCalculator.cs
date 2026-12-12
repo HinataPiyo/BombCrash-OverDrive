@@ -93,7 +93,7 @@ public class ScoreCalculator : MonoBehaviour, IResultable
     /// 例えばdefaultDurationが10秒でbrakeDurationが10秒ならスコアは最大値になる。
     /// 逆にbrakeDurationが0秒に近ければスコアは0に近くなる
     /// </summary>
-    static int ScoreByDuration(float defaultDuration, float brakeDuration)
+    public static int ScoreByDuration(float defaultDuration, float brakeDuration)
     {
         if (defaultDuration <= 0f) return 0;
 
@@ -102,7 +102,7 @@ public class ScoreCalculator : MonoBehaviour, IResultable
         return score;
     }
 
-    Color GetColorByScore(int score)
+    public Color GetColorByScore(int score)
     {
         if (score >= MaxScore) return Color.red;
         else if (score >= MaxScore * 0.75) return Color.orange;
