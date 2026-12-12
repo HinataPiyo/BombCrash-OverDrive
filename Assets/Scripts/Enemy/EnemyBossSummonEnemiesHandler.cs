@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using GlobalConstants;
 using UnityEngine;
 
 /// <summary>
@@ -35,8 +36,8 @@ public class EnemyBossSummonEnemiesHandler : MonoBehaviour
         // 効果を適用
         foreach(var m in speedUpTargets)
         {
-            if(IsDestroyed(m)) continue;
-            m.SetMoveSpeedEffect(moveSpeedUpPercent);
+            if(Enemy.IsDestroyed(m)) continue;
+            m.SetMoveSpeedEffect(moveSpeedUpPercent, false);
         }
     }
 
@@ -44,8 +45,8 @@ public class EnemyBossSummonEnemiesHandler : MonoBehaviour
     {
         foreach(var m in speedUpTargets)
         {
-            if(IsDestroyed(m)) continue;
-            m.ResetMoveSpeedEffect(moveSpeedUpPercent);
+            if(Enemy.IsDestroyed(m)) continue;
+            m.ResetMoveSpeedEffect(moveSpeedUpPercent, false);
         }
 
         speedUpTargets.Clear();
@@ -76,8 +77,5 @@ public class EnemyBossSummonEnemiesHandler : MonoBehaviour
     }
 #endregion
 
-    static bool IsDestroyed(IMoveSpeedEffect effect)
-    {
-        return effect == null || effect is Object unityObject && unityObject == null;
-    }
+    
 }

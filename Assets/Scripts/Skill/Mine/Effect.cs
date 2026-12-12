@@ -1,0 +1,7 @@
+namespace Skill.Mine
+{
+    public class Effect : EffectBase
+    {
+        
+    }
+}

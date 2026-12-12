@@ -1,4 +1,4 @@
-namespace Skill.GravityNova
+ namespace Skill.GravityNova
 {
     using UnityEngine;
 

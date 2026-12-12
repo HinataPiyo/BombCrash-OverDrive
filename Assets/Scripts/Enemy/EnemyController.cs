@@ -26,6 +26,7 @@ public class EnemyController : MonoBehaviour, IPlayerAffectable
     // 敵がプレイヤーから影響を受けているかのフラグとセッター ---
     public bool IsAffectedByPlayer { get; private set; } = false;
     public void SetAffectedByPlayer(bool affected) => IsAffectedByPlayer = affected;
+    
     // ---
 
     public virtual void Initialize(EnemyDataSO.CopyData _data, int sortingOrder)

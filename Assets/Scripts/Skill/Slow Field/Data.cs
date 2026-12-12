@@ -11,12 +11,24 @@ namespace Skill.SlowField
     public class Data : SkillBaseSO
     {
         public override SkillType SkillType => SkillType.SlowField;
+        [SerializeField] float slowAmount;
+        [SerializeField, Range(0f, 1f)] float slowGrowthRate;
         [SerializeField] CircleTarget circleTarget;
         public CircleTarget CircleTarget => circleTarget;
 
+        /// <summary>
+        /// 範囲内に入った敵の移動速度を下げる
+        /// </summary>
+        public float SlowAmount(int level) => SkillUtils.GetValueByLevel(slowAmount, slowGrowthRate, level);
         public override string GetDescriptionByLevel(int skillLevel)
         {
-            return "";
+            switch (skillLevel)
+            {
+                case 0:
+                    return $"移動速度を下げる小さなフィールドを展開する。";
+                default:
+                    return null;
+            }
         }
 
     }

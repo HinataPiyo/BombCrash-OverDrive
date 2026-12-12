@@ -9,8 +9,9 @@ public interface IEnemyModule
 
 public interface IMoveSpeedEffect
 {
-    void SetMoveSpeedEffect(float percent);
-    void ResetMoveSpeedEffect(float percent);
+    bool IsSlowed { get; }
+    void SetMoveSpeedEffect(float percent, bool isSlow);
+    void ResetMoveSpeedEffect(float percent, bool isSlow);
 }
 
 public interface IAssinShield
