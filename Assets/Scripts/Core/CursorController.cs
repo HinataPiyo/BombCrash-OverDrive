@@ -6,13 +6,6 @@ using UnityEngine.UI;
 
 public class CursorController : VirtualMouseInput
 {
-
-    private void Start()
-    {
-        bool isVisible = !(GameManager.Instance.State == GameState.Playing || GameManager.Instance.State == GameState.SceneChange);
-        SetVisibility(isVisible);
-    }
-
     public void SetVisibility(bool visible)
     {
         // 再表示時は中央に置く

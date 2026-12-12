@@ -147,5 +147,7 @@ public class ResultManager : SceneSingleton<ResultManager>
 
         ui.SetResultText(ResultData);
         ScrapResource.Add(ResultData.GetScraps);        // スクラップを追加する
+
+        GameManager.Instance.ChangeState(GameState.None);
     }
 }

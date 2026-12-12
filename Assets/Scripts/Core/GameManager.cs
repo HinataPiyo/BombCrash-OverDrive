@@ -21,6 +21,7 @@ public class GameManager : SceneSingleton<GameManager>
     public void ChangeState(GameState newState)
     {
         State = newState;
-        cursor.SetVisibility(newState != GameState.Playing);
+        bool isVisible = !(State == GameState.Playing || State == GameState.SceneChange || State == GameState.Result);
+        cursor.SetVisibility(isVisible);
     }
 }
