@@ -2664,7 +2664,7 @@ GameObject:
   - component: {fileID: 724979912}
   - component: {fileID: 724979913}
   m_Layer: 0
-  m_Name: DeadlineSniper_Logic
+  m_Name: CountSnipe_Logic
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2697,8 +2697,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1f54e6d9bedbf1e4296164a6467ce7a5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Skill.DeadlineSniper.Logic
-  effectPrefab: {fileID: -2586879787288757710, guid: 72fdf7c4dc68b1147a5b4165eca90bf9, type: 3}
-  data: {fileID: 11400000, guid: 8e13ee1b229ea5c4dae0bd3fd5258de9, type: 2}
+  Data: {fileID: 11400000, guid: 8e13ee1b229ea5c4dae0bd3fd5258de9, type: 2}
 --- !u!1001 &733580982
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -7250,8 +7249,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3e4c80bbf196ff34abb82725d26e445a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Skill.ChainVoltex.Logic
-  effectPrefab: {fileID: 2129527268777159655, guid: 877fa39ddc0c5444a806663d5a91698e, type: 3}
-  data: {fileID: 11400000, guid: c3b1407f18f98b4439f9d309508080fd, type: 2}
+  Data: {fileID: 11400000, guid: c3b1407f18f98b4439f9d309508080fd, type: 2}
 --- !u!1001 &5614446420028725953
 PrefabInstance:
   m_ObjectHideFlags: 0

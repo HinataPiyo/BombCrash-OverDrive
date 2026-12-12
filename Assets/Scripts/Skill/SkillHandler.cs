@@ -11,7 +11,6 @@ namespace Skill
         [SerializeField] HasSkillIconHandler hasSkillIconHandler;
         Dictionary<SkillType, LogicBase> SkillLogicMap = new();        // 全スキルのマップ
         static readonly Dictionary<SkillType, LogicBase> OwnedSkills = new(); // プレイヤーが習得しているスキルのタイプとLogicのマップ
-
         static readonly int MaxSkills = 3;
         ResultManager resultManager;
 
@@ -22,7 +21,8 @@ namespace Skill
         void Awake()
         {
             OwnedSkills.Clear();
-            foreach (LogicBase logic in skillLogic) SkillLogicMap[logic.GetSkillData().SkillType] = logic;
+            for (int i = 0; i < skillLogic.Length; i++)
+                SkillLogicMap[skillLogic[i].GetSkillData<SkillBaseSO>().SkillType] = skillLogic[i];
         }
 
         void Start()

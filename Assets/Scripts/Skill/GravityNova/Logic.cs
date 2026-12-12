@@ -1,18 +1,19 @@
 namespace Skill.GravityNova
 {
     using UnityEngine;
-    
+
     /// <summary>
     /// グラビティノヴァ: 敵を引き寄せるスキル
     /// </summary>
     public class Logic : LogicBase
     {
-        [SerializeField] Effect effectPrefab;
-        [SerializeField] Data data;
+        Data data;
 
-        public override SkillBaseSO GetSkillData() => data;
-
-        void Start() => data.SetUp();  // データの初期化
+        void Start()
+        {
+            data = GetSkillData<Data>();
+            data.SetUp();  // データの初期化
+        }
 
         /// <summary>
         /// クールダウンの更新処理
@@ -27,13 +28,13 @@ namespace Skill.GravityNova
             // マージンを考慮してスポーン位置を取得(なるべく内側に生成したいから)
             Vector2 spawnPos = EnemySpawnController.Instance.SpawnArea.GetRandomPositionWithMargin(data.SpawnMargin);
             // エフェクトの生成と初期化
-            Effect effect = Instantiate(effectPrefab);
+            Effect effect = Instantiate(data.GetEffect<Effect>());
             effect.Initialize(data, spawnPos);     // データを渡して初期化
         }
 
         public override void LevelUp()
         {
-            if(Level >= SkillBaseSO.MaxLevel) return;   // 既に最大レベルの場合はこれ以上レベルアップできないようにする
+            if (Level >= SkillBaseSO.MaxLevel) return;   // 既に最大レベルの場合はこれ以上レベルアップできないようにする
             Level++;
             data.SetUp(Level);  // レベルアップに伴うデータの成長を反映させるため、再度SetUp()を呼び出す
         }

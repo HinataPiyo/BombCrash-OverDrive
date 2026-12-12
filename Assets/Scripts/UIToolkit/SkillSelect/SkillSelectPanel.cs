@@ -90,7 +90,7 @@ public class SkillSelectPanel : PanelUIBehaviour
             {
                 Hide();
                 AudioManager.Instance.ButtonClick();
-                SkillType type = card.Logic.GetSkillData().SkillType;
+                SkillType type = card.Logic.GetSkillData<SkillBaseSO>().SkillType;
                 skillHandler.AcquireSkill(type);
             };
             button.clicked += callback;
@@ -132,7 +132,7 @@ public class SkillSelectPanel : PanelUIBehaviour
         for (int i = 0; i < cards.Count; i++)
         {
             if (i < choices.Length)
-                cards[i].SetSkillData(choices[i], skillHandler.HasSkill(choices[i].GetSkillData().SkillType));
+                cards[i].SetSkillData(choices[i], skillHandler.HasSkill(choices[i].GetSkillData<SkillBaseSO>().SkillType));
             else
                 cards[i].SetSkillData(null, false);
         }
@@ -145,7 +145,7 @@ public class SkillSelectPanel : PanelUIBehaviour
             if (i < owneds.Length)
             {
                 hasSkillIcons[i].style.display = DisplayStyle.Flex;
-                hasSkillIcons[i].Q<Image>().sprite = owneds[i].GetSkillData().icon;
+                hasSkillIcons[i].Q<Image>().sprite = owneds[i].GetSkillData<SkillBaseSO>().icon;
             }
             else hasSkillIcons[i].style.display = DisplayStyle.None;
         }

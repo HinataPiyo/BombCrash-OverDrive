@@ -77,7 +77,7 @@ public class HasSkillIconHandler : PanelUIBehaviour
                 continue;
             }
             
-            icons[i].Q<Image>().sprite = displayedSkills[i].GetSkillData().icon;
+            icons[i].Q<Image>().sprite = displayedSkills[i].GetSkillData<SkillBaseSO>().icon;
             icons[i].Q<Label>().text = "Lv " + (displayedSkills[i].Level + 1);
             icons[i].style.display = DisplayStyle.Flex;
         }

@@ -1,15 +1,18 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace Skill.CountSniper
+namespace Skill.CountSnipe
 {
     public class Logic : LogicBase
     {
-        [SerializeField] Effect effectPrefab;
-        [SerializeField] Data data;
+        Data data;
 
-        public override SkillBaseSO GetSkillData() => data;
-        void Start() => data.SetUp();  // データの初期化
+        void Start()
+        {
+            // データの初期化
+            data = GetSkillData<Data>();
+            data.SetUp();
+        }
 
         /// <summary>
         /// クールダウンの更新処理
@@ -28,10 +31,10 @@ namespace Skill.CountSniper
             {
                 // ここでtargetに対してダメージを与える処理を実装する
                 // ダメージ量は、targetのカウントが低いほど増加するようにdataから計算して取得する
-                if(target != null)
+                if (target != null)
                 {
                     float damage = CalculateDamage(target);
-                    Effect effect = Instantiate(effectPrefab, target.transform.position, Quaternion.identity);
+                    Effect effect = Instantiate(data.GetEffect<Effect>(), target.transform.position, Quaternion.identity);
                     effect.Inicialize(data, target.transform, damage);     // データとダメージを渡して初期化
                 }
                 count++;
@@ -56,7 +59,7 @@ namespace Skill.CountSniper
 
         public override void LevelUp()
         {
-            if(Level >= SkillBaseSO.MaxLevel) return;   // 既に最大レベルの場合はこれ以上レベルアップできないようにする
+            if (Level >= SkillBaseSO.MaxLevel) return;   // 既に最大レベルの場合はこれ以上レベルアップできないようにする
             Level++;
             data.SetUp(Level);  // レベルアップに伴うデータの成長を反映させるため、再度SetUp()を呼び出す
         }

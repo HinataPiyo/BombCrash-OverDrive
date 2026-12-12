@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 5562493167887757245}
   - component: {fileID: -2586879787288757710}
   m_Layer: 0
-  m_Name: DeadlineSniper_Effect
+  m_Name: CountSnipe_Effect
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

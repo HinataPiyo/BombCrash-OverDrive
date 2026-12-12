@@ -15,13 +15,14 @@ MonoBehaviour:
   skillName: "\u30B0\u30E9\u30D3\u30C6\u30A3\u30CE\u30F4\u30A1"
   icon: {fileID: 21300000, guid: cd6e196e9613efc48b03b2055e334ffa, type: 3}
   cooldown: 5
+  effect: {fileID: 2129527268777159655, guid: 877fa39ddc0c5444a806663d5a91698e, type: 3}
   explosion:
     <DetonateCount>k__BackingField: 3
     <Prefab>k__BackingField: {fileID: 3690568874182487512, guid: 9a41040882d6eca41aab63f3d9b4669b, type: 3}
     <Radius>k__BackingField: 0.3
-    <Strength>k__BackingField: 2
     <ExplosionDelay>k__BackingField: 0.5
     <RadiusGrowthRate>k__BackingField: 0.5
+    <UseBombStrengthPercent>k__BackingField: 0.5
     <StrengthGrowthRate>k__BackingField: 0.5
   circleTarget:
     <TargetLayer>k__BackingField:

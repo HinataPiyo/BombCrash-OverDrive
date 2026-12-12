@@ -20,10 +20,12 @@ namespace Skill
     /// </summary>
     public abstract class LogicBase : MonoBehaviour
     {
+        [SerializeField] SkillBaseSO Data;
         float elapsedTime = 0f;
         public int Level { get; protected set; } = 0;
+        public T GetSkillData<T>() where T : SkillBaseSO => Data as T;
 
-        public abstract SkillBaseSO GetSkillData();
+        
         // 派生クラスで実装しCooldown()を呼び出し、HnadlerでUpdateCooldown()を呼び出す形にする
         public abstract void UpdateCooldown();
         protected float GetBaseStrength() => GameManager.Instance.RunCalculator.GetStrength();
@@ -46,5 +48,4 @@ namespace Skill
         public abstract void FireSkill();       // スキル発動の処理
         public abstract void LevelUp();         // スキルレベルアップの処理
     }
-
 }
