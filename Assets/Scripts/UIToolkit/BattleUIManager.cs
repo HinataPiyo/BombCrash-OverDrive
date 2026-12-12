@@ -1,44 +1,49 @@
 using UnityEngine;
 using UnityEngine.UIElements;
 
-public class BattleUIManager : MonoBehaviour
+public class BattleUIManager : PanelUIBehaviour
 {
     public static BattleUIManager I { get; private set; }
 
     Label timer;
     Label score;
+    float elapsedTime;
+    int scoreAmount;
 
     void Awake()
     {
         if(I == null) I = this;
     }
 
-    void OnEnable()
+    void OnDestroy()
     {
-        GetComponent<PanelRenderer>().RegisterUIReloadCallback(OnUIReload);
+        if (I == this) I = null;
     }
 
-    void OnDisable()
+    protected override void ClearUI()
     {
-        GetComponent<PanelRenderer>().UnregisterUIReloadCallback(OnUIReload);
+        timer = null;
+        score = null;
     }
 
-    void OnUIReload(PanelRenderer panel, VisualElement root, int version)
+    protected override void OnUIReload(PanelRenderer panel, VisualElement root, int version)
     {
         timer = root.Q<Label>("elapsed-time-text");
         score = root.Q<Label>("score-text");
 
-        TimerUI(0f);
-        ScoreUI(0);
+        TimerUI(elapsedTime);
+        ScoreUI(scoreAmount);
     }
 
     public void TimerUI(float elapsedTime)
     {
+        this.elapsedTime = elapsedTime;
         if(timer == null) return;
         timer.text = $"タイム: {elapsedTime:F1}s";
     }
     public void ScoreUI(int scoreAmount)
     {
+        this.scoreAmount = scoreAmount;
         if(score == null) return;
         score.text = $"スコア: {scoreAmount}";
     }

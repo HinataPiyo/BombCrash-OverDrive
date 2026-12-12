@@ -20,6 +20,8 @@ namespace Skill
     {
         [SerializeField] protected Animator base_Anim;
         [SerializeField] protected Transform base_Sprite;
+
+        protected float GetBaseStrength() => GameManager.Instance.RunCalculator.GetStrength();
         protected virtual void Activate() { }
         protected virtual void Deactivate() { }
     }

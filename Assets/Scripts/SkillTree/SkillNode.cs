@@ -19,10 +19,12 @@ public abstract class SkillNode : MonoBehaviour
 
     public State CurrentState { get; private set; }
     public SkillNode Prerequisite => prerequisiteNode;       // 前提ノード
+    public event System.Action<SkillNode> OnClick;
     public int GetCost() => cost;
 
     void Awake()
     {
+        button.onClick.AddListener(OnButtonClick);
         ChangeState(State.Locked);
 
         bool isUnlock = InUnlock();
@@ -46,13 +48,15 @@ public abstract class SkillNode : MonoBehaviour
     /// <summary>
     /// ボタンに処理を登録
     /// </summary>
-    public void RegisterButtonClick(System.Action<SkillNode> action)
+    void OnDestroy()
     {
-        button.onClick.AddListener(() =>
-        {
-            AudioManager.Instance.ButtonClick();
-            action(this);
-        });
+        if (button != null) button.onClick.RemoveListener(OnButtonClick);
+    }
+
+    void OnButtonClick()
+    {
+        AudioManager.Instance.ButtonClick();
+        OnClick?.Invoke(this);
     }
 
     public abstract string NodeDescription();

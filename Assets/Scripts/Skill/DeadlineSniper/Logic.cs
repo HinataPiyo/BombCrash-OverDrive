@@ -49,7 +49,7 @@ namespace Skill.DeadlineSniper
         /// <returns></returns>
         float CalculateDamage(EnemyController target)
         {
-            float baseDamage = data.Explosion.ModifiedStrength();   // 基本ダメージを取得
+            float baseDamage = data.Explosion.ModifiedStrength(GetBaseStrength());   // 基本ダメージを取得
             float damageMultiplier = 1f / (target.Durability + 1);   // カウントが低いほどダメージが増加するように逆数を計算（+1はカウントが0の敵を考慮して）
             return baseDamage * damageMultiplier;       // 最終的なダメージを計算して返す
         }

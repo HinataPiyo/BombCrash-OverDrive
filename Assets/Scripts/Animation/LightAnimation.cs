@@ -4,13 +4,32 @@ public class LightAnimation : MonoBehaviour
 {
     [SerializeField] Animator anim;
     bool isAnimating;
+    EnemySpawnController spawnController;
+    bool started;
+
+    void OnEnable()
+    {
+        if (started) Subscribe();
+    }
 
     void Start()
     {
-        EnemySpawnController.Instance.OnDamage += (pos, dmg) => OnDamage();
+        started = true;
+        Subscribe();
     }
 
-    void OnDamage()
+    void Subscribe()
+    {
+        spawnController = EnemySpawnController.Instance;
+        spawnController.OnDamage += OnDamage;
+    }
+
+    void OnDisable()
+    {
+        if (spawnController != null) spawnController.OnDamage -= OnDamage;
+    }
+
+    void OnDamage(Vector2 position, float damage)
     {
         if(!isAnimating)
         {

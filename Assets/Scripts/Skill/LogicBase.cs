@@ -26,6 +26,7 @@ namespace Skill
         public abstract SkillBaseSO GetSkillData();
         // 派生クラスで実装しCooldown()を呼び出し、HnadlerでUpdateCooldown()を呼び出す形にする
         public abstract void UpdateCooldown();
+        protected float GetBaseStrength() => GameManager.Instance.RunCalculator.GetStrength();
 
         /// <summary>
         /// スキルのクールダウン処理

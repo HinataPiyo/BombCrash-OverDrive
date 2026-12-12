@@ -1,25 +1,25 @@
 using UnityEngine;
 using UnityEngine.UIElements;
 
-public class BombCooltimeBar : MonoBehaviour
+public class BombCooltimeBar : PanelUIBehaviour
 {
     ProgressBar bar;
-    void OnEnable()
-    {
-        GetComponent<PanelRenderer>().RegisterUIReloadCallback(OnUIReload);
-    }
-    void OnUIReload(PanelRenderer panel, VisualElement root, int version)
+    float value = 1f;
+    float maximum = 1f;
+    protected override void OnUIReload(PanelRenderer panel, VisualElement root, int version)
     {
         bar = root.Q<ProgressBar>("cooltime-bar");
-        SetValue(1f, 1f);       // 最初は投擲できる状態なので満タン
+        SetValue(value, maximum);
     }
-    void OnDisable()
+    protected override void ClearUI()
     {
-        GetComponent<PanelRenderer>().UnregisterUIReloadCallback(OnUIReload);
+        bar = null;
     }
 
     public void SetValue(float v, float max)
     {
+        value = v;
+        maximum = max;
         if(bar == null) return;
         bar.highValue = max;
         bar.value = v;

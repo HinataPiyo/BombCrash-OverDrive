@@ -16,6 +16,7 @@ public class ExpManager : MonoBehaviour, IResultable
 
     public int CurrentExpAmount { get; private set; } = 0;
     UpgradeRunCalculator upgrader;
+    ResultManager resultManager;
 
     public event System.Action OnExpGain;
 
@@ -53,8 +54,15 @@ public class ExpManager : MonoBehaviour, IResultable
 
     void Start()
     {
-        ResultManager.Instance.OnTotalingResultData += OnResult;
+        resultManager = ResultManager.Instance;
+        resultManager.OnTotalingResultData += OnResult;
         upgrader = GameManager.Instance.RunCalculator;
+    }
+
+    void OnDestroy()
+    {
+        if (resultManager != null) resultManager.OnTotalingResultData -= OnResult;
+        if (I == this) I = null;
     }
 
     void Update()

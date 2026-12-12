@@ -14,6 +14,12 @@ public class UpgradeBombUIController : MonoBehaviour
         }
     }
 
+    void OnDestroy()
+    {
+        foreach (var element in elements)
+            if (element != null) element.onUpgrade -= ButtonOnClick;
+    }
+
     bool HasEnoughScrap(int cost)
     {
         int scrap = ScrapResource.Get();

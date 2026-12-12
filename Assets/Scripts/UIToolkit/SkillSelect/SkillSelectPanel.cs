@@ -1,38 +1,76 @@
+using System;
 using System.Collections.Generic;
 using Skill;
 using UnityEngine;
 using UnityEngine.UIElements;
-using System.Linq;
 
-public class SkillSelectPanel : MonoBehaviour
+public class SkillSelectPanel : PanelUIBehaviour
 {
     [SerializeField] SkillHandler skillHandler;
     VisualElement root;
     List<SkillSelectCard> cards = new List<SkillSelectCard>();
     List<VisualElement> hasSkillIcons = new List<VisualElement>();
+    readonly Dictionary<Button, Action> cardCallbacks = new Dictionary<Button, Action>();
+    UpgradeRunCalculator calculator;
+    bool started;
+    bool initializedUI;
+    bool isShowing;
+    LogicBase[] choices;
 
     public static readonly int MaxSkillCards = 3;
 
-    void OnEnable()
+    protected override void OnEnable()
     {
-        GetComponent<PanelRenderer>().RegisterUIReloadCallback(OnUIReload);
+        base.OnEnable();
+        if (started) Subscribe();
     }
 
-    void OnDisable()
+    protected override void OnDisable()
     {
-        GetComponent<PanelRenderer>().UnregisterUIReloadCallback(OnUIReload);
+        base.OnDisable();
+        if (calculator != null) calculator.OnLevelUp -= Show;
     }
 
-    void OnUIReload(PanelRenderer panel, VisualElement root, int version)
+    protected override void ClearUI()
     {
-        this.root = root.Q("root");
+        foreach (var callback in cardCallbacks)
+            callback.Key.clicked -= callback.Value;
+        cardCallbacks.Clear();
+        root = null;
+        cards.Clear();
+        hasSkillIcons.Clear();
+    }
+
+    protected override void OnUIReload(PanelRenderer panel, VisualElement root, int version)
+    {
+        this.root = root.Q("level-up-panel");
         Reset();
-        Hide();
+        if (!initializedUI)
+        {
+            initializedUI = true;
+            Hide();
+        }
+        else if (isShowing)
+        {
+            this.root.style.display = DisplayStyle.Flex;
+            UpdateCards();
+        }
+        else
+        {
+            this.root.style.display = DisplayStyle.None;
+        }
     }
 
     void Start()
     {
-        GameManager.Instance.RunCalculator.OnLevelUp += Show;     // レベルアップ時に表示
+        started = true;
+        Subscribe();
+    }
+
+    void Subscribe()
+    {
+        calculator = GameManager.Instance.RunCalculator;
+        calculator.OnLevelUp += Show;
     }
 
     void Reset()
@@ -48,13 +86,15 @@ public class SkillSelectPanel : MonoBehaviour
         {
             SkillSelectCard card = new SkillSelectCard();
 
-            button.clicked += () =>
+            Action callback = () =>
             {
                 Hide();
                 AudioManager.Instance.ButtonClick();
                 SkillType type = card.Logic.GetSkillData().SkillType;
                 skillHandler.AcquireSkill(type);
             };
+            button.clicked += callback;
+            cardCallbacks.Add(button, callback);
 
             card.OnUIReload(button);
             cards.Add(card);
@@ -68,20 +108,31 @@ public class SkillSelectPanel : MonoBehaviour
 
     void Show()
     {
-        LogicBase[] logic = skillHandler.GetRandomSkills();
-        if (logic.Length == 0)
+        if (root == null)
+        {
+            Debug.LogError("スキル選択画面が初期化されていません。", this);
+            return;
+        }
+
+        choices = skillHandler.GetRandomSkills();
+        if (choices.Length == 0)
         {
             Debug.LogWarning("選択可能なスキルがないため、スキル選択画面を表示しません。");
             return;
         }
 
         GameManager.Instance.ChangeState(GameState.Paused);
+        isShowing = true;
         root.style.display = DisplayStyle.Flex;
+        UpdateCards();
+    }
 
+    void UpdateCards()
+    {
         for (int i = 0; i < cards.Count; i++)
         {
-            if (i < logic.Length)
-                cards[i].SetSkillData(logic[i], skillHandler.HasSkill(logic[i].GetSkillData().SkillType));
+            if (i < choices.Length)
+                cards[i].SetSkillData(choices[i], skillHandler.HasSkill(choices[i].GetSkillData().SkillType));
             else
                 cards[i].SetSkillData(null, false);
         }
@@ -102,6 +153,8 @@ public class SkillSelectPanel : MonoBehaviour
 
     public void Hide()
     {
+        isShowing = false;
+        choices = null;
         root.style.display = DisplayStyle.None;
         GameManager.Instance.ChangeState(GameState.Playing);
     }

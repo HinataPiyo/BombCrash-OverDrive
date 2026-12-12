@@ -1,22 +1,34 @@
 using UnityEngine;
 using UnityEngine.UIElements;
 
-public class LevelBar : MonoBehaviour
+public class LevelBar : PanelUIBehaviour
 {
     ProgressBar bar;
     Label level;
+    UpgradeRunCalculator calculator;
+    ExpManager expManager;
+    bool started;
 
-    void OnEnable()
+    protected override void OnEnable()
     {
-        GetComponent<PanelRenderer>().RegisterUIReloadCallback(OnUIReload);
+        if (started) Subscribe();
+        base.OnEnable();
     }
 
-    void OnDisable()
+    protected override void OnDisable()
     {
-        GetComponent<PanelRenderer>().UnregisterUIReloadCallback(OnUIReload);
+        base.OnDisable();
+        if (calculator != null) calculator.OnLevelUp -= SetLevel;
+        if (expManager != null) expManager.OnExpGain -= SetLevel;
     }
 
-    void OnUIReload(PanelRenderer panel, VisualElement root, int version)
+    protected override void ClearUI()
+    {
+        bar = null;
+        level = null;
+    }
+
+    protected override void OnUIReload(PanelRenderer panel, VisualElement root, int version)
     {
         root.style.display = DisplayStyle.Flex;
         bar = root.Q<ProgressBar>("level-bar");
@@ -25,20 +37,29 @@ public class LevelBar : MonoBehaviour
         bar.highValue = 1;
         bar.value = 0;
         level.text = "Lv1";
+        if (started) SetLevel();
     }
 
     void Start()
     {
-        GameManager.Instance.RunCalculator.OnLevelUp += SetLevel;
-        ExpManager.I.OnExpGain += SetLevel;
+        started = true;
+        Subscribe();
+        SetLevel();
+    }
+
+    void Subscribe()
+    {
+        calculator = GameManager.Instance.RunCalculator;
+        expManager = ExpManager.I;
+        calculator.OnLevelUp += SetLevel;
+        expManager.OnExpGain += SetLevel;
     }
 
     void SetLevel()
     {
         if(bar == null || level == null) return;
-        UpgradeRunCalculator calc = GameManager.Instance.RunCalculator;
-        bar.highValue = ExpManager.GetRequiredExp(calc.CurrentLevel);
-        bar.value = ExpManager.I.CurrentExpAmount;
-        level.text = "Lv" + (calc.CurrentLevel + 1);
+        bar.highValue = ExpManager.GetRequiredExp(calculator.CurrentLevel);
+        bar.value = expManager.CurrentExpAmount;
+        level.text = "Lv" + (calculator.CurrentLevel + 1);
     }
 }

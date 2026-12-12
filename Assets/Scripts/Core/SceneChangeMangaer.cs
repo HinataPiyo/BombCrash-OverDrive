@@ -40,6 +40,7 @@ public class SceneChangeManager : SceneSingleton<SceneChangeManager>
             if(name == SceneName.Game)
             {
                 AudioManager.Instance.StopBgm();
+                AudioManager.Instance.StopSe();
                 AudioManager.Instance.BattleBgm();
                 battleBgmStarted = true;
             }
@@ -53,10 +54,12 @@ public class SceneChangeManager : SceneSingleton<SceneChangeManager>
         {
             case SceneName.Home:
                 GameManager.Instance.ChangeState(GameState.None);
+                AudioManager.Instance.StopSe();
                 AudioManager.Instance.HomeBgm();
                 break;
             case SceneName.Game:
                 GameManager.Instance.ChangeState(GameState.Playing);
+                AudioManager.Instance.StopSe();
                 if(!battleBgmStarted) AudioManager.Instance.BattleBgm();
                 break;
             case SceneName.Upgrade:

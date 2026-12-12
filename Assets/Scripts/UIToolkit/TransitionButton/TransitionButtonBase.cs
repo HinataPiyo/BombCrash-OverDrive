@@ -13,7 +13,14 @@ public abstract class TransitionButtonBase : MonoBehaviour
         Initialize();
     }
 
+    void OnDestroy()
+    {
+        if (btn != null) btn.onClick.RemoveListener(ButtonOnClick);
+        Cleanup();
+    }
+
     protected virtual void Initialize() { }
+    protected virtual void Cleanup() { }
 
     protected abstract void ButtonOnClick();
 }

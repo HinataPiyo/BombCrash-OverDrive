@@ -13,6 +13,7 @@ namespace Skill
         static readonly Dictionary<SkillType, LogicBase> OwnedSkills = new(); // プレイヤーが習得しているスキルのタイプとLogicのマップ
 
         static readonly int MaxSkills = 3;
+        ResultManager resultManager;
 
 
         public LogicBase[] GetOwnedSkillArray() => OwnedSkills.Values.ToArray();
@@ -30,7 +31,13 @@ namespace Skill
             // AcquireSkill(SkillType.ChainVoltex);
             // AcquireSkill(SkillType.DeadlineSniper);
 
-            ResultManager.Instance.OnTotalingResultData += OnResult;
+            resultManager = ResultManager.Instance;
+            resultManager.OnTotalingResultData += OnResult;
+        }
+
+        void OnDestroy()
+        {
+            if (resultManager != null) resultManager.OnTotalingResultData -= OnResult;
         }
 
         /// <summary>

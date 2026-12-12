@@ -5,7 +5,7 @@ public class ScrapUI : MonoBehaviour
 {
     [SerializeField] TextMeshProUGUI text;
 
-    void Start()
+    void OnEnable()
     {
         ScrapResource.OnChange += UpdateScrapView;
         UpdateScrapView();

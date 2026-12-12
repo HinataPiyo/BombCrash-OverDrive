@@ -107,7 +107,7 @@ namespace Skill.GravityNova
         public void CreateSubEffect()
         {
             SubEffect subEffect = Instantiate(subEffectPrefab);
-            subEffect.Initialize(m_data, CenterPosition);
+            subEffect.Initialize(m_data, CenterPosition, GetBaseStrength());
         }
 
         void OnDrawGizmos()

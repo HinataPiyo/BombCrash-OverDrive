@@ -6,53 +6,79 @@ using UnityEngine.UIElements;
 /// <summary>
 /// 常時表示されているスキルアイコン
 /// </summary>
-public class HasSkillIconHandler : MonoBehaviour
+public class HasSkillIconHandler : PanelUIBehaviour
 {
     VisualElement container;
     List<VisualElement> icons = new List<VisualElement>();
+    readonly List<LogicBase> displayedSkills = new List<LogicBase>();
 
     Image bombCharacteristicIcon;
     Label bombLabel;
+    UpgradeRunCalculator calculator;
+    bool started;
 
-    void OnEnable()
+    protected override void OnEnable()
     {
-        GetComponent<PanelRenderer>().RegisterUIReloadCallback(OnUIReload);
+        base.OnEnable();
+        if (started) Subscribe();
     }
 
-    void OnDestroy()
+    protected override void OnDisable()
     {
-        GetComponent<PanelRenderer>().UnregisterUIReloadCallback(OnUIReload);
+        base.OnDisable();
+        if (calculator != null) calculator.OnLevelUp -= UpdateBombCharacteristicIcon;
     }
 
-    void OnUIReload(PanelRenderer panel, VisualElement root, int version)
+    protected override void ClearUI()
+    {
+        container = null;
+        icons.Clear();
+        bombCharacteristicIcon = null;
+        bombLabel = null;
+    }
+
+    protected override void OnUIReload(PanelRenderer panel, VisualElement root, int version)
     {
         container = root.Q("has-skills");
         icons = container.Query<VisualElement>("root").ToList();
         bombCharacteristicIcon = root.Q<VisualElement>("bomb-characteristic").Q<Image>();
         bombLabel = root.Q<VisualElement>("bomb-characteristic").Q<Label>();
 
-        UpdateSkillIcons(new List<LogicBase>());
+        UpdateSkillIcons(displayedSkills);
         UpdateBombCharacteristicIcon();
     }
 
     void Start()
     {
-        GameManager.Instance.RunCalculator.OnLevelUp += UpdateBombCharacteristicIcon;
+        started = true;
+        Subscribe();
+    }
+
+    void Subscribe()
+    {
+        calculator = GameManager.Instance.RunCalculator;
+        calculator.OnLevelUp += UpdateBombCharacteristicIcon;
     }
 
     // 更新スキルアイコン
     public void UpdateSkillIcons(List<LogicBase> skills)
     {
+        if (!ReferenceEquals(skills, displayedSkills))
+        {
+            displayedSkills.Clear();
+            displayedSkills.AddRange(skills);
+        }
+
         for(int i = 0; i < icons.Count; i++)
         {
-            if(i >= skills.Count) 
+            if(i >= displayedSkills.Count)
             {
                 icons[i].style.display = DisplayStyle.None;
                 continue;
             }
             
-            icons[i].Q<Image>().sprite = skills[i].GetSkillData().icon;
-            icons[i].Q<Label>().text = "Lv " + (skills[i].Level + 1);
+            icons[i].Q<Image>().sprite = displayedSkills[i].GetSkillData().icon;
+            icons[i].Q<Label>().text = "Lv " + (displayedSkills[i].Level + 1);
             icons[i].style.display = DisplayStyle.Flex;
         }
     }
@@ -60,6 +86,7 @@ public class HasSkillIconHandler : MonoBehaviour
     // 更新爆弾特性アイコン
     void UpdateBombCharacteristicIcon()
     {
+        if (bombCharacteristicIcon == null || bombLabel == null) return;
         UpgradeRunCalculator calc = GameManager.Instance.RunCalculator;
         if(calc.Bomb.CharacteristicSO == null)
         {

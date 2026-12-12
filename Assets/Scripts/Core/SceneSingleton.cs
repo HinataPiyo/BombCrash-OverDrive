@@ -12,6 +12,7 @@ public abstract class SceneSingleton<T> : MonoBehaviour where T : SceneSingleton
 {
     public static T Instance { get; private set; }
     [SerializeField] bool dontDestroy = false;
+    bool initialized;
 
     void Awake()
     {
@@ -34,15 +35,14 @@ public abstract class SceneSingleton<T> : MonoBehaviour where T : SceneSingleton
 
         if (dontDestroy) DontDestroyOnLoad(gameObject);
         Instance = (T)this;
+        initialized = true;
         OnSingletonAwake();
     }
 
     void OnDestroy()
     {
-        if (Instance != this) return;
-
-        OnSingletonDestroy();
-        Instance = null;
+        if (initialized) OnSingletonDestroy();
+        if (Instance == this) Instance = null;
     }
 
     protected virtual void OnSingletonAwake() { }

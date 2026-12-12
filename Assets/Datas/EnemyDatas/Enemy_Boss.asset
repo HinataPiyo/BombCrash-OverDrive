@@ -19,4 +19,4 @@ MonoBehaviour:
   duration: 30
   moveSpeedMin: 1
   moveSpeedMax: 3
-  durability: 30
+  durability: 45

@@ -24,6 +24,7 @@ public class EnemySpawnController : SceneSingleton<EnemySpawnController>, IResul
     int addedEnemyCount = 0;
 
     bool isBossSpawned = false;
+    ResultManager resultManager;
     int bossSpawnedCount = 0;
     public void BossKilled()
     {
@@ -72,6 +73,7 @@ public class EnemySpawnController : SceneSingleton<EnemySpawnController>, IResul
     }
 
     List<EnemyController> spawnedEnemies = new List<EnemyController>();
+    EnemyController timedOutEnemy;
 
     public event System.Action<Vector2, float> OnDamage;
     public event System.Action OnDie;
@@ -98,7 +100,8 @@ public class EnemySpawnController : SceneSingleton<EnemySpawnController>, IResul
         //     SpawnEnemy();
         // }
 
-        ResultManager.Instance.OnTotalingResultData += OnResult;
+        resultManager = ResultManager.Instance;
+        resultManager.OnTotalingResultData += OnResult;
         OnDamage += SetDamageUI;
 
 
@@ -152,6 +155,7 @@ public class EnemySpawnController : SceneSingleton<EnemySpawnController>, IResul
             if (enemy.IsTimeUp)
             {
                 // 時間切れの敵をリストから削除する
+                timedOutEnemy = enemy;
                 spawnedEnemies.RemoveAt(i);
             }
         }
@@ -178,11 +182,32 @@ public class EnemySpawnController : SceneSingleton<EnemySpawnController>, IResul
         EnemyController ctrl = obj.GetComponent<EnemyController>();
         DamageHandler dh = ctrl.GetComponent<DamageHandler>();
         ctrl.Initialize(data, spawnedEnemies.Count); // ソートオーダーは生成順にする
-        dh.m_onDamage += OnDamage;
-        dh.m_dieAction += OnDie;
+        dh.m_onDamage += NotifyDamage;
+        dh.m_dieAction += NotifyDie;
         dh.OnShieldBreak += SetShieldBreakUI;
         spawnedEnemies.Add(ctrl);
         return ctrl;
+    }
+
+    void NotifyDamage(Vector2 position, float damage) => OnDamage?.Invoke(position, damage);
+    void NotifyDie() => OnDie?.Invoke();
+
+    protected override void OnSingletonDestroy()
+    {
+        if (resultManager != null) resultManager.OnTotalingResultData -= OnResult;
+        foreach (EnemyController enemy in spawnedEnemies)
+            DetachEnemy(enemy);
+        DetachEnemy(timedOutEnemy);
+    }
+
+    void DetachEnemy(EnemyController enemy)
+    {
+        if (enemy == null) return;
+        DamageHandler damageHandler = enemy.GetComponent<DamageHandler>();
+        if (damageHandler == null) return;
+        damageHandler.m_onDamage -= NotifyDamage;
+        damageHandler.m_dieAction -= NotifyDie;
+        damageHandler.OnShieldBreak -= SetShieldBreakUI;
     }
 
     #region Boss
@@ -251,6 +276,7 @@ public class EnemySpawnController : SceneSingleton<EnemySpawnController>, IResul
     public void TargetDestroyed(EnemyController enemy)
     {
         spawnedEnemies.Remove(enemy);
+        if (timedOutEnemy == enemy) timedOutEnemy = null;
         Destroy(enemy.gameObject);
     }
 

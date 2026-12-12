@@ -1,4 +1,5 @@
 using UnityEngine;
+
 namespace Skill.GravityNova
 {
     /// <summary>
@@ -11,11 +12,13 @@ namespace Skill.GravityNova
         public Vector2 CenterPosition { get; private set;}
         float elapsedTime = 0;
         int detonateCount = 0;
+        float baseStrength;
 
-        public void Initialize(Data data, Vector2 center)
+        public void Initialize(Data data, Vector2 center, float baseStrength)
         {
             m_data = data;
             CenterPosition = center;
+            this.baseStrength = baseStrength;
         }
 
         void Update()
@@ -39,7 +42,7 @@ namespace Skill.GravityNova
         {
             detonateCount++;
             Bomb.ExplosionEffect explosion = Instantiate(m_data.Explosion.Prefab, CenterPosition, Quaternion.identity);
-            explosion.Initialize(m_data.Explosion.ModifiedRadius(), m_data.Explosion.ModifiedStrength());
+            explosion.Initialize(m_data.Explosion.ModifiedRadius(), m_data.Explosion.ModifiedStrength(baseStrength));
             CameraShake.I.Shake(0.1f, 0.5f);
         }
     }

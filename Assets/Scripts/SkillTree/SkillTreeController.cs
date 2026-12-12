@@ -30,13 +30,13 @@ public class SkillTreeController : MonoBehaviour
     void Awake()
     {
         nodes.AddRange(GetComponentsInChildren<SkillNode>());
-        uiHandler.OnRelease += n => UpdatePrerequisites();
+        uiHandler.OnRelease += OnRelease;
 
         // 前提ノードとの間に線を引く
         foreach(var node in nodes)
         {
             // ノードを押したときにUI更新
-            node.RegisterButtonClick(n => uiHandler.SetNode(n));
+            node.OnClick += OnNodeClick;
             if(node.Prerequisite == null) continue;
 
             Vector3 nodePosition = lineParent.InverseTransformPoint(node.transform.position);
@@ -52,6 +52,16 @@ public class SkillTreeController : MonoBehaviour
         // 初期ズーム
         nodeParent.localScale = minZoom * Vector3.one;
     }
+
+    void OnDestroy()
+    {
+        if (uiHandler != null) uiHandler.OnRelease -= OnRelease;
+        foreach (var node in nodes)
+            if (node != null) node.OnClick -= OnNodeClick;
+    }
+
+    void OnNodeClick(SkillNode node) => uiHandler.SetNode(node);
+    void OnRelease(SkillNode node) => UpdatePrerequisites();
 
     /// <summary>
     /// 前提ノードの状態を更新

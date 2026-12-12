@@ -1,8 +1,9 @@
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-public class ScoreCalculator : MonoBehaviour, IResultable
+public class ScoreCalculator : PanelUIBehaviour, IResultable
 {
     public static ScoreCalculator I { get; private set; }
     [SerializeField] VisualTreeAsset scorePopup;
@@ -14,6 +15,9 @@ public class ScoreCalculator : MonoBehaviour, IResultable
     static readonly WaitForSeconds ShortWait = new WaitForSeconds(0.3f);
 
     VisualElement scoreContainer;
+    readonly Dictionary<VisualElement, Label> popups = new Dictionary<VisualElement, Label>();
+    ResultManager resultManager;
+    protected override PanelRenderer Panel => panel;
 
     void Awake()
     {
@@ -21,20 +25,29 @@ public class ScoreCalculator : MonoBehaviour, IResultable
     }
     void Start()
     {
-        ResultManager.Instance.OnTotalingResultData += OnResult;
+        resultManager = ResultManager.Instance;
+        resultManager.OnTotalingResultData += OnResult;
     }
 
-    void OnEnable()
+    void OnDestroy()
     {
-        panel.RegisterUIReloadCallback(OnUIReload);
+        if (resultManager != null) resultManager.OnTotalingResultData -= OnResult;
+        if (I == this) I = null;
     }
 
-    void OnDisable()
+    protected override void ClearUI()
     {
-        panel.UnregisterUIReloadCallback(OnUIReload);
+        StopAllCoroutines();
+        foreach (var popup in popups)
+        {
+            popup.Value.UnregisterCallback<GeometryChangedEvent>(OnPopupGeometryChanged);
+            if (popup.Key.panel != null) popup.Key.RemoveFromHierarchy();
+        }
+        popups.Clear();
+        scoreContainer = null;
     }
 
-    void OnUIReload(PanelRenderer _panel, VisualElement root, int version)
+    protected override void OnUIReload(PanelRenderer _panel, VisualElement root, int version)
     {
         scoreContainer = root.Q("score-container");
     }
@@ -49,17 +62,23 @@ public class ScoreCalculator : MonoBehaviour, IResultable
     {
         int scoreToAdd = ScoreByDuration(defaultDuration, brakeDuration);
 
-        // UI ---
-        VisualElement popup = scorePopup.CloneTree();
-        Label label = popup.Q<Label>();
-        label.text = "+" + scoreToAdd.ToString();
-        label.style.color = GetColorByScore(scoreToAdd);
-        scoreContainer.Add(popup);
+        if (isActiveAndEnabled && scoreContainer != null)
+        {
+            VisualElement popup = scorePopup.CloneTree();
+            Label label = popup.Q<Label>();
+            label.text = "+" + scoreToAdd.ToString();
+            label.style.color = GetColorByScore(scoreToAdd);
+            scoreContainer.Add(popup);
 
-        // レイアウト確定後にidleを付けないとトランジションが開始されない
-        label.RegisterCallback<GeometryChangedEvent>(OnPopupGeometryChanged);
-        StartCoroutine(RemovePopup(popup, label));
-        // ---
+            // レイアウト確定後にidleを付けないとトランジションが開始されない
+            label.RegisterCallback<GeometryChangedEvent>(OnPopupGeometryChanged);
+            popups.Add(popup, label);
+            StartCoroutine(RemovePopup(popup, label));
+        }
+        else if (isActiveAndEnabled)
+        {
+            Debug.LogWarning("スコア表示が初期化されていません。", this);
+        }
 
         Score += scoreToAdd;
         BattleUIManager.I.ScoreUI(Score);
@@ -77,9 +96,17 @@ public class ScoreCalculator : MonoBehaviour, IResultable
     IEnumerator RemovePopup(VisualElement popup, Label label)
     {
         yield return PopupDuration;
+        if (label.panel == null)
+        {
+            label.UnregisterCallback<GeometryChangedEvent>(OnPopupGeometryChanged);
+            popups.Remove(popup);
+            yield break;
+        }
         label.RemoveFromClassList("idle");
         yield return ShortWait;
-        scoreContainer.Remove(popup);
+        if (popup.panel != null) popup.RemoveFromHierarchy();
+        label.UnregisterCallback<GeometryChangedEvent>(OnPopupGeometryChanged);
+        popups.Remove(popup);
     }
     
     public void OnResult()

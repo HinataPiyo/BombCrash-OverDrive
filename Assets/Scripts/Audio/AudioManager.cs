@@ -143,6 +143,12 @@ public class AudioManager : SceneSingleton<AudioManager>
         battleBgmPosition = null;
     }
 
+    public void StopSe()
+    {
+        seAudioSource.Stop();
+        countUpAudioSource.Stop();
+    }
+
     /// <summary>
     /// リザルト画面のカウントアップ音再生切替
     /// </summary>

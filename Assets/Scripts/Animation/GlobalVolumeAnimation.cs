@@ -29,6 +29,12 @@ public class GlobalVolumeAnimation : MonoBehaviour
     ChromaticAberration ca;
     ScreenSpaceLensFlare ssr;
     SplitToning splitToning;
+    bool started;
+
+    void OnEnable()
+    {
+        if (started) Subscribe();
+    }
 
     void Start()
     {
@@ -40,9 +46,23 @@ public class GlobalVolumeAnimation : MonoBehaviour
         damageResetWait = new WaitForSeconds(damageResetTime);
         ssr.intensity.value = 0;
 
+        started = true;
+        Subscribe();
+    }
+
+    void Subscribe()
+    {
         spawnCtrl.OnDie += OnDamage;
         spawnCtrl.OnBossSpawn += OnBossSpawn;
         spawnCtrl.OnBossDie += OnBossDie;
+    }
+
+    void OnDisable()
+    {
+        if (spawnCtrl == null) return;
+        spawnCtrl.OnDie -= OnDamage;
+        spawnCtrl.OnBossSpawn -= OnBossSpawn;
+        spawnCtrl.OnBossDie -= OnBossDie;
     }
 
     void OnDamage()
