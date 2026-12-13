@@ -59,7 +59,6 @@ public class DamageHandler : MonoBehaviour, IAssinShield, IExposeEffect
             return;
         }
 
-        Debug.Log($"<color=red>Damage: {damage} / Expose: {percent_exposedEffect} / ApplyExpose: {damage * (1 + percent_exposedEffect)} </color>");
         currentDurability = Enemy.GetApplyDamage(maxDurability, currentDurability, damage, percent_exposedEffect);
 
         // 最近ダメージを受けたかどうか確認

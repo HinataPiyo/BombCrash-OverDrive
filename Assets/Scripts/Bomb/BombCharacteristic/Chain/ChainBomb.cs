@@ -80,6 +80,9 @@ public class ChainBomb : MonoBehaviour, IBomb
     void OnDrawGizmos()
     {
         Gizmos.color = Color.red;
-        Gizmos.DrawWireSphere(transform.position, chainData.ChainRadius(Upgrader.Bomb.BombCharacteristicLevel));
+        float radius;
+        if(Upgrader == null || Upgrader.Bomb == null) radius = 1f;
+        else radius = chainData.ChainRadius(Upgrader.Bomb.BombCharacteristicLevel);
+        Gizmos.DrawWireSphere(transform.position, radius);
     }
 }
