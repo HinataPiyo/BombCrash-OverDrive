@@ -20,6 +20,13 @@ public interface ICountStop
     void SetCountStop(bool stop);
 }
 
+public interface IExposeEffect
+{
+    bool IsExposed { get; }
+    void SetExposedEffect(float percent, bool exposed);
+    void ResetExposeEffect();
+}
+
 public interface IAssinShield
 {
     bool HasShield { get; }

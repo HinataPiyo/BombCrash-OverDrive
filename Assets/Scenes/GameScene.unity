@@ -3065,6 +3065,7 @@ Transform:
   - {fileID: 724979912}
   - {fileID: 2071017881}
   - {fileID: 713963944}
+  - {fileID: 1223616763}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &834119376
@@ -3081,7 +3082,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SkillHandler
   otomo: {fileID: 563669650}
   skillLogic:
-  - {fileID: 724979913}
+  - {fileID: 1223616764}
   - {fileID: 2071017882}
   - {fileID: 713963945}
   hasSkillIconHandler: {fileID: 1520268659}
@@ -4009,6 +4010,51 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1189725345}
   m_CullTransparentMesh: 1
+--- !u!1 &1223616762
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1223616763}
+  - component: {fileID: 1223616764}
+  m_Layer: 0
+  m_Name: Expose_Logic
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1223616763
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1223616762}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 834119375}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1223616764
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1223616762}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 81bb0aef6569d684fa3509cea66ffdf1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Skill.Expose.Logic
+  Data: {fileID: 11400000, guid: 06662728b8f807b44b556c3731b44b84, type: 2}
 --- !u!1 &1311465853
 GameObject:
   m_ObjectHideFlags: 0

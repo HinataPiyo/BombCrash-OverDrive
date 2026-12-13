@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 80afc5031e9c8f443b8a3f0c59f11dbb, type: 3}
+  m_Name: Expose
+  m_EditorClassIdentifier: Assembly-CSharp::Skill.Expose.Data
+  effect: {fileID: 8940267743367508787, guid: f56705e55255b0c448d75eed3b1cf74c, type: 3}
+  skillName: "\u5F31\u9732\u51FA\u70B9"
+  icon: {fileID: 21300000, guid: 83d85ab7a072857448c33fd775191eb8, type: 3}
+  cooldown: 6
+  baseDuration: 3
+  durationGrowthRate: 0.2
+  spawnMargin: 0
+  exposeAmount: 0.05
+  exposeGrowthRate: 0.5

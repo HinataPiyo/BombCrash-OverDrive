@@ -1,9 +1,10 @@
+using GlobalConstants;
 using UnityEngine;
 
-public class DamageHandler : MonoBehaviour, IAssinShield
+public class DamageHandler : MonoBehaviour, IAssinShield, IExposeEffect
 {
     [SerializeField] GameObject shieldObj;
-    
+
     float maxDurability;
     float currentDurability;
 
@@ -13,6 +14,22 @@ public class DamageHandler : MonoBehaviour, IAssinShield
     public event System.Action<Vector2> OnShieldBreak;
 
     public bool HasShield { get; private set; } = false;
+
+    // --- 弱点露出 ---
+    float percent_exposedEffect;
+    public bool IsExposed { get; private set; } = false;
+    public void SetExposedEffect(float percent, bool exposed)
+    {
+        IsExposed = exposed;
+        percent_exposedEffect = percent;
+    }
+    public void ResetExposeEffect()
+    {
+        percent_exposedEffect = 0;
+        IsExposed = false;
+    }
+
+    // ---
 
     public void Initialize(float _maxDurability)
     {
@@ -26,19 +43,20 @@ public class DamageHandler : MonoBehaviour, IAssinShield
     /// <param name="damage">ダメージ量</param>
     public void TakeDamage(float damage)
     {
-        if(GameManager.Instance.IsGamePaused) return;
+        if (GameManager.Instance.IsGamePaused) return;
 
         // シールドがある場合は消費してダメージ無効
-        if(HasShield)
+        if (HasShield)
         {
             SetShield(false);
             return;
         }
-        
-        currentDurability = Mathf.Clamp(currentDurability - damage, 0f, maxDurability);
+
+        Debug.Log($"<color=red>Damage: {damage} / Expose: {percent_exposedEffect} / ApplyExpose: {damage * (1 + percent_exposedEffect)} </color>");
+        currentDurability = Enemy.GetApplyDamage(maxDurability, currentDurability, damage, percent_exposedEffect);
         m_onDamage?.Invoke(transform.position, damage);
 
-        if(currentDurability <= 0f)
+        if (currentDurability <= 0f)
         {
             m_dieAction?.Invoke();
             return;
@@ -51,6 +69,6 @@ public class DamageHandler : MonoBehaviour, IAssinShield
     {
         HasShield = active;
         shieldObj.SetActive(active);
-        if(!active) OnShieldBreak?.Invoke(transform.position);
+        if (!active) OnShieldBreak?.Invoke(transform.position);
     }
 }

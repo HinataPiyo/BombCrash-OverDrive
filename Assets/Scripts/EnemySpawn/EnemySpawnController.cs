@@ -240,6 +240,7 @@ public class EnemySpawnController : SceneSingleton<EnemySpawnController>, IResul
 
     #endregion
 
+    #region EnemyGetter
     /// <summary>
     /// 耐久力の低い敵を指定した数だけ取得する
     /// </summary>
@@ -271,6 +272,8 @@ public class EnemySpawnController : SceneSingleton<EnemySpawnController>, IResul
         return list;
     }
 
+    public List<EnemyController> GetAllEnemies() => spawnedEnemies;
+
     /// <summary>
     /// 敵を全て破壊する
     /// </summary>
@@ -283,6 +286,7 @@ public class EnemySpawnController : SceneSingleton<EnemySpawnController>, IResul
             spawnedEnemies.RemoveAt(i);
         }
     }
+    #endregion
 
     public void TargetDestroyed(EnemyController enemy)
     {

@@ -1,4 +1,5 @@
 using System;
+using UnityEngine;
 
 namespace GlobalConstants
 {
@@ -26,6 +27,19 @@ namespace GlobalConstants
         public static bool IsDestroyed(IMoveSpeedEffect effect)
         {
             return effect == null || effect is UnityEngine.Object unityObject && unityObject == null;
+        }
+
+        /// <summary>
+        /// ダメージ適用後の耐久値を返す
+        /// </summary>
+        /// <param name="maxDurability">最大耐久</param>
+        /// <param name="durability">現在の耐久</param>
+        /// <param name="damage">ダメージ</param>
+        /// <param name="mul">倍率</param>
+        /// <returns>適用後の耐久</returns>
+        public static float GetApplyDamage(float maxDurability, float durability, float damage, float mul = 0f)
+        {
+            return Mathf.Clamp(durability - damage * (1f + mul), 0f, maxDurability);
         }
     }
 }
