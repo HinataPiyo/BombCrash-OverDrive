@@ -77,16 +77,4 @@ namespace Skill.Constants
             return SkillUtils.GetValueByLevel(BaseRadius, RadiusGrowthRate, level);
         }
     }
-
-    [System.Serializable]
-    public class Power
-    {
-        [field: Header("威力の設定")]
-        [field: SerializeField, Range(0.01f, 10f)] public float BasePower { get; private set; }
-        [field: SerializeField, Range(0f, 2f)] public float PowerGrowthRate { get; private set; }
-        public float ModifiedPower(int level)
-        {
-            return SkillUtils.GetValueByLevel(BasePower, PowerGrowthRate, level);
-        }
-    }
 }

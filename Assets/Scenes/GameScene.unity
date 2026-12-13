@@ -158,7 +158,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -15.000004, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &8915808
@@ -3083,6 +3083,7 @@ Transform:
   - {fileID: 2071017881}
   - {fileID: 713963944}
   - {fileID: 1223616763}
+  - {fileID: 1519887408}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &834119376
@@ -3099,7 +3100,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SkillHandler
   otomo: {fileID: 563669650}
   skillLogic:
-  - {fileID: 1223616764}
+  - {fileID: 1519887409}
   - {fileID: 2071017882}
   - {fileID: 713963945}
   hasSkillIconHandler: {fileID: 1520268659}
@@ -5258,6 +5259,51 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!1 &1519887407
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1519887408}
+  - component: {fileID: 1519887409}
+  m_Layer: 0
+  m_Name: Mine_Logic
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1519887408
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1519887407}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 834119375}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1519887409
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1519887407}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b1995cf048d964f419561872df2347b6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Skill.Mine.Logic
+  Data: {fileID: 11400000, guid: 8098b02707dc5c149b0e0b35abc3a078, type: 2}
 --- !u!1 &1520268653
 GameObject:
   m_ObjectHideFlags: 0
@@ -7275,8 +7321,8 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 836852085}
   m_HandleRect: {fileID: 836852084}
   m_Direction: 0
-  m_Value: 1
-  m_Size: 0.8965516
+  m_Value: 0.5
+  m_Size: 0.8965517
   m_NumberOfSteps: 0
   m_OnValueChanged:
     m_PersistentCalls:
