@@ -6,12 +6,9 @@ namespace Skill.Expose
     public class Effect : EffectBase
     {
         Data m_data;
-        float elapsedTime = 0f;
         float exposeTime = 0f;
         Transform target;
         IExposeEffect exposeEffect;
-
-        bool isActive;
 
         public void Initialize(Data data, Level level, Transform target)
         {

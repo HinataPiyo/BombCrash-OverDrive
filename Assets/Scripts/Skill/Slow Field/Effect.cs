@@ -7,11 +7,9 @@ namespace Skill.SlowField
     public class Effect : EffectBase, ICircleDamageable, IAdjustScaleable
     {
         Data m_data;
-        float elapsedTime = 0f;
         readonly HashSet<Collider2D> m_targets = new HashSet<Collider2D>();
         readonly HashSet<IMoveSpeedEffect> slowedTargets = new HashSet<IMoveSpeedEffect>();
         float appliedSlowAmount;
-        bool isActive;
         
         public Vector2 CenterPosition { get; private set;}
 

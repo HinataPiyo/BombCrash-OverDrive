@@ -4,12 +4,17 @@ using UnityEngine;
 public class DamageHandler : MonoBehaviour, IAssinShield, IExposeEffect
 {
     [SerializeField] GameObject shieldObj;
+    [SerializeField, Min(0f)] float recentDamageDuration = 0.5f;
 
     float maxDurability;
     float currentDurability;
+    // 最後にダメージを受けた時間
+    double lastDamageTime = double.NegativeInfinity;
+    // 最近ダメージを受けたかどうか
+    bool hasTakenDamage => Time.timeAsDouble - lastDamageTime < recentDamageDuration;
 
     public event System.Action m_hitAnim;
-    public event System.Action<Vector2, float> m_onDamage;
+    public event System.Action<Vector2, float, bool> m_onDamage;
     public event System.Action m_dieAction;
     public event System.Action<Vector2> OnShieldBreak;
 
@@ -35,6 +40,7 @@ public class DamageHandler : MonoBehaviour, IAssinShield, IExposeEffect
     {
         maxDurability = _maxDurability;
         currentDurability = maxDurability;
+        lastDamageTime = double.NegativeInfinity;
     }
 
     /// <summary>
@@ -54,7 +60,11 @@ public class DamageHandler : MonoBehaviour, IAssinShield, IExposeEffect
 
         Debug.Log($"<color=red>Damage: {damage} / Expose: {percent_exposedEffect} / ApplyExpose: {damage * (1 + percent_exposedEffect)} </color>");
         currentDurability = Enemy.GetApplyDamage(maxDurability, currentDurability, damage, percent_exposedEffect);
-        m_onDamage?.Invoke(transform.position, damage);
+
+        // 最近ダメージを受けたかどうか確認
+        bool wasRecentlyDamaged = hasTakenDamage;
+        lastDamageTime = Time.timeAsDouble;
+        m_onDamage?.Invoke(transform.position, damage, wasRecentlyDamaged);
 
         if (currentDurability <= 0f)
         {

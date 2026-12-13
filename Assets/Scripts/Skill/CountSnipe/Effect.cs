@@ -6,8 +6,6 @@ namespace Skill.CountSnipe
     public class Effect : EffectBase, IAdjustScaleable
     {
         Data m_data;
-        bool isActivate = false;
-        float elapsedTime = 0f;
 
         Level level;
         float damage;
@@ -24,7 +22,7 @@ namespace Skill.CountSnipe
             AdjustScale(m_data.Explosion.ModifiedRadius(level.Value));   // 円の直径に合わせてスケールを調整
             Activate();
         }
-        
+
         protected override void OnTick()
         {
             elapsedTime += Time.deltaTime;
@@ -32,7 +30,7 @@ namespace Skill.CountSnipe
 
             if(elapsedTime >= m_data.Duration(level.Value))
             {
-                if(isActivate)
+                if(isActive)
                 {
                     // ダメージを与える処理
                     Bomb.ExplosionEffect explosion = Instantiate(m_data.Explosion.Prefab, transform.position, Quaternion.identity);
@@ -61,7 +59,7 @@ namespace Skill.CountSnipe
         /// </summary>
         protected override void Activate()
         {
-            isActivate = true;
+            isActive = true;
         }
 
         /// <summary>
@@ -70,7 +68,7 @@ namespace Skill.CountSnipe
         /// </summary>
         protected override void Deactivate()
         {
-            isActivate = false;
+            isActive = false;
             base_Anim.SetTrigger("Close");
         }
     }

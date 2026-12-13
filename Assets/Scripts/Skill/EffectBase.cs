@@ -1,4 +1,5 @@
 using GlobalConstants;
+using Unity.VisualScripting;
 using UnityEngine;
 
 
@@ -22,13 +23,17 @@ namespace Skill
         [SerializeField] protected Animator base_Anim;
         [SerializeField] protected Transform base_Sprite;
         protected Level m_level;
+        protected float elapsedTime = 0f;
+        protected bool isActive;
 
         protected float GetBaseStrength() => GameManager.Instance.RunCalculator.GetStrength();
 
         void Update()
         {
             if(GameManager.Instance.IsGamePaused) return;
-                OnTick();
+
+            elapsedTime += Time.deltaTime;
+            OnTick();
         }
 
         protected abstract void OnTick();

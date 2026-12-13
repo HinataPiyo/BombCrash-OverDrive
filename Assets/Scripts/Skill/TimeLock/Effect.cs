@@ -6,12 +6,10 @@ namespace Skill.TimeLock
     public class Effect : EffectBase
     {
         Data m_data;
-        float elapsedTime = 0f;
         float lockTime = 0f;
         Transform target;
         ICountStopEffect countStop;
-        bool isActive;
-
+        
         public void Initialize(Data data, Level level, Transform target)
         {
             m_data = data;

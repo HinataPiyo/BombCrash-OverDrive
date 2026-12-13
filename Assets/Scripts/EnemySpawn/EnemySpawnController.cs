@@ -75,7 +75,7 @@ public class EnemySpawnController : SceneSingleton<EnemySpawnController>, IResul
     List<EnemyController> spawnedEnemies = new List<EnemyController>();
     EnemyController timedOutEnemy;
 
-    public event System.Action<Vector2, float> OnDamage;
+    public event System.Action<Vector2, float, bool> OnDamage;
     public event System.Action OnDie;
     public event System.Action OnBossSpawn;
     public event System.Action OnBossDie;
@@ -188,7 +188,7 @@ public class EnemySpawnController : SceneSingleton<EnemySpawnController>, IResul
         return ctrl;
     }
 
-    void NotifyDamage(Vector2 position, float damage) => OnDamage?.Invoke(position, damage);
+    void NotifyDamage(Vector2 position, float damage, bool hasTakenDamage) => OnDamage?.Invoke(position, damage, hasTakenDamage);
     void NotifyDie() => OnDie?.Invoke();
 
     protected override void OnSingletonDestroy()
@@ -274,6 +274,10 @@ public class EnemySpawnController : SceneSingleton<EnemySpawnController>, IResul
 
     public List<EnemyController> GetAllEnemies() => spawnedEnemies;
 
+    #endregion
+
+    #region EnemyDestroyed
+    
     /// <summary>
     /// 敵を全て破壊する
     /// </summary>
@@ -286,7 +290,7 @@ public class EnemySpawnController : SceneSingleton<EnemySpawnController>, IResul
             spawnedEnemies.RemoveAt(i);
         }
     }
-    #endregion
+    
 
     public void TargetDestroyed(EnemyController enemy)
     {
@@ -295,9 +299,16 @@ public class EnemySpawnController : SceneSingleton<EnemySpawnController>, IResul
         Destroy(enemy.gameObject);
     }
 
-    void SetDamageUI(Vector2 pos, float damage)
+    #endregion
+
+    #region UI
+
+    void SetDamageUI(Vector2 pos, float damage, bool hasTakenDamage)
     {
-        TextUI ui = Instantiate(damageUI, pos, Quaternion.identity, displayCnavas.transform);
+        float offset = 1f;
+        // ダメージUIの位置を調整する（既にダメージを受けていたら少しずらす）
+        Vector2 spawnPos = hasTakenDamage ? pos + Random.insideUnitCircle * offset : pos;
+        TextUI ui = Instantiate(damageUI, spawnPos, Quaternion.identity, displayCnavas.transform);
         ui.SetText(damage.ToString("F0"));
     }
 
@@ -305,4 +316,6 @@ public class EnemySpawnController : SceneSingleton<EnemySpawnController>, IResul
     {
         Instantiate(shieldBreakText, pos + Vector2.up * breakTextOffsetY, Quaternion.identity, displayCnavas.transform);
     }
+
+    #endregion
 }

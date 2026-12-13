@@ -8,9 +8,7 @@ namespace Skill.GravityNova
     {
         [SerializeField] SubEffect subEffectPrefab;
         Data m_data;
-        bool isActivate = false;
         List<Collider2D> m_targets = new List<Collider2D>();
-        float elapsedTime = 0f;
         
         public Vector2 CenterPosition { get; private set;}
 
@@ -37,13 +35,13 @@ namespace Skill.GravityNova
             elapsedTime += Time.deltaTime;
             if(elapsedTime >= m_data.Duration(m_level.Value))
             {
-                if(isActivate) Deactivate();       // 一定時間経過で非アクティブ化
+                if(isActive) Deactivate();       // 一定時間経過で非アクティブ化
                 return;
             }
 
             // アクティブな間、対象を吸い寄せる
             // もしAcrive中に他の敵が範囲内に入ってきた場合も吸い寄せる対象に加える
-            if(isActivate)
+            if(isActive)
             {
                 Collider2D[] currentTargets = GetCircleAllColliders();
                 // 新たに範囲内に入った対象をm_targetsに追加
@@ -82,7 +80,7 @@ namespace Skill.GravityNova
         /// </summary>
         protected override void Activate()
         {
-            isActivate = true;
+            isActive = true;
         }
 
         /// <summary>
@@ -98,7 +96,7 @@ namespace Skill.GravityNova
                 target.GetComponent<IPlayerAffectable>().SetAffectedByPlayer(false);
             }
 
-            isActivate = false;
+            isActive = false;
             base_Anim.SetTrigger("Close");
             CreateSubEffect();
         }

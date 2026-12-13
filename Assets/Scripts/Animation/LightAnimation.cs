@@ -29,7 +29,7 @@ public class LightAnimation : MonoBehaviour
         if (spawnController != null) spawnController.OnDamage -= OnDamage;
     }
 
-    void OnDamage(Vector2 position, float damage)
+    void OnDamage(Vector2 position, float damage, bool hasTakenDamage)
     {
         if(!isAnimating)
         {
