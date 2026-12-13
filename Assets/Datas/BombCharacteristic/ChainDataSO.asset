@@ -13,10 +13,11 @@ MonoBehaviour:
   m_Name: ChainDataSO
   m_EditorClassIdentifier: Assembly-CSharp::ChainDataSO
   type: 0
-  characteristicName: ChainVoltex
+  characteristicName: "\u30C1\u30A7\u30A4\u30F3\u30EA\u30A2\u30AF\u30BF\u30FC"
   description: "\u9023\u9396\u53CD\u5FDC"
   releaseCost: 100
   icon: {fileID: 21300000, guid: 0602b3789cfa36c4a91133d829f4e6fa, type: 3}
   chainMaxCount: 0100000003000000050000000a0000001000000018000000i
   chainRadius: 1
+  chainRadiusGrothRate: 0.2
   explosionEffectPrefab: {fileID: 7484248082165353392, guid: 9b2886afa325b314fbbf920db15d8e11, type: 3}

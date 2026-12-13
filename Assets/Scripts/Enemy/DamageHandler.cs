@@ -19,6 +19,7 @@ public class DamageHandler : MonoBehaviour, IAssinShield, IExposeEffect
     public event System.Action<Vector2> OnShieldBreak;
 
     public bool HasShield { get; private set; } = false;
+    public bool IsChained { get; private set; } = false;
 
     // --- 弱点露出 ---
     float percent_exposedEffect;

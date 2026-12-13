@@ -33,6 +33,7 @@ public interface IAssinShield
     void SetShield(bool active);
 }
 
+
 /// <summary>
 /// 敵がプレイヤーから影響を受けているかを確認するためのインターフェース
 /// </summary>
