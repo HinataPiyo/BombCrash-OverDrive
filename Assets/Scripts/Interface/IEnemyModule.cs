@@ -14,7 +14,7 @@ public interface IMoveSpeedEffect
     void ResetMoveSpeedEffect(float percent, bool isSlow);
 }
 
-public interface ICountStop
+public interface ICountStopEffect
 {
     bool IsCountStop { get; }
     void SetCountStop(bool stop);

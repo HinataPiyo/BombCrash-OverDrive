@@ -9,7 +9,7 @@ namespace Skill.TimeLock
         float elapsedTime = 0f;
         float lockTime = 0f;
         Transform target;
-        ICountStop countStop;
+        ICountStopEffect countStop;
         bool isActive;
 
         public void Initialize(Data data, Level level, Transform target)
@@ -47,7 +47,7 @@ namespace Skill.TimeLock
 
         protected override void Activate()
         {
-            countStop = target.GetComponent<ICountStop>();
+            countStop = target.GetComponent<ICountStopEffect>();
             if (countStop == null)
             {
                 Debug.LogError("対象にカウント停止コンポーネントがありません。", this);

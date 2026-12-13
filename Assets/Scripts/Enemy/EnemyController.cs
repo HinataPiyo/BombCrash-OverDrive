@@ -6,7 +6,7 @@ using UnityEngine;
 using UnityEngine.Rendering;
 
 [RequireComponent(typeof(DamageHandler))]
-public class EnemyController : MonoBehaviour, IPlayerAffectable, ICountStop
+public class EnemyController : MonoBehaviour, IPlayerAffectable, ICountStopEffect
 {
     [Header("ダメージの受け取り担当"), SerializeField] DamageHandler damageHandler;
     [Header("時間を表示するテキスト"), SerializeField] TextMeshPro durationText;
@@ -29,8 +29,11 @@ public class EnemyController : MonoBehaviour, IPlayerAffectable, ICountStop
     
     // ---
 
+    // --- カウント停止 ---
     public bool IsCountStop { get; private set; } = false;
     public void SetCountStop(bool stop) => IsCountStop = stop;
+
+    // ---
 
     public virtual void Initialize(EnemyDataSO.CopyData _data, int sortingOrder)
     {
