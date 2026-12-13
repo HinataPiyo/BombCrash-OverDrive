@@ -44,6 +44,15 @@ public class BombThrow : MonoBehaviour
     {
         upgrade = GameManager.Instance.RunCalculator;
         bombThrowAction = playerInput.actions.FindAction("BombThrow", true);
+        ResultManager.Instance.OnTotalingResultData += OnTimeUp;
+    }
+
+    void OnDestroy() => ResultManager.Instance.OnTotalingResultData -= OnTimeUp;
+
+    void OnTimeUp()
+    {
+        IsThrowing = false;
+        throwPoint.gameObject.SetActive(false);
     }
 
     void Update()

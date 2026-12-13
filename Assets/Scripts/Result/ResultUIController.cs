@@ -50,10 +50,22 @@ public class ResultUIController : MonoBehaviour
 
         foreach (var kill in data.Kills)
         {
-            IconUI icon = Instantiate(iconUIPrefab, killEnemyContent);
             EnemyDataSO enemy = EnemySpawnController.Instance.GetEnemyDataByType(kill.Key);
+            if (enemy == null)
+            {
+                Debug.LogWarning($"SpawnScheduleSOのenemyDatasにMovementType '{kill.Key}' が未登録のため、リザルトのアイコンを表示できません。");
+                continue;
+            }
+
+            IconUI icon = Instantiate(iconUIPrefab, killEnemyContent);
             icon.Initialize($"x{kill.Value}", enemy.sprite);
             icons.Add(icon);
+        }
+
+        if(data.BossKills > 0)
+        {
+            IconUI icon = Instantiate(iconUIPrefab, killEnemyContent);
+            icon.Initialize($"x{data.BossKills}", EnemySpawnController.Instance.GetBossData().sprite);
         }
 
         foreach (var skill in data.Skills)

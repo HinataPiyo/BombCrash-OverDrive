@@ -36,6 +36,7 @@ public class EnemySpawnController : SceneSingleton<EnemySpawnController>, IResul
     }
 
     public EnemyDataSO GetEnemyDataByType(MovementType type) => spawnSchedule.GetEnemyDataByType(type);
+    public EnemyDataSO GetBossData() => spawnSchedule.GetBossData();
 
     public class Area
     {

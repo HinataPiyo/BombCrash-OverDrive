@@ -20,6 +20,7 @@ public class ResultData
     public int Level;
     public int GetScraps;
     public Dictionary<MovementType, int> Kills = new Dictionary<MovementType, int>();
+    public int BossKills;
     public List<LogicBase> Skills = new List<LogicBase>();
 }
 
@@ -56,6 +57,11 @@ public class ResultManager : SceneSingleton<ResultManager>
         if (!ResultData.Kills.ContainsKey(type)) ResultData.Kills[type] = 0;
         ResultData.Kills[type]++;
     }
+    
+    public void AddKillBoss()
+    {
+        ResultData.BossKills++;
+    }
 
     public void SetSkill(List<LogicBase> skills)
     {
@@ -85,6 +91,7 @@ public class ResultManager : SceneSingleton<ResultManager>
         ResultData.GetScraps = 0;
         ResultData.Kills.Clear();
         ResultData.Skills.Clear();
+        ResultData.BossKills = 0;
     }
 
     /// <summary>

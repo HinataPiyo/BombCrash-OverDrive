@@ -80,5 +80,7 @@ public class SpawnScheduleSO : ScriptableObject
         return enemyDatas.FirstOrDefault(e => e.movetype == type);
     }
 
+    public EnemyDataSO GetBossData() => bossData;
+
     public float GetBossSpawnInterval() { return bossSpawnInterval; }
 }

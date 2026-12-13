@@ -124,6 +124,7 @@ public class SkillSelectPanel : PanelUIBehaviour
         GameManager.Instance.ChangeState(GameState.Paused);
         isShowing = true;
         root.style.display = DisplayStyle.Flex;
+        root.pickingMode = PickingMode.Position;
         UpdateCards();
     }
 
@@ -156,6 +157,7 @@ public class SkillSelectPanel : PanelUIBehaviour
         isShowing = false;
         choices = null;
         root.style.display = DisplayStyle.None;
+        root.pickingMode = PickingMode.Ignore;
         GameManager.Instance.ChangeState(GameState.Playing);
     }
 }
