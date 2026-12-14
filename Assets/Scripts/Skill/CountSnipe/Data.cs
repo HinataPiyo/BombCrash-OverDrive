@@ -19,7 +19,8 @@ namespace Skill.CountSnipe
 
         public override string GetDescriptionByLevel(int skillLevel)
         {
-            return $"カウントが低い敵を{multiEffect.MultiCount[skillLevel]}体狙い、カウントが低いほどダメージが増加する。";
+            int count = multiEffect.GetMultiCount(skillLevel);
+            return $"カウントが低い敵を<color=red>{count}体</color>狙う。カウントが低いほど威力強化。";
         }
     }
 }

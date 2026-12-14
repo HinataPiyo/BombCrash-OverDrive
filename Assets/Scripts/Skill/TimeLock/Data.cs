@@ -17,8 +17,9 @@ namespace Skill.TimeLock
 
         public override string GetDescriptionByLevel(int skillLevel)
         {
-            return "";
+            float amount = MultiEffect.GetMultiCount(skillLevel);
+            float time = Duration(skillLevel);
+            return $"敵のカウントを<color=yellow>{time}</color>秒、<color=red>{amount}</color>体止める。";
         }
-
     }
 }

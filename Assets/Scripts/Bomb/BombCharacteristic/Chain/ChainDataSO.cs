@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Skill.Constants;
 using UnityEngine;
 
@@ -16,5 +17,10 @@ public class ChainDataSO : BombCharacteristicSO
     public MultiEffect MultiEffect => multiEffect;
 
     public override bool IsMaxLevel(int level) => multiEffect.IsMax(level);
-    public override int GetMaxLevel() => multiEffect.MaxMultiCount();
+    public override int GetMaxLevel() => multiEffect.MaxLevel;
+    public override string GetDescription()
+    {
+        return $"最初に爆発した敵を起点にし、範囲内の敵に連鎖爆発する。\n" +
+        $"レベルごとに<color=red>({multiEffect.ToLevelText()})</color>連鎖可能。";
+    }
 }

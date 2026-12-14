@@ -62,7 +62,7 @@ public class BombCharacteristicSelectPanel : MonoBehaviour
         AudioManager.Instance.ButtonClick();
         selectedCharacteristic = characteristic;
         skillName.text = characteristic.characteristicName;
-        skillDescription.text = characteristic.description;
+        skillDescription.text = characteristic.GetDescription();
         bool hasEnoughScrap = ScrapResource.Has(selectedCharacteristic.releaseCost);
         releaseButton.interactable = hasEnoughScrap;
 

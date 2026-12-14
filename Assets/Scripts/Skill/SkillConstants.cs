@@ -32,8 +32,13 @@ namespace Skill.Constants
             return MultiCount[level];
         }
 
-        public int MaxMultiCount() => MultiCount[MultiCount.Length - 1];
-        public bool IsMax(int level) => level >= MaxMultiCount();
+        // レベルは0始まり。レベル数は配列の長さ、最大レベルは最後の添字
+        public int LevelCount => MultiCount.Length;
+        public int MaxLevel => MultiCount.Length - 1;
+        public bool IsMax(int level) => level >= MaxLevel;
+
+        // 説明文用。例: "1/3/4/6/8/10"
+        public string ToLevelText() => string.Join("/", MultiCount);
     }
 
     [System.Serializable]

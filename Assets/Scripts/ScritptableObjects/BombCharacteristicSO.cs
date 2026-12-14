@@ -6,10 +6,10 @@ public abstract class BombCharacteristicSO : ScriptableObject
 {
     public BombCharacteristic type;
     public string characteristicName;
-    public string description;
     public int releaseCost;
     public Sprite icon;
 
     public abstract int GetMaxLevel();
     public abstract bool IsMaxLevel(int level);
+    public abstract string GetDescription();
 }

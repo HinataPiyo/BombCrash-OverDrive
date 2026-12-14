@@ -3100,9 +3100,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SkillHandler
   otomo: {fileID: 563669650}
   skillLogic:
-  - {fileID: 1519887409}
-  - {fileID: 724979913}
-  - {fileID: 713963945}
+  - {fileID: 2128757760}
+  - {fileID: 2071017882}
+  - {fileID: 1223616764}
   hasSkillIconHandler: {fileID: 1520268659}
 --- !u!1 &836852083
 GameObject:
@@ -3902,11 +3902,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2581696623139268949, guid: f4c929b71cac5ae4a9a3e2d43c01a1c4, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 2.85688
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2581696623139268949, guid: f4c929b71cac5ae4a9a3e2d43c01a1c4, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.54384
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2581696623139268949, guid: f4c929b71cac5ae4a9a3e2d43c01a1c4, type: 3}
       propertyPath: m_LocalPosition.z

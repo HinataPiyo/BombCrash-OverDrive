@@ -22,20 +22,13 @@ namespace Skill.GravityNova
 
         public override string GetDescriptionByLevel(int skillLevel)
         {
+            float forcePercent = PullForce(skillLevel) * 100;
             switch (skillLevel)
             {
-                case 0:
-                    return $"ランダムな位置に極小規模な渦を発生させ敵を引き寄せる。渦が消滅後に極小爆発を起こす。";
-                case 1:
-                    return $"ランダムな位置に小規模な渦を発生させ敵を引き寄せる。渦が消滅後に小爆発を起こす。";
-                case 2:
-                    return $"ランダムな位置に中規模な渦を発生させ敵を引き寄せる。渦が消滅後に中爆発を起こす。";
-                case 3:
-                    return $"ランダムな位置に大規模な渦を発生させ敵を引き寄せる。渦が消滅後に大爆発を起こす。";
-                case 4:
-                    return $"ランダムな位置に大規模な渦を発生させ敵を引き寄せる。渦が消滅後に数回大爆発起こす。";
-                default:
-                    return null;
+                case 0: return "ランダムな位置に渦を発生させ敵を引き寄せる。その後爆発する。";
+                case 1: case 2: case 3: case 4:
+                    return $"引き寄せる力を<color=red>計{forcePercent}%</color>増加。効果範囲・威力強化。";
+                default: return "";
             }
         }
     }

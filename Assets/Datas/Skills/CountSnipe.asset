@@ -15,7 +15,7 @@ MonoBehaviour:
   effect: {fileID: -2586879787288757710, guid: 72fdf7c4dc68b1147a5b4165eca90bf9, type: 3}
   skillName: "\u30AB\u30A6\u30F3\u30C8\u30B9\u30CA\u30A4\u30D7"
   icon: {fileID: 21300000, guid: 2108091b11491654da40c94322ca2abe, type: 3}
-  cooldown: 7
+  cooldown: 6
   baseDuration: 2
   durationGrowthRate: 0
   spawnMargin: 0

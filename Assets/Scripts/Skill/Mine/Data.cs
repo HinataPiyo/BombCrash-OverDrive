@@ -25,7 +25,15 @@ namespace Skill.Mine
 
         public override string GetDescriptionByLevel(int skillLevel)
         {
-            return "";
+            int count = MultiEffect.GetMultiCount(skillLevel);
+            float rangePercent = circleTarget.ModifiedRadius(skillLevel) * 100;
+            switch(skillLevel)
+            {
+                case 0: return $"地雷を<color=red>{count}</color>設置する。";
+                case 1: case 2: case 3: case 4:
+                    return $"地雷を<color=red>{count}</color>設置し爆発範囲を<color=yellow>計{rangePercent}%</color>増加。威力強化。";
+                default: return "";
+            }
         }
     }
 }
