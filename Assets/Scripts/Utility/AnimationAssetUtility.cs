@@ -1,4 +1,4 @@
-
+#if UNITY_EDITOR
 using System.Collections.Generic;
 using UnityEditor;
 using UnityEditor.Animations;
@@ -151,3 +151,4 @@ public static class AnimationClipUtility
         AssetDatabase.Refresh();
     }
 }
+#endif
