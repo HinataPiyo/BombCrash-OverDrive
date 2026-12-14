@@ -4,6 +4,10 @@ using Skill;
 using Unity.Cinemachine;
 using UnityEngine;
 using UnityEngine.Playables;
+using System.Threading.Tasks;
+using Unityroom.Client;
+using System; // UnityroomClientの利用に必要
+
 
 
 /// <summary>
@@ -43,6 +47,13 @@ public class ResultManager : SceneSingleton<ResultManager>
     [SerializeField] CinemachineCamera cam;
 
     EnemyController gameOver_Enemy;
+
+    // 新たなUnityroomClientを作成してフィールドにキャッシュしておく
+    UnityroomClient client = new()
+    {
+        // HmacKeyにAPIキー画面から取得したHMAC認証用キーを渡します
+        HmacKey = "bBbElaYzFZoXC+HRHOl4dDqaNT4RnT+jPjAyZezgiwbbBfjQfdUeef2kVukEzOUbUcsMwlF2V4ihHn8KMSsTMw=="
+    };
 
     void Start()
     {
@@ -97,7 +108,7 @@ public class ResultManager : SceneSingleton<ResultManager>
     /// <summary>
     /// リザルト開始処理
     /// </summary>
-    public void StartResult(EnemyController gameOver_Enemy)
+    public async Task StartResult(EnemyController gameOver_Enemy)
     {
         this.gameOver_Enemy = gameOver_Enemy;
         GameManager.Instance.ChangeState(GameState.Result);
@@ -105,6 +116,7 @@ public class ResultManager : SceneSingleton<ResultManager>
         // リザルト計算
         OnTotalingResultData?.Invoke();
         ResultData.GetScraps = ScrapResource.CalculateGetScrapsByResultScore(ResultData.Kills.Count, ResultData.Score, ResultData.ScrapsPerScore);
+        await SendScore(ResultData.Score);
 
         StartCoroutine(ResultRoutine());
     }
@@ -157,5 +169,46 @@ public class ResultManager : SceneSingleton<ResultManager>
     public void PlaySEPlayerFaceCollide()
     {
         AudioManager.Instance.PlayerFaceCollide();
+    }
+
+
+
+
+    public async Task SendScore(int score)
+    {
+        try
+        {
+            var response = await client.Scoreboards.SendAsync(new()
+            {
+                ScoreboardId = 1,
+                Score = score
+            });
+
+            if (response.ScoreUpdated)
+            {
+                Debug.Log("ランキングスコアを更新しました");
+            }
+            else
+            {
+                Debug.Log("スコアは更新されませんでした");
+            }
+        }
+        catch (UnityroomApiException ex)
+        {
+            Debug.LogError($"送信失敗: {ex.Message}");
+        }
+        catch (TimeoutException ex)
+        {
+            Debug.LogError($"通信タイムアウト: {ex.Message}");
+        }
+        catch (Exception ex)
+        {
+            Debug.LogError($"予期しないエラー: {ex.Message}");
+        }
+    }
+
+    private void OnDestroy()
+    {
+        client?.Dispose();
     }
 }

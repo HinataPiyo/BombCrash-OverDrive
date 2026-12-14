@@ -114,7 +114,7 @@ public class EnemyController : MonoBehaviour, IPlayerAffectable, ICountStopEffec
     /// <summary>
     /// 時間が0になればTimeUpのフラグを立てる
     /// </summary>
-    void TimeUp()
+    async void TimeUp()
     {
         if (GameManager.Instance.State == GameState.Result)
         {
@@ -124,7 +124,7 @@ public class EnemyController : MonoBehaviour, IPlayerAffectable, ICountStopEffec
 
         IsTimeUp = true;
         GameManager.Instance.ChangeState(GameState.Paused);
-        ResultManager.Instance.StartResult(this);
+        await ResultManager.Instance.StartResult(this);
 
         Debug.Log("TimeUp");
     }
