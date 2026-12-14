@@ -132,6 +132,7 @@ public class ResultManager : SceneSingleton<ResultManager>
 
         // ゲームオーバー時の演出(大爆発)
         Instantiate(gameOverEffect, gameOver_Enemy.transform.position, Quaternion.identity);
+        CameraShake.I.Shake(0.5f, 5f, 1f);
         EnemySpawnController.Instance.TargetDestroyed(gameOver_Enemy);
         AudioManager.Instance.BombBigExplosion();
 

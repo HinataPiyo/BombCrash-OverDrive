@@ -137,12 +137,14 @@ public class EnemyController : MonoBehaviour, IPlayerAffectable, ICountStopEffec
         ScoreCalculator.I.AddScore(transform.position, data.duration, Mathf.CeilToInt(ElapsedTime));
         if(data.enemyType == EnemyType.Boss)
         {
+            CameraShake.I.Shake(0.15f, 3f, 1f);
             for(int i = 0; i < ExpManager.BossExpSpawnAmoount; i++)
                 ExpManager.Instance.SpawnExp(transform.position);
             ResultManager.Instance.AddKillBoss();
         }
         else
         {
+            CameraShake.I.Shake(0.1f, 2f, 1f);
             ExpManager.Instance.SpawnExp(transform.position);
             ResultManager.Instance.AddKillEnemy(data.moveType);
         }

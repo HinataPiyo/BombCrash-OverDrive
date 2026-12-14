@@ -96,10 +96,10 @@ public class BombController : MonoBehaviour
     /// </summary>
     void Explosion()
     {
+        CameraShake.I.Shake(0.1f, 1f, 1f);
         GameObject explosion = Instantiate(explosionPrefab, transform.position, Quaternion.identity);
         Bomb.ExplosionEffect effect = explosion.GetComponent<Bomb.ExplosionEffect>();
         effect.Initialize(Upgrade.GetExplosionRadius(), Upgrade.GetStrength());
-        CameraShake.I.Shake(0.1f, 1f, 1f);
         AudioManager.Instance.BombExplosion();
 
         Collider2D firstHit = effect.GetFirstHitTarget();
