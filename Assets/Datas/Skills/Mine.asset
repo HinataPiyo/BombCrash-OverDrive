@@ -14,20 +14,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Skill.Mine.Data
   effect: {fileID: 5905210038590423178, guid: dcbd1146697b29249a72a1d850ccb71f, type: 3}
   skillName: "\u51CD\u7D50\u5730\u96F7"
-  icon: {fileID: 21300000, guid: 7026b24d8908363439ebcadffae59e17, type: 3}
-  cooldown: 5
+  icon: {fileID: 21300000, guid: 0602b3789cfa36c4a91133d829f4e6fa, type: 3}
+  cooldown: 8
   baseDuration: 0.01
   durationGrowthRate: 0
-  spawnMargin: 1
+  spawnMargin: 0
   multiEffect:
-    <MultiCount>k__BackingField: 01000000030000000400000006000000080000000a000000i
+    <MultiCount>k__BackingField: 010000000200000003000000040000000500000006000000i
   explosion:
     <Prefab>k__BackingField: {fileID: 8771362013544979817, guid: 9b2886afa325b314fbbf920db15d8e11, type: 3}
     <DetonateCount>k__BackingField: 1
     <ExplosionDelay>k__BackingField: 0
     <Radius>k__BackingField: 1
     <RadiusGrowthRate>k__BackingField: 0.2
-    <UseBombStrengthPercent>k__BackingField: 0.5
+    <UseBombStrengthPercent>k__BackingField: 0.2
     <StrengthGrowthRate>k__BackingField: 0.1
   circleTarget:
     <TargetLayer>k__BackingField:
