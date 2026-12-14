@@ -59,6 +59,7 @@ public class SceneChangeManager : SceneSingleton<SceneChangeManager>
                 AudioManager.Instance.HomeBgm();
                 break;
             case SceneName.Game:
+                GameManager.Instance.SaveDataLoadBlock();       // セーブデータ読み込みブロック
                 GameManager.Instance.ChangeState(GameState.Playing);
                 AudioManager.Instance.StopSe();
                 if(!battleBgmStarted) AudioManager.Instance.BattleBgm();

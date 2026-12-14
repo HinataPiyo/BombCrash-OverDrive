@@ -8,9 +8,14 @@ public class UpgradeRunCalculator
 
     float m_moveSpeed;
 
+    public void SetUpgradeBomb(UpgradeBombCalculator bomb)
+    {
+        Bomb = bomb;
+    }
+
     public UpgradeRunCalculator(float moveSpeed)
     {
-        Bomb = new UpgradeBombCalculator();
+        if(Bomb == null) Bomb = new UpgradeBombCalculator();
 
         m_moveSpeed = moveSpeed;
     }

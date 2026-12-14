@@ -17,6 +17,7 @@ public class AudioSettingUIController : MonoBehaviour
     [SerializeField] AudioMixer mixer;
 
     static readonly float DefaultVolume = 0.2f;
+    public static event System.Action<AudioVolumeType, float> OnSaveAudio;
 
     void Start()
     {
@@ -38,6 +39,7 @@ public class AudioSettingUIController : MonoBehaviour
         var s = System.Array.Find(settings, x => x.type == type);
         mixer.SetFloat(type.ToString(), Mathf.Log10(s.slider.value) * 20);
         PlayerPrefs.SetFloat(type.ToString(), s.slider.value);
+        OnSaveAudio?.Invoke(type, s.slider.value);
     }
 
 

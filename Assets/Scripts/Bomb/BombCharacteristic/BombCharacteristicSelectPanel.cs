@@ -92,6 +92,7 @@ public class BombCharacteristicSelectPanel : MonoBehaviour
                 break;
         }
 
+        GameManager.Instance.SaveDataLoadBlock();       // セーブデータ読み込みブロック
         UpdateUI();
     }
 

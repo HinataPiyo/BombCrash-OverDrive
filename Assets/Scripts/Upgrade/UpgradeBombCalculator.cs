@@ -1,5 +1,6 @@
 using GlobalConstants;
 
+[System.Serializable]
 public class UpgradeBombCalculator
 {
     public enum UpgradeType { Strength, ThrowPower, ThrowDuration, ExplosionRadius }
@@ -34,6 +35,17 @@ public class UpgradeBombCalculator
             case UpgradeType.ExplosionRadius: return ExplosionRadiusLevel.Value;
         }
         return 0;
+    }
+
+    public void SetLevel(UpgradeType type, int level)
+    {
+        switch(type)
+        {
+            case UpgradeType.Strength: StrengthLevel.SetValue(level); break;
+            case UpgradeType.ThrowPower: ThrowPowerLevel.SetValue(level); break;
+            case UpgradeType.ThrowDuration: ThrowDurationLevel.SetValue(level); break;
+            case UpgradeType.ExplosionRadius: ExplosionRadiusLevel.SetValue(level); break;
+        }
     }
 
     // コスト取得
