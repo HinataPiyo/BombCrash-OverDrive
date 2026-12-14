@@ -20,4 +20,4 @@ MonoBehaviour:
   durationGrowthRate: 0.2
   spawnMargin: 0
   multiEffect:
-    <MultiCount>k__BackingField: 01000000030000000400000006000000080000000a000000i
+    <MultiCount>k__BackingField: 0100000003000000040000000600000008000000i

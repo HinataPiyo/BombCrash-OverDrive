@@ -134,10 +134,18 @@ public class EnemyController : MonoBehaviour, IPlayerAffectable, ICountStopEffec
     /// </summary>
     protected virtual void DieAction()
     {
-        ExpManager.I.SpawnExp(transform.position);
         ScoreCalculator.I.AddScore(transform.position, data.duration, Mathf.CeilToInt(ElapsedTime));
-        if(data.enemyType == EnemyType.Boss) ResultManager.Instance.AddKillBoss();
-        else ResultManager.Instance.AddKillEnemy(data.moveType);
+        if(data.enemyType == EnemyType.Boss)
+        {
+            for(int i = 0; i < ExpManager.BossExpSpawnAmoount; i++)
+                ExpManager.Instance.SpawnExp(transform.position);
+            ResultManager.Instance.AddKillBoss();
+        }
+        else
+        {
+            ExpManager.Instance.SpawnExp(transform.position);
+            ResultManager.Instance.AddKillEnemy(data.moveType);
+        }
         OnDie?.Invoke();
         Destroy(gameObject);
     }

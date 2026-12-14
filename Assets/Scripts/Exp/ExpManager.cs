@@ -1,18 +1,20 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public enum ExpType { Normal, Rare, Epic }
-public class ExpManager : MonoBehaviour, IResultable
+public class ExpManager : SceneSingleton<ExpManager>, IResultable
 {
-    public static ExpManager I { get; private set; }
-    static readonly int RequiredExp = 10;        // 次のレベルアップまでに必要な経験値量
-    static readonly float ExpScalingFactor = 1.5f;   // レベルごとに必要経験値量を上げる係数
+    static readonly int GetExpAmount = 1;
+    static readonly int RequiredExp = 5;            // 次のレベルアップまでに必要な経験値量
+    static readonly int IncreaseRequiredExp = 5;    // レベルごとに必要経験値量を上げる係数
+    public static int BossExpSpawnAmoount = 5;      // ボス用の経験値量
     
+    [SerializeField] GameObject expPrefabs;
     [SerializeField] Transform expMoveTargetPoint;
-    [SerializeField] float expMoveSpeed = 5f;
-    [SerializeField] float arcHeight = 1f;
-    [SerializeField] float speedAcceleration = 2f; // 加速度（1.0が等速、2.0で2倍まで加速）
-    [SerializeField] GameObject[] expPrefabs;
+    [SerializeField] float expMoveSpeed = 3f;       // 移動速度
+    [SerializeField] float arcHeight = 1f;          // 弧の高さ
+    [SerializeField] float speedAcceleration = 2f;  // 加速度（1.0が等速、2.0で2倍まで加速）
+    [SerializeField] float moveDelay = 0.5f;
+    [SerializeField] float randomSpawnRange = 1f;
 
     public int CurrentExpAmount { get; private set; } = 0;
     UpgradeRunCalculator upgrader;
@@ -25,32 +27,12 @@ public class ExpManager : MonoBehaviour, IResultable
     /// </summary>
     private class ExpData
     {
-        public ExpType type;
         public Vector3 startPos;
-        public float startTime;
+        public float elapsedTime;
     }
 
     List<GameObject> exps = new List<GameObject>();
     Dictionary<GameObject, ExpData> expDataDict = new Dictionary<GameObject, ExpData>();
-    Dictionary<ExpType, int> getExpAmountByType = new()
-    {
-        { ExpType.Normal, 1 },
-        { ExpType.Rare, 3 },
-        { ExpType.Epic, 5 }
-    };
-
-    Dictionary<ExpType, float> getExpProbabilityByType = new()
-    {
-        { ExpType.Normal, 0.7f },
-        { ExpType.Rare, 0.25f },
-        { ExpType.Epic, 0.05f }
-    };
-
-
-    void Awake()
-    {
-        if(I == null) I = this;
-    }
 
     void Start()
     {
@@ -59,10 +41,9 @@ public class ExpManager : MonoBehaviour, IResultable
         upgrader = GameManager.Instance.RunCalculator;
     }
 
-    void OnDestroy()
+    protected override void OnSingletonDestroy()
     {
         if (resultManager != null) resultManager.OnTotalingResultData -= OnResult;
-        if (I == this) I = null;
     }
 
     void Update()
@@ -82,11 +63,14 @@ public class ExpManager : MonoBehaviour, IResultable
 
             ExpData data = expDataDict[exp];
             Vector3 targetPos = expMoveTargetPoint.position;
+
+            // 移動開始前の待機
+            data.elapsedTime += Time.deltaTime;
+            if(data.elapsedTime < moveDelay) continue;
             
             // 移動距離を計算
             float totalDistance = Vector3.Distance(data.startPos, targetPos);
-            float elapsedTime = Time.time - data.startTime;
-            float travelDistance = expMoveSpeed * elapsedTime;
+            float travelDistance = expMoveSpeed * (data.elapsedTime - moveDelay);
             
             // 到着判定
             if (travelDistance >= totalDistance)
@@ -95,7 +79,7 @@ public class ExpManager : MonoBehaviour, IResultable
                 exps.Remove(exp);
                 expDataDict.Remove(exp);
 
-                AddExp(data.type);
+                AddExp();
                 continue;
             }
 
@@ -103,7 +87,7 @@ public class ExpManager : MonoBehaviour, IResultable
             float progress = travelDistance / totalDistance;
 
             // 加速度を適用：後半に向かって速くなる
-            float easedProgress = Mathf.Pow(progress, 1f / speedAcceleration);
+            float easedProgress = Mathf.Pow(progress, speedAcceleration);
 
             // 直線の位置
             Vector3 linearPos = Vector3.Lerp(data.startPos, targetPos, easedProgress);
@@ -115,41 +99,17 @@ public class ExpManager : MonoBehaviour, IResultable
         }
     }
 
-    ExpType GetRandomExpType()
-    {
-        float rand = Random.value;
-        float cumulative = 0f;
-
-        foreach (var kvp in getExpProbabilityByType)
-        {
-            cumulative += kvp.Value;
-            if (rand < cumulative)
-            {
-                return kvp.Key;
-            }
-        }
-
-        return ExpType.Normal; // 万が一のためのデフォルト
-    }
-
     /// <summary>
     /// 経験値を生成する
-    /// タイプによって経験値の収得量を変える
     /// </summary>
     public void SpawnExp(Vector3 spawnPosition)
     {
-        // ExpType type = GetRandomExpType();
-
-        // ! テスト強制的にEpic固定
-        ExpType type = ExpType.Epic;
-
-        GameObject exp = Instantiate(expPrefabs[(int)type] , spawnPosition, Quaternion.identity);
+        GameObject exp = Instantiate(expPrefabs , spawnPosition + Random.insideUnitSphere * randomSpawnRange, Quaternion.identity);
         exps.Add(exp);
         expDataDict[exp] = new ExpData
         {
-            type = type,
-            startPos = spawnPosition,
-            startTime = Time.time
+            startPos = exp.transform.position,
+            elapsedTime = 0f
         };
     }
 
@@ -160,13 +120,13 @@ public class ExpManager : MonoBehaviour, IResultable
     /// <returns>必要経験値量</returns>
     public static int GetRequiredExp(int level)
     {
-        // 必要経験値量 = 基本経験値量 * (経験値スケーリング係数 ^ レベル)
-        return (int)(RequiredExp * Mathf.Pow(ExpScalingFactor, level));
+        // 必要経験値量 = 基本 + 増加 * レベル
+        return RequiredExp + IncreaseRequiredExp * level;
     }
 
-    void AddExp(ExpType type)
+    void AddExp()
     {
-        CurrentExpAmount += getExpAmountByType[type];
+        CurrentExpAmount += GetExpAmount;
         CheckLevelUp();
         OnExpGain?.Invoke();
     }

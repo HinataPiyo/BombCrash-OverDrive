@@ -50,7 +50,7 @@ public class LevelBar : PanelUIBehaviour
     void Subscribe()
     {
         calculator = GameManager.Instance.RunCalculator;
-        expManager = ExpManager.I;
+        expManager = ExpManager.Instance;
         calculator.OnLevelUp += SetLevel;
         expManager.OnExpGain += SetLevel;
     }

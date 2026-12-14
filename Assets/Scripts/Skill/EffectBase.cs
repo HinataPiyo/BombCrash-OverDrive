@@ -1,5 +1,4 @@
 using GlobalConstants;
-using Unity.VisualScripting;
 using UnityEngine;
 
 
@@ -18,7 +17,7 @@ namespace Skill
     /// Animator使用時はAnimatorコンポーネントがアタッチされているオブジェクトに
     /// 必ずAnimationEndDestroy.csをアタッチすること
     /// </summary>
-    public abstract class EffectBase : MonoBehaviour
+    public abstract class EffectBase : MonoBehaviour, IResultable
     {
         [SerializeField] protected Animator base_Anim;
         [SerializeField] protected Transform base_Sprite;
@@ -27,6 +26,11 @@ namespace Skill
         protected bool isActive;
 
         protected float GetBaseStrength() => GameManager.Instance.RunCalculator.GetStrength();
+
+        void Start()
+        {
+            ResultManager.Instance.OnTotalingResultData += OnResult;
+        }
 
         void Update()
         {
@@ -40,5 +44,16 @@ namespace Skill
 
         protected virtual void Activate() { }
         protected virtual void Deactivate() { }
+
+        void OnDestroy()
+        {
+            if(ResultManager.Instance != null)
+                ResultManager.Instance.OnTotalingResultData -= OnResult;
+        }
+
+        public virtual void OnResult()
+        {
+            Destroy(gameObject);
+        }
     }
 }

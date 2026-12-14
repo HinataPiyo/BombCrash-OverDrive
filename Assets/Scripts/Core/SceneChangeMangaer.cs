@@ -54,6 +54,7 @@ public class SceneChangeManager : SceneSingleton<SceneChangeManager>
         {
             case SceneName.Home:
                 GameManager.Instance.ChangeState(GameState.None);
+                GameManager.Instance.RunCalculator.Reset();
                 AudioManager.Instance.StopSe();
                 AudioManager.Instance.HomeBgm();
                 break;

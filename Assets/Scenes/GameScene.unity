@@ -6414,14 +6414,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 342720e0fb688f04c8603f7c810c4e4f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ExpManager
+  dontDestroy: 0
+  expPrefabs: {fileID: 632192891306503855, guid: 4eed46a6b5c4ff64bab857ef964ea13c, type: 3}
   expMoveTargetPoint: {fileID: 1048451334}
-  expMoveSpeed: 10
+  expMoveSpeed: 5
   arcHeight: 1
-  speedAcceleration: 4
-  expPrefabs:
-  - {fileID: 632192891306503855, guid: 4eed46a6b5c4ff64bab857ef964ea13c, type: 3}
-  - {fileID: 632192891306503855, guid: 55ea027300ca9d948af749d990c7804c, type: 3}
-  - {fileID: 632192891306503855, guid: 45ee6770dcfa8a842a2dcf6088693670, type: 3}
+  speedAcceleration: 3
+  moveDelay: 0.5
+  randomSpawnRange: 1
 --- !u!1 &1970210039
 GameObject:
   m_ObjectHideFlags: 0
