@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AttachmentBombDataSO
   type: 2
   characteristicName: "\u30A2\u30BF\u30C3\u30C1\u30E1\u30F3\u30C8\u30DC\u30E0"
-  releaseCost: 100
+  releaseCost: 1000
   icon: {fileID: 21300000, guid: f2f27819b03ba744f952ab06d3b1ff19, type: 3}
   attachmentObj: {fileID: 2632060206720803830, guid: 259e1b22cb218304cabcd5133c5048ae, type: 3}
   multiEffect:

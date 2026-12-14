@@ -3101,8 +3101,11 @@ MonoBehaviour:
   otomo: {fileID: 563669650}
   skillLogic:
   - {fileID: 2128757760}
+  - {fileID: 724979913}
   - {fileID: 2071017882}
+  - {fileID: 713963945}
   - {fileID: 1223616764}
+  - {fileID: 1519887409}
   hasSkillIconHandler: {fileID: 1520268659}
 --- !u!1 &836852083
 GameObject:

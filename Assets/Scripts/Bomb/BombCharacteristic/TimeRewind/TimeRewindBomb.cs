@@ -22,10 +22,9 @@ public class TimeRewindBomb : MonoBehaviour, IBomb
         int level = Upgrader.Bomb.BombCharacteristicLevel;
 
         // 巻き戻すか判定
-        // bool isRewind = Random.value < data.RewindRate(level);
-        // if(!isRewind) return;
-
-        // ! テストで絶対に成功
+        bool isRewind = Random.value < data.RewindRate(level);
+        if(!isRewind) return;
+        
         float rewindTime = data.RewindTime(level);
         ITimeRewindEffect effect = firstHit.GetComponent<ITimeRewindEffect>();
         if(effect != null) effect.TimeRewind(rewindTime);

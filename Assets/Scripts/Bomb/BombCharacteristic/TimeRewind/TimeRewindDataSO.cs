@@ -17,7 +17,7 @@ public class TimeRewindDataSO : BombCharacteristicSO
     [Header("時間巻き戻しの効果設定")]
     [SerializeField] float rewindTime = 1f;
     [SerializeField, Range(0f, 1f)] float rewindGrowthRate = 0.1f;
-    [SerializeField, Range(0f, 0.5f)] float[] rewindRate = { 0.05f, 0.08f, 0.11f, 0.14f, 0.17f };
+    [SerializeField, Range(0f, 0.5f)] float[] rewindRate = { 0.1f, 0.14f, 0.18f, 0.22f, 0.26f };
 
     public override bool IsMaxLevel(int level) => multiEffect.IsMax(level);
     public override int GetMaxLevel() => multiEffect.MaxLevel;
