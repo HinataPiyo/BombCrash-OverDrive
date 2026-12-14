@@ -42,3 +42,8 @@ public interface IPlayerAffectable
     bool IsAffectedByPlayer { get; }
     void SetAffectedByPlayer(bool affected);
 }
+
+public interface ITimeRewindEffect
+{
+    void TimeRewind(float time);
+}

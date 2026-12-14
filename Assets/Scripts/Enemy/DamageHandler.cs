@@ -3,7 +3,7 @@ using UnityEngine;
 
 public class DamageHandler : MonoBehaviour, IAssinShield, IExposeEffect
 {
-    [SerializeField] GameObject shieldObj;
+    [SerializeField] GameObject shieldEffect;
     [SerializeField, Min(0f)] float recentDamageDuration = 0.5f;
 
     float maxDurability;
@@ -78,7 +78,7 @@ public class DamageHandler : MonoBehaviour, IAssinShield, IExposeEffect
     public void SetShield(bool active)
     {
         HasShield = active;
-        shieldObj.SetActive(active);
+        shieldEffect.SetActive(active);
         if (!active) OnShieldBreak?.Invoke(transform.position);
     }
 }

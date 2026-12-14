@@ -47,7 +47,11 @@ public class BombThrow : MonoBehaviour
         ResultManager.Instance.OnTotalingResultData += OnTimeUp;
     }
 
-    void OnDestroy() => ResultManager.Instance.OnTotalingResultData -= OnTimeUp;
+    void OnDestroy()
+    {
+        if(ResultManager.Instance != null)
+            ResultManager.Instance.OnTotalingResultData -= OnTimeUp;
+    }
 
     void OnTimeUp()
     {

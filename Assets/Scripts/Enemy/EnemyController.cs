@@ -6,7 +6,7 @@ using UnityEngine;
 using UnityEngine.Rendering;
 
 [RequireComponent(typeof(DamageHandler))]
-public class EnemyController : MonoBehaviour, IPlayerAffectable, ICountStopEffect
+public class EnemyController : MonoBehaviour, IPlayerAffectable, ICountStopEffect, ITimeRewindEffect
 {
     [Header("ダメージの受け取り担当"), SerializeField] DamageHandler damageHandler;
     [Header("時間を表示するテキスト"), SerializeField] TextMeshPro durationText;
@@ -33,6 +33,16 @@ public class EnemyController : MonoBehaviour, IPlayerAffectable, ICountStopEffec
     public bool IsCountStop { get; private set; } = false;
     public void SetCountStop(bool stop) => IsCountStop = stop;
 
+    // ---
+
+    // --- 時間巻き戻し ---
+    public void TimeRewind(float time) 
+    {
+        // 時間を巻き戻す(最大値を超えないように)
+        if(ElapsedTime + time > data.duration) ElapsedTime = data.duration;
+        else ElapsedTime += time;
+        DurationText(ElapsedTime);
+    }
     // ---
 
     public virtual void Initialize(EnemyDataSO.CopyData _data, int sortingOrder)
@@ -70,6 +80,7 @@ public class EnemyController : MonoBehaviour, IPlayerAffectable, ICountStopEffec
     {
         if (GameManager.Instance.IsGamePaused) return;
 
+        // カウント停止中は時間を減らさない
         if(!IsCountStop)
         {
             ElapsedTime -= deltaTime;

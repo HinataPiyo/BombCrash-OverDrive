@@ -4,7 +4,7 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "ChainDataSO", menuName = "BombCharacteristic/ChainDataSO")]
 public class ChainDataSO : BombCharacteristicSO
 {
-    [SerializeField] int[] chainMaxCount = { 1, 3, 5, 10, 16, 24 };
+    [SerializeField] MultiEffect multiEffect;
 
     [Header("連鎖範囲")]
     [SerializeField] float chainRadius = 1f;
@@ -12,8 +12,9 @@ public class ChainDataSO : BombCharacteristicSO
     [SerializeField] GameObject explosionEffectPrefab;
 
     public float ChainRadius(int level) => SkillUtils.GetValueByLevel(chainRadius, chainRadiusGrothRate, level);
-    public int ChainCount(int level) => chainMaxCount[level];
     public GameObject ExplosionEffectPrefab => explosionEffectPrefab;
+    public MultiEffect MultiEffect => multiEffect;
 
-    public override int GetMaxLevel() => chainMaxCount.Length - 1;
+    public override bool IsMaxLevel(int level) => multiEffect.IsMax(level);
+    public override int GetMaxLevel() => multiEffect.MaxMultiCount();
 }

@@ -103,6 +103,6 @@ public class BombController : MonoBehaviour
         AudioManager.Instance.BombExplosion();
 
         Collider2D firstHit = effect.GetFirstHitTarget();
-        if(firstHit != null) useSkill?.Detonate(firstHit.transform.position);
+        if(firstHit != null) useSkill?.Detonate(firstHit.transform);
     }
 }

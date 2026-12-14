@@ -598,7 +598,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 26d37c9b923ec7345bd92c541d95e899, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DamageHandler
-  shieldObj: {fileID: 1855407109235714097}
+  shieldEffect: {fileID: 1855407109235714097}
   recentDamageDuration: 0.5
 --- !u!114 &4091846483807794155
 MonoBehaviour:

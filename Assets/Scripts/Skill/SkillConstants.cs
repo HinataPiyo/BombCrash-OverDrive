@@ -31,6 +31,9 @@ namespace Skill.Constants
             if (level < 0 || level >= MultiCount.Length) return 1;
             return MultiCount[level];
         }
+
+        public int MaxMultiCount() => MultiCount[MultiCount.Length - 1];
+        public bool IsMax(int level) => level >= MaxMultiCount();
     }
 
     [System.Serializable]
