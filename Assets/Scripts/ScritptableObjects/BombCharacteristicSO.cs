@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public enum BombCharacteristic { None = -1, Chain, TimeRewind}
+public enum BombCharacteristic { None = -1, Chain, TimeRewind, AttachmentBomb }
 public enum State { Locked, Unlocked, Equipped }
 public abstract class BombCharacteristicSO : ScriptableObject
 {

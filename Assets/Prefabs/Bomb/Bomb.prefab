@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 1459727884359303683}
   - component: {fileID: 378737663366258609}
   - component: {fileID: 7645595239367954038}
+  - component: {fileID: 8615966990299505148}
   m_Layer: 0
   m_Name: Bomb
   m_TagString: Untagged
@@ -140,3 +141,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TimeRewindBomb
   data: {fileID: 11400000, guid: 4d76a7bce93e1794088bf96651b7a0b2, type: 2}
+--- !u!114 &8615966990299505148
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1325194240078632101}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a9b19850e7db1c749bcce803c4bd62ac, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AttachmentBomb
+  data: {fileID: 11400000, guid: 31b045eb68f0efa409f574c84f992cce, type: 2}

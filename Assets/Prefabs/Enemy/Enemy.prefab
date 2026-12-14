@@ -617,6 +617,7 @@ MonoBehaviour:
   spriteRenderer: {fileID: 8724036770208892311}
   anim: {fileID: 7052373368450283800}
   sortingGroup: {fileID: 1074175839758232664}
+  size: {x: 0.9, y: 0.75}
 --- !u!210 &1074175839758232664
 SortingGroup:
   m_ObjectHideFlags: 0

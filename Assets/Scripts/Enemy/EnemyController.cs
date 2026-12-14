@@ -15,13 +15,17 @@ public class EnemyController : MonoBehaviour, IPlayerAffectable, ICountStopEffec
     [SerializeField] protected Animator anim;
     [SerializeField] SortingGroup sortingGroup;
 
+    [Header("敵の大きさ")]
+    [SerializeField] Vector2 size;
     protected EnemyDataSO.CopyData data;
     protected List<IEnemyModule> modules = new List<IEnemyModule>();
     public float ElapsedTime { get; private set; } = 0f;
     public bool IsTimeUp { get; private set; } = false;
     public float Durability => data.durability;   // 耐久値を外部から参照できるようにするプロパティ
+    public Vector2 Size => size;
 
     public Vector2 WarpPos { get; private set; } = Vector2.zero;
+    public event System.Action OnDie;
 
     // 敵がプレイヤーから影響を受けているかのフラグとセッター ---
     public bool IsAffectedByPlayer { get; private set; } = false;
@@ -134,6 +138,7 @@ public class EnemyController : MonoBehaviour, IPlayerAffectable, ICountStopEffec
         ScoreCalculator.I.AddScore(transform.position, data.duration, Mathf.CeilToInt(ElapsedTime));
         if(data.enemyType == EnemyType.Boss) ResultManager.Instance.AddKillBoss();
         else ResultManager.Instance.AddKillEnemy(data.moveType);
+        OnDie?.Invoke();
         Destroy(gameObject);
     }
 
@@ -170,5 +175,11 @@ public class EnemyController : MonoBehaviour, IPlayerAffectable, ICountStopEffec
             return Color.Lerp(Color.yellow, Color.green, (t - 0.5f) * 2f);
 
         return Color.Lerp(Color.red, Color.yellow, t * 2f);
+    }
+
+    void OnDrawGizmos()
+    {
+        Gizmos.color = Color.red;
+        Gizmos.DrawWireCube(transform.position, size);
     }
 }

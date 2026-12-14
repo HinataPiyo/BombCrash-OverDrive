@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 86b9184b6f132204d8996c1ca315fadb, type: 3}
+  m_Name: AttachmentBombDataSO
+  m_EditorClassIdentifier: Assembly-CSharp::AttachmentBombDataSO
+  type: 2
+  characteristicName: "\u7C98\u7740\u7206\u5F3E"
+  description: 
+  releaseCost: 100
+  icon: {fileID: 21300000, guid: f2f27819b03ba744f952ab06d3b1ff19, type: 3}
+  attachmentObj: {fileID: 2632060206720803830, guid: 259e1b22cb218304cabcd5133c5048ae, type: 3}
+  multiEffect:
+    <MultiCount>k__BackingField: 010000000100000002000000030000000300000004000000i
+  explosion:
+    <Prefab>k__BackingField: {fileID: 8771362013544979817, guid: 9b2886afa325b314fbbf920db15d8e11, type: 3}
+    <DetonateCount>k__BackingField: 0
+    <ExplosionDelay>k__BackingField: 1
+    <Radius>k__BackingField: 0.3
+    <RadiusGrowthRate>k__BackingField: 0.2
+    <UseBombStrengthPercent>k__BackingField: 0.1
+    <StrengthGrowthRate>k__BackingField: 0.3

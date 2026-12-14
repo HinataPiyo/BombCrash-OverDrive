@@ -20,6 +20,7 @@ public class DamageHandler : MonoBehaviour, IAssinShield, IExposeEffect
 
     public bool HasShield { get; private set; } = false;
     public bool IsChained { get; private set; } = false;
+    public bool IsDead { get; private set; }
 
     // --- 弱点露出 ---
     float percent_exposedEffect;
@@ -42,6 +43,7 @@ public class DamageHandler : MonoBehaviour, IAssinShield, IExposeEffect
         maxDurability = _maxDurability;
         currentDurability = maxDurability;
         lastDamageTime = double.NegativeInfinity;
+        IsDead = false;
     }
 
     /// <summary>
@@ -50,7 +52,7 @@ public class DamageHandler : MonoBehaviour, IAssinShield, IExposeEffect
     /// <param name="damage">ダメージ量</param>
     public void TakeDamage(float damage)
     {
-        if (GameManager.Instance.IsGamePaused) return;
+        if (IsDead || GameManager.Instance.IsGamePaused) return;
 
         // シールドがある場合は消費してダメージ無効
         if (HasShield)
@@ -60,19 +62,21 @@ public class DamageHandler : MonoBehaviour, IAssinShield, IExposeEffect
         }
 
         currentDurability = Enemy.GetApplyDamage(maxDurability, currentDurability, damage, percent_exposedEffect);
+        bool killedByThisHit = currentDurability <= 0f;
+        if (killedByThisHit) IsDead = true;
 
         // 最近ダメージを受けたかどうか確認
         bool wasRecentlyDamaged = hasTakenDamage;
         lastDamageTime = Time.timeAsDouble;
         m_onDamage?.Invoke(transform.position, damage, wasRecentlyDamaged);
 
-        if (currentDurability <= 0f)
+        if (killedByThisHit)
         {
             m_dieAction?.Invoke();
             return;
         }
 
-        m_hitAnim?.Invoke();
+        if (!IsDead) m_hitAnim?.Invoke();
     }
 
     public void SetShield(bool active)
