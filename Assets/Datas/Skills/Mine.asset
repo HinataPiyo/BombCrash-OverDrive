@@ -20,12 +20,13 @@ MonoBehaviour:
   durationGrowthRate: 0
   spawnMargin: 0
   multiEffect:
-    <MultiCount>k__BackingField: 0200000002000000030000000300000004000000i
+    <MultiCount>k__BackingField: 0200000003000000040000000500000006000000i
   explosion:
     <Prefab>k__BackingField: {fileID: 8771362013544979817, guid: 9b2886afa325b314fbbf920db15d8e11, type: 3}
-    <DetonateCount>k__BackingField: 1
-    <ExplosionDelay>k__BackingField: 0
-    <Radius>k__BackingField: 1
+    <DetonateCount>k__BackingField: 0100000001000000020000000200000003000000i
+    <IsInitialDelay>k__BackingField: 0
+    <ExplosionDelay>k__BackingField: 0.5
+    <Radius>k__BackingField: 0.5
     <RadiusGrowthRate>k__BackingField: 0.2
     <UseBombStrengthPercent>k__BackingField: 0.2
     <StrengthGrowthRate>k__BackingField: 0.1
@@ -35,3 +36,5 @@ MonoBehaviour:
       m_Bits: 8
     <BaseRadius>k__BackingField: 0.2
     <RadiusGrowthRate>k__BackingField: 0
+  activated_MultiEffect:
+    <MultiCount>k__BackingField: 01000000030000000400000006000000080000000a000000i

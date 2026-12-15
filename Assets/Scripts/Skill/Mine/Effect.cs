@@ -5,6 +5,7 @@ namespace Skill.Mine
 {
     public class Effect : EffectBase, IAdjustScaleable, ICircleDamageable
     {
+        [SerializeField] SubEffect subEffect;
         public Vector2 CenterPosition { get => transform.position; }
         Data m_data;
         float damage;
@@ -51,10 +52,9 @@ namespace Skill.Mine
 
         protected override void Activate()
         {
-            Bomb.ExplosionEffect effect = Instantiate(m_data.Explosion.Prefab, transform.position, Quaternion.identity);
-            effect.Initialize(m_data.Explosion.ModifiedRadius(m_level.Value), damage);
+            SubEffect se = Instantiate(subEffect, CenterPosition, Quaternion.identity);
+            se.Initialize(m_level, CenterPosition, m_data.Explosion, damage);
             isActive = true;
-
             Deactivate();
         }
 
@@ -67,7 +67,7 @@ namespace Skill.Mine
         void OnDrawGizmos()
         {
             Gizmos.color = Color.red;
-            Gizmos.DrawWireSphere(transform.position, m_data.CircleTarget.BaseRadius);
+            Gizmos.DrawWireSphere(CenterPosition, m_data.CircleTarget.BaseRadius);
         }
     }
 }

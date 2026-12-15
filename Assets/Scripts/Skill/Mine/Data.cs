@@ -18,21 +18,20 @@ namespace Skill.Mine
         [Header("地雷の設定")]
         [SerializeField, Tooltip("地雷設置後の範囲")] CircleTarget circleTarget;
 
+        [Header("爆発後の設定")]
+        [SerializeField] MultiEffect activated_MultiEffect;
+
         public CircleTarget CircleTarget => circleTarget;
         public MultiEffect MultiEffect => multiEffect;
-        public Explosion Explosion => explosion;
-        
-
+        public Explosion Explosion => explosion;        
         public override string GetDescriptionByLevel(int skillLevel)
         {
             int count = MultiEffect.GetMultiCount(skillLevel);
-            float rangePercent = circleTarget.ModifiedRadius(skillLevel) * 100;
-            switch(skillLevel)
+            float radius = explosion.ModifiedRadius(skillLevel);
+            switch(count)
             {
-                case 0: return $"地雷を<color=red>{count}</color>設置する。";
-                case 1: case 2: case 3: case 4:
-                    return $"地雷を<color=red>{count}</color>設置し爆発範囲を<color=yellow>計{rangePercent}%</color>増加。威力強化。";
-                default: return "";
+                case 1: return $"地雷を<color=red>{count}</color>設置し<color=red>{explosion.ModifiedDetonateCount(skillLevel)}回</color>爆発する。";
+                default: return $"地雷を<color=red>{count}個</color>設置し範囲を<color=yellow>{radius * 100}%</color>上昇、<color=red>{explosion.ModifiedDetonateCount(skillLevel)}回</color>爆発する。";
             }
         }
     }

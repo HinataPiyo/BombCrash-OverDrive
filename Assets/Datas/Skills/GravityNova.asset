@@ -23,7 +23,7 @@ MonoBehaviour:
   pullGrowthRate: 0.2
   explosion:
     <Prefab>k__BackingField: {fileID: 3690568874182487512, guid: 9a41040882d6eca41aab63f3d9b4669b, type: 3}
-    <DetonateCount>k__BackingField: 3
+    <DetonateCount>k__BackingField: 01000000i
     <ExplosionDelay>k__BackingField: 0
     <Radius>k__BackingField: 0.3
     <RadiusGrowthRate>k__BackingField: 0.2

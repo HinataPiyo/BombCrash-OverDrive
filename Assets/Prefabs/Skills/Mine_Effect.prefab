@@ -48,6 +48,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Skill.Mine.Effect
   base_Anim: {fileID: 7186237945951215837}
   base_Sprite: {fileID: 5806370096831205570}
+  subEffect: {fileID: 7240764284676160233, guid: d8b23233efc0ed74090f0d0a3455f050, type: 3}
 --- !u!1 &4634286454849001266
 GameObject:
   m_ObjectHideFlags: 0

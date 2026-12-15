@@ -103,6 +103,7 @@ public class BombCharacteristicSelectPanel : MonoBehaviour
     public void UpdateEquippedIcon()
     {
         var equipped = Progress.Equipped;
+        if(equipped == null) return;
         equippedIcon.SetIcon(equipped.icon);
     }
 

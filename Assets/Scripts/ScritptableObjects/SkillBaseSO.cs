@@ -6,7 +6,7 @@ public enum SkillType { CountSnipe, TimeLock, GravityNova, SlowField, Mine, Expo
 
 public abstract class SkillBaseSO : ScriptableObject
 {
-    public static readonly int MaxLevel = 5;
+    public static readonly int MaxLevel = 4; // レベル1～5に対応する0始まりの最大値
     [SerializeField] EffectBase effect;
 
     [Header("基本情報")]

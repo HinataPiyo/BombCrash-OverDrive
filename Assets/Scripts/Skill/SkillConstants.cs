@@ -46,7 +46,8 @@ namespace Skill.Constants
     {
         [field: Header("爆発の設定")]
         [field: SerializeField] public Bomb.ExplosionEffect Prefab { get; private set; }
-        [field: SerializeField] public int DetonateCount { get; private set; }   // 爆発の回数
+        [field: SerializeField] public int[] DetonateCount { get; private set; } = new int[1] { 1 };   // 爆発の回数
+        [field: SerializeField] public bool IsInitialDelay { get; private set; } = true;        // 初回遅延するか
         [field: SerializeField] public float ExplosionDelay { get; private set; }   // 爆発までの遅延時間
         [field: SerializeField] public float Radius { get; private set; }
         [field: SerializeField, Range(0f, 2f)] public float RadiusGrowthRate { get; private set; }
@@ -68,8 +69,8 @@ namespace Skill.Constants
 
         public int ModifiedDetonateCount(int level)
         {
-            if (level < SkillBaseSO.MaxLevel) return 1;
-            return DetonateCount;
+            int count = DetonateCount[DetonateCount.Length == 1 ? 0 : level];
+            return count; // 1回以上は保証されている
         }
     }
 
