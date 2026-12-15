@@ -15,31 +15,35 @@ public class BombCharacteristicSelectPanel : MonoBehaviour
 
     [SerializeField] IconUI equippedIcon;
 
-    [SerializeField] BombCharacteristicSO[] characteristics;
-
     BombCharacteristicSO selectedCharacteristic;
     Dictionary<BombCharacteristicSO, Button> buttons = new Dictionary<BombCharacteristicSO, Button>();
-    static Dictionary<BombCharacteristicSO, State> States = new Dictionary<BombCharacteristicSO, State>();
+    BombCharacteristicProgress Progress => GameManager.Instance.CharacteristicProgress;
 
     void Awake()
     {
         IconUI[] icons = skillContainer.GetComponentsInChildren<IconUI>();
         foreach (var i in icons) Destroy(i.gameObject);
 
-        for (int i = 0; i < characteristics.Length; i++)
+        var characteristics = GameManager.Instance.BombCharacteristics;
+        for (int i = 0; i < characteristics.Count; i++)
         {
             int index = i;
             Button button = Instantiate(skillPrefab, skillContainer).GetComponent<Button>();
             button.GetComponent<IconUI>().SetIcon(characteristics[index].icon);
             button.onClick.AddListener(() => Select(characteristics[index]));
             buttons.Add(characteristics[index], button);
-            if (!States.ContainsKey(characteristics[index]))
-                States.Add(characteristics[index], State.Locked);
         }
 
         releaseButton.onClick.AddListener(() => ReleaseButtonOnClick());
+        GameManager.Instance.OnPlayerDataLoaded += RefreshAfterLoad;
 
         Reset();
+    }
+
+    void OnDestroy()
+    {
+        if (GameManager.Instance != null)
+            GameManager.Instance.OnPlayerDataLoaded -= RefreshAfterLoad;
     }
 
     void Reset()
@@ -72,23 +76,19 @@ public class BombCharacteristicSelectPanel : MonoBehaviour
     /// </summary>
     void ReleaseButtonOnClick()
     {
-        State s = States[selectedCharacteristic];
+        State s = Progress.GetState(selectedCharacteristic.type);
         
         switch (s)
         {
             case State.Unlocked:
                 AudioManager.Instance.ButtonClick();
-                foreach (var characteristic in new List<BombCharacteristicSO>(States.Keys))
-                {
-                    if (States[characteristic] == State.Equipped)
-                        States[characteristic] = State.Unlocked;
-                }
-                States[selectedCharacteristic] = State.Equipped;
+                Progress.Equip(selectedCharacteristic.type);
+                GameManager.Instance.RunCalculator.Bomb.SetBombCharacteristic(Progress.Equipped);
                 UpdateEquippedIcon();
                 break;
             case State.Locked:
                 AudioManager.Instance.ReleaseButtonClick();
-                States[selectedCharacteristic] = State.Unlocked;
+                Progress.Unlock(selectedCharacteristic.type);
                 ScrapResource.Sub(selectedCharacteristic.releaseCost);
                 break;
         }
@@ -98,26 +98,28 @@ public class BombCharacteristicSelectPanel : MonoBehaviour
     }
 
     /// <summary>
-    /// 装着中のアイコン更新(装着処理も)
+    /// 装着中のアイコン更新
     /// </summary>
     public void UpdateEquippedIcon()
     {
-        foreach (var s in States)
-        {
-            if (s.Value == State.Equipped)
-            {
-                equippedIcon.SetIcon(s.Key.icon);
-                GameManager.Instance.RunCalculator.Bomb.SetBombCharacteristic(s.Key);
-            }
-        }
+        var equipped = Progress.Equipped;
+        equippedIcon.SetIcon(equipped != null ? equipped.icon : null);
+    }
+
+    void RefreshAfterLoad()
+    {
+        UpdateEquippedIcon();
+        if (selectedCharacteristic != null) UpdateUI();
+        else UpdateColorByStates();
     }
 
     void UpdateUI()
     {
         // 解放していたら 装着 未開放なら 研究
         releaseCost.text = GetReleaseCost();
-        releaseButton.GetComponentInChildren<TextMeshProUGUI>().text = GetIsEquipOrRelease(States[selectedCharacteristic]);
-        releaseButton.interactable = IsButtonActive(States[selectedCharacteristic]);
+        State state = Progress.GetState(selectedCharacteristic.type);
+        releaseButton.GetComponentInChildren<TextMeshProUGUI>().text = GetIsEquipOrRelease(state);
+        releaseButton.interactable = IsButtonActive(state);
         UpdateColorByStates();
     }
 
@@ -125,7 +127,7 @@ public class BombCharacteristicSelectPanel : MonoBehaviour
     {
         foreach (var b in buttons)
         {
-            b.Value.GetComponent<Image>().color = GetColorByState(States[b.Key]);
+            b.Value.GetComponent<Image>().color = GetColorByState(Progress.GetState(b.Key.type));
         }
     }
 
@@ -161,7 +163,7 @@ public class BombCharacteristicSelectPanel : MonoBehaviour
     // 解放時のコスト取得 解放済みなら表示しない
     string GetReleaseCost()
     {
-        if (States[selectedCharacteristic] != State.Locked) return "";
+        if (Progress.GetState(selectedCharacteristic.type) != State.Locked) return "";
         return selectedCharacteristic.releaseCost.ToString("#,###");
     }
 }

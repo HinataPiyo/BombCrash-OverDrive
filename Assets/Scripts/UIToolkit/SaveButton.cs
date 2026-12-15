@@ -40,9 +40,9 @@ public class SaveButton : MonoBehaviour
 
     void OnLoad()
     {
-        PopUpText(LoadText);
         AudioManager.Instance.ButtonClick();
-        GameManager.Instance.PlayerDataLoad();
+        if (GameManager.Instance.PlayerDataLoad())
+            PopUpText(LoadText);
         RefreshLoadButton();
     }
 

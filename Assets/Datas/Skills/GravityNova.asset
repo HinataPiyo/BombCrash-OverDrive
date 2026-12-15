@@ -28,11 +28,11 @@ MonoBehaviour:
     <Radius>k__BackingField: 0.3
     <RadiusGrowthRate>k__BackingField: 0.2
     <UseBombStrengthPercent>k__BackingField: 0.5
-    <StrengthGrowthRate>k__BackingField: 0.5
+    <StrengthGrowthRate>k__BackingField: 0.25
   circleTarget:
     <TargetLayer>k__BackingField:
       serializedVersion: 2
       m_Bits: 8
     <BaseRadius>k__BackingField: 1.5
-    <RadiusGrowthRate>k__BackingField: 0.2
+    <RadiusGrowthRate>k__BackingField: 0.1
   base_SpawnMargin: 1

@@ -47,6 +47,9 @@ TagManager:
   - name: BackEffect
     uniqueID: 3668056029
     locked: 0
+  - name: WorldUI
+    uniqueID: 3524446675
+    locked: 0
   - name: Enemy
     uniqueID: 118501879
     locked: 0

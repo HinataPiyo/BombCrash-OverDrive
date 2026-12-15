@@ -3,7 +3,8 @@
     <Style src="project://database/Assets/UI%20Toolkit/Style/text_style.uss?fileID=7433441132597879392&amp;guid=4a97e3238253ed740aaee30efd77f9d2&amp;type=3#text_style"/>
     <Style src="project://database/Assets/UI%20Toolkit/Style/level-bar.uss?fileID=7433441132597879392&amp;guid=c255daf9f7e661543be8391f2c8b02ed&amp;type=3#level-bar"/>
     <Style src="project://database/Assets/UI%20Toolkit/Style/bomb-cooltime-bar.uss?fileID=7433441132597879392&amp;guid=89a5601e7c0bd5a4ba745440ba067f8d&amp;type=3#bomb-cooltime-bar"/>
-    <ui:VisualElement name="root" style="flex-grow: 1;">
+    <Style src="project://database/Assets/UI%20Toolkit/goto-home_button.uss?fileID=7433441132597879392&amp;guid=18717bba686880242800835b713c3cd8&amp;type=3#goto-home_button"/>
+    <ui:VisualElement name="root" picking-mode="Ignore" style="flex-grow: 1;">
         <ui:Label text="タイム:999s" name="elapsed-time-text" class="default-text" style="-unity-text-align: middle-left; align-self: center; width: 30%; left: 3%; -unity-font-definition: url(&quot;project://database/Assets/Fonts/CP_Revenge.ttf?fileID=12800000&amp;guid=dd2dc37ca2e0d904395af3c02d0141b7&amp;type=3#CP_Revenge&quot;); font-size: 54px; margin-top: 8px;"/>
         <ui:VisualElement name="score-container" style="align-items: center; width: 60%; flex-direction: row; align-self: center; left: 22%; height: 4%;">
             <ui:Label text="スコア:2000000" name="score-text" class="default-text" style="color: rgb(255, 218, 0); -unity-text-align: middle-center; font-size: 26px; margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0; -unity-text-outline-color: rgb(0, 0, 0); -unity-text-outline-width: 2px; -unity-font-definition: url(&quot;project://database/Assets/Fonts/CP_Revenge.ttf?fileID=12800000&amp;guid=dd2dc37ca2e0d904395af3c02d0141b7&amp;type=3#CP_Revenge&quot;);"/>
@@ -25,6 +26,16 @@
             <ui:Instance template="Temp_IconWithLabel"/>
             <ui:Instance template="Temp_IconWithLabel"/>
             <ui:Instance template="Temp_IconWithLabel"/>
+        </ui:VisualElement>
+        <ui:VisualElement name="goto-home" style="position: absolute; height: 80px; width: 80px; top: 1%; right: 1%;">
+            <ui:Button style="aspect-ratio: 1; background-color: rgba(255, 255, 255, 0); background-image: url(&quot;project://database/Assets/Sprites/UI/BackButton_Icon.png?fileID=21300000&amp;guid=7026b24d8908363439ebcadffae59e17&amp;type=3#BackButton_Icon&quot;); flex-grow: 1; border-left-color: rgba(255, 255, 255, 0); border-right-color: rgba(255, 255, 255, 0); border-top-color: rgba(255, 255, 255, 0); border-bottom-color: rgba(255, 255, 255, 0); border-top-width: 0; border-right-width: 0; border-bottom-width: 0; border-left-width: 0;"/>
+        </ui:VisualElement>
+        <ui:VisualElement name="goto-home-confirmation" picking-mode="Ignore" style="display: none; align-self: center; width: 708px; height: 355px; top: 25%; background-image: url(&quot;project://database/Assets/Sprites/UI/Panel_Normal_01.png?fileID=21300000&amp;guid=b4da0b8503b4c694589547de82f12ade&amp;type=3#Panel_Normal_01&quot;); -unity-slice-scale: 0.3px; padding-top: 90px; padding-right: 65px; padding-left: 70px; padding-bottom: 47px;">
+            <ui:Label text="本当にホームに戻りますか？" name="text" class="default-text" style="-unity-text-align: middle-center;"/>
+            <ui:VisualElement name="button-container" picking-mode="Ignore" style="flex-grow: 1; flex-direction: row; justify-content: space-around; align-items: center;">
+                <ui:Button text="はい" name="yes-button" class="goto-home_button default-text" style="background-color: rgb(221, 82, 82); border-left-color: rgb(115, 27, 25); border-right-color: rgb(115, 27, 25); border-top-color: rgb(115, 27, 25); border-bottom-color: rgb(115, 27, 25); border-top-width: 6px; border-right-width: 6px; border-bottom-width: 6px; border-left-width: 6px; font-size: 40px;"/>
+                <ui:Button text="いいえ" name="no-button" class="goto-home_button default-text" style="background-color: rgb(44, 64, 106); font-size: 40px; border-left-color: rgb(35, 32, 99); border-right-color: rgb(35, 32, 99); border-top-color: rgb(35, 32, 99); border-bottom-color: rgb(35, 32, 99); border-top-width: 3px; border-right-width: 3px; border-bottom-width: 3px; border-left-width: 3px;"/>
+            </ui:VisualElement>
         </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>

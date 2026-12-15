@@ -13,7 +13,21 @@ public class PlayerSaveData
     public int scrap;
     public UpgradeBombCalculator upgradeBomb = new UpgradeBombCalculator();
     public BombUpgradeLevels bombUpgradeLevels;
+    public CharacteristicProgress bombCharacteristics;
     public List<AudioSettings> audioSettings = new List<AudioSettings>();
+
+    [Serializable]
+    public class CharacteristicProgress
+    {
+        public List<CharacteristicState> states = new List<CharacteristicState>();
+    }
+
+    [Serializable]
+    public class CharacteristicState
+    {
+        public BombCharacteristic type;
+        public State state;
+    }
 
     [Serializable]
     public class BombUpgradeLevels

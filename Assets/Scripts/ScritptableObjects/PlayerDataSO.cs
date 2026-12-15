@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Collections.Generic;
 
 
     
@@ -15,6 +16,9 @@ public class PlayerDataSO : ScriptableObject
     [Header("爆弾設定")]
     public GameObject bombPrefab;
     public GameObject explosionPrefab;
+    [Header("爆弾特性一覧")]
+    [SerializeField] BombCharacteristicSO[] bombCharacteristics;
+    public IReadOnlyList<BombCharacteristicSO> BombCharacteristics => bombCharacteristics;
 
     public UpgradeRunCalculator InitializeUpgrader()
     {

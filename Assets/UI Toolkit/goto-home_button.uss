@@ -1,0 +1,7 @@
+:root {
+}
+
+.goto-home_button {
+    width: 236px;
+    height: 67px;
+}

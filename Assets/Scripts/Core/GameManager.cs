@@ -11,6 +11,9 @@ public class GameManager : SceneSingleton<GameManager>
     public GameState State { get; private set; }
     public event System.Action<GameState> OnGameStateChanged;
     public UpgradeRunCalculator RunCalculator { get; private set; }
+    public BombCharacteristicProgress CharacteristicProgress { get; private set; }
+    public IReadOnlyList<BombCharacteristicSO> BombCharacteristics => player.BombCharacteristics;
+    public event System.Action OnPlayerDataLoaded;
     public bool IsGamePaused => State != GameState.Playing;
 
     public void ChangeState(GameState newState)
@@ -44,6 +47,7 @@ public class GameManager : SceneSingleton<GameManager>
 
     protected override void OnSingletonAwake()
     {
+        CharacteristicProgress = new BombCharacteristicProgress(player.BombCharacteristics);
         if(RunCalculator == null)
         {
             RunCalculator = player.InitializeUpgrader();
@@ -163,6 +167,7 @@ public class GameManager : SceneSingleton<GameManager>
         int scrap = ScrapResource.Get();
 
         PlayerSaveData data = new PlayerSaveData(scrap, RunCalculator.Bomb, AudioSettingUIController.AudioInitialSettings);
+        data.bombCharacteristics = CharacteristicProgress.Capture();
         SaveManager.Save(data);
         MarkPlayerDataChanged();
     }
@@ -170,16 +175,32 @@ public class GameManager : SceneSingleton<GameManager>
     /// <summary>
     /// プレイヤーデータを読み込む（存在する場合）
     /// </summary>
-    public void PlayerDataLoad()
+    public bool PlayerDataLoad()
     {
-        if (!CanLoadPlayerData) return;
+        if (!CanLoadPlayerData) return false;
 
         PlayerSaveData data = SaveManager.Load();
         UpgradeBombCalculator bomb = data.RestoreBombUpgrades();
-        if (bomb == null) return;
-        ScrapResource.Set(data.scrap);
+        if (bomb == null) return false;
+        if (data.bombCharacteristics != null)
+        {
+            if (!CharacteristicProgress.TryRestore(data.bombCharacteristics, out string error))
+            {
+                Debug.LogError($"セーブデータをロードできません: {error}");
+                return false;
+            }
+        }
+        else
+        {
+            Debug.LogWarning("セーブデータに爆弾特性の状態がないため、現在の状態を維持します。");
+        }
+
+        bomb.SetBombCharacteristic(CharacteristicProgress.Equipped);
         RunCalculator.SetUpgradeBomb(bomb);
+        ScrapResource.Set(data.scrap);
         MarkPlayerDataChanged();
+        OnPlayerDataLoaded?.Invoke();
+        return true;
     }
 
     /// <summary>
