@@ -25,12 +25,14 @@ public class SaveButton : MonoBehaviour
 
     void OnSave()
     {
+        AudioManager.Instance.ButtonClick();
         GameManager.Instance.PlayerDataSave();
         RefreshLoadButton();
     }
 
     void OnLoad()
     {
+        AudioManager.Instance.ButtonClick();
         GameManager.Instance.PlayerDataLoad();
         RefreshLoadButton();
     }

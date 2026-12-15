@@ -2203,6 +2203,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 619050753923612700, guid: 2ae83e2e3a254264f94d1d1e0c5aa1af, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 17.400024
+      objectReference: {fileID: 0}
     - target: {fileID: 716798328741367194, guid: 2ae83e2e3a254264f94d1d1e0c5aa1af, type: 3}
       propertyPath: m_AnchorMax.y
       value: 1
@@ -2301,7 +2305,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1025389384478676739, guid: 2ae83e2e3a254264f94d1d1e0c5aa1af, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -67.5
+      value: -71.5335
+      objectReference: {fileID: 0}
+    - target: {fileID: 1549792495748444102, guid: 2ae83e2e3a254264f94d1d1e0c5aa1af, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2040286821654415607, guid: 2ae83e2e3a254264f94d1d1e0c5aa1af, type: 3}
       propertyPath: m_AnchorMax.y
@@ -2317,7 +2325,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2040286821654415607, guid: 2ae83e2e3a254264f94d1d1e0c5aa1af, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -22.5
+      value: -23.8445
+      objectReference: {fileID: 0}
+    - target: {fileID: 2205580013208656278, guid: 2ae83e2e3a254264f94d1d1e0c5aa1af, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -7.411621
       objectReference: {fileID: 0}
     - target: {fileID: 2612196753586389982, guid: 2ae83e2e3a254264f94d1d1e0c5aa1af, type: 3}
       propertyPath: m_AnchorMax.y
@@ -2337,7 +2349,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3253278137949579354, guid: 2ae83e2e3a254264f94d1d1e0c5aa1af, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -112.5
+      value: -119.222496
       objectReference: {fileID: 0}
     - target: {fileID: 3912053644544514182, guid: 2ae83e2e3a254264f94d1d1e0c5aa1af, type: 3}
       propertyPath: m_AnchorMax.y

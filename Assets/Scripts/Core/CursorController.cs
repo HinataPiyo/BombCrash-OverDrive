@@ -16,21 +16,26 @@ public class CursorController : VirtualMouseInput
     /// <param name="visible">表示するか</param>
     public void SetVisibility(bool visible)
     {
+        bool restorePosition = visible && !cursorGraphic.enabled;
+        bool useMousePosition = restorePosition && IsMouseActive();
+        Vector2 mousePosition = useMousePosition ? Mouse.current.position.ReadValue() : Vector2.zero;
+
+        enabled = visible;
+        Cursor.visible = false;
+        cursorGraphic.enabled = visible;
+
         // 再表示時、マウス使用中は再配置せずマウス位置に合わせ、それ以外は定位置に置く
-        if (visible && !cursorGraphic.enabled)
+        if (restorePosition)
         {
-            if (IsMouseActive())
+            if (useMousePosition)
             {
-                SetCursorPosition(Mouse.current.position.ReadValue());
+                SetCursorPosition(mousePosition);
             }
             else
             {
                 MoveCursorToScreenCenter();
             }
         }
-
-        Cursor.visible = false;
-        cursorGraphic.enabled = visible;
     }
 
     // 直近の入力がマウスか（ゲームパッド未接続、またはマウスの方が新しい）
