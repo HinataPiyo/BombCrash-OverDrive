@@ -368,7 +368,7 @@ public class SpawnScheduleVisualizerWindow : EditorWindow
         var sigIntervalProp = soSerialized.FindProperty("significantlyDifficultyTimeInterval");
         var sigIncrementProp = soSerialized.FindProperty("significantlyDifficultyIncrement");
 
-        var controller = Object.FindFirstObjectByType<EnemySpawnController>();
+        var controller = FindAnyObjectByType<EnemySpawnController>();
         var bossDelayProp = controller != null
             ? new SerializedObject(controller).FindProperty("bossSpawnDelay")
             : null;
