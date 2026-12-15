@@ -14,6 +14,10 @@ public class SpawnScheduleSO : ScriptableObject
     [SerializeField, Min(0.01f)] float spawnIntervalResetInterval = 60f; // スポーン間隔をリセットする間隔
     [SerializeField, Min(0f)] float defaultSpawnIntervalDecrement = 0.5f; // リセットごとの基準間隔の減少量
 
+    [Header("大幅難易度")]
+    [SerializeField, Min(0.01f)] float significantlyDifficultyTimeInterval = 300f; // 大幅に難しくなる時間間隔
+    [SerializeField, Min(0f)] float significantlyDifficultyIncrement = 0.5f; // 間隔ごとの倍率の増加量
+
     [Header("ボス")]
     [SerializeField] EnemyDataSO bossData;
     [SerializeField] float bossSpawnInterval = 60f;
@@ -36,17 +40,23 @@ public class SpawnScheduleSO : ScriptableObject
     }
 
     /// <summary>
-    /// 経過時間に応じた耐久力の増加を取得する
-     /// 経過時間が長くなるほど敵の耐久力が増加し、ゲームの難易度が上がるようにする
-     /// 例えば、経過時間が10秒ごとに耐久力を10%増加させるなどの実装が考えられる
+    /// 経過時間に応じた通常敵の耐久力に、大幅難易度の倍率を適用する。
     /// </summary>
     /// <param name="baseDurability">敵の基本耐久力</param>
     /// <param name="elapsedTime">経過時間</param>
     public float GetIncrementedDurability(float baseDurability, float elapsedTime)
     {
-        // 経過時間に応じて耐久力を増加させる
         int increments = Mathf.FloorToInt(elapsedTime / difficultyIncreaseInterval);
-        return baseDurability * (1 + durabilityIncrement * increments);
+        return baseDurability * (1 + durabilityIncrement * increments) * GetSignificantDifficultyMultiplier(elapsedTime);
+    }
+
+    float GetSignificantDifficultyMultiplier(float elapsedTime)
+    {
+        if (significantlyDifficultyTimeInterval <= 0f)
+            throw new System.InvalidOperationException("The significant difficulty interval must be greater than zero.");
+
+        int increments = Mathf.FloorToInt(elapsedTime / significantlyDifficultyTimeInterval);
+        return 1f + significantlyDifficultyIncrement * increments;
     }
 
     /// <summary>
@@ -86,7 +96,8 @@ public class SpawnScheduleSO : ScriptableObject
     public float GetBossSpawnInterval() { return bossSpawnInterval; }
 
     /// <summary>
-    /// 出現回数に応じて基本耐久力に増加分を加算する。初回の出現回数は1。
+    /// 出現回数に応じた耐久力に、大幅難易度の倍率を適用する。初回の出現回数は1。
     /// </summary>
-    public float GetBossDurability(float baseDurability, int spawnCount) => baseDurability * (1f + bossGrowthDurability * spawnCount);
+    public float GetBossDurability(float baseDurability, int spawnCount, float elapsedTime) =>
+        baseDurability * (1f + bossGrowthDurability * spawnCount) * GetSignificantDifficultyMultiplier(elapsedTime);
 }

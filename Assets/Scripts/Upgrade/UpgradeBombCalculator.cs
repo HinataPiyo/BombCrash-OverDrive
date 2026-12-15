@@ -1,4 +1,5 @@
 using GlobalConstants;
+using UnityEngine;
 
 [System.Serializable]
 public class UpgradeBombCalculator
@@ -121,7 +122,17 @@ public class UpgradeBombCalculator
     static readonly float RawStrength = 10f;
     public float GetStrengthByLevel() => RawStrength + 0.8f * StrengthLevel.Value;
     static readonly int BaseStrengthCost = 250;
-    public int GetStrengthCost() => BaseStrengthCost + 15 * StrengthLevel.Value;
+    static readonly int MaxStrengthCost = 10000;
+    static readonly int StrengthCostLinearIncrement = 15;
+    // 7分プレイの報酬を目安に、最終強化を10,000以内に抑えつつ後半の費用を増やす。
+    public int GetStrengthCost()
+    {
+        int maxPurchasableLevel = MaxLevelStrength - 1;
+        int level = Mathf.Min(StrengthLevel.Value, maxPurchasableLevel);
+        float progress = (float)level / maxPurchasableLevel;
+        int growth = MaxStrengthCost - BaseStrengthCost - StrengthCostLinearIncrement * maxPurchasableLevel;
+        return BaseStrengthCost + StrengthCostLinearIncrement * level + Mathf.RoundToInt(growth * Mathf.Pow(progress, 4));
+    }
     public string GetStringStrength() => GetStrengthByLevel() + "dmg";
 #endregion
 

@@ -171,7 +171,7 @@ public class EnemySpawnController : SceneSingleton<EnemySpawnController>, IResul
         if (type == EnemyType.Boss)
         {
             spawnPos = SpawnArea.GetCenter();
-            data.durability = spawnSchedule.GetBossDurability(data.durability, bossSpawnCount);
+            data.durability = spawnSchedule.GetBossDurability(data.durability, bossSpawnCount, ElapsedTime);
         }
         else
         {
