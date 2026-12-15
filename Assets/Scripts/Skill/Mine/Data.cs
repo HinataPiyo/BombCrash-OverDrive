@@ -27,12 +27,8 @@ namespace Skill.Mine
         public override string GetDescriptionByLevel(int skillLevel)
         {
             int count = MultiEffect.GetMultiCount(skillLevel);
-            float radius = explosion.ModifiedRadius(skillLevel);
-            switch(count)
-            {
-                case 1: return $"地雷を<color=red>{count}</color>設置し<color=red>{explosion.ModifiedDetonateCount(skillLevel)}回</color>爆発する。";
-                default: return $"地雷を<color=red>{count}個</color>設置し範囲を<color=yellow>{radius * 100}%</color>上昇、<color=red>{explosion.ModifiedDetonateCount(skillLevel)}回</color>爆発する。";
-            }
+            float diameter = explosion.ModifiedRadius(skillLevel) * 2f;
+            return $"地雷を<color=red>{count}個</color>設置。各地雷が範囲<color=yellow>{diameter:0.##}m</color>で<color=red>{explosion.ModifiedDetonateCount(skillLevel)}回</color>爆発。";
         }
     }
 }

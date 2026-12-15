@@ -21,12 +21,7 @@ namespace Skill.Expose
         public override string GetDescriptionByLevel(int skillLevel)
         {
             float amountPercent = ExposeAmount(skillLevel) * 100;
-            switch(skillLevel)
-            {
-                case 0: return $"敵の弱点を露出させ凍結しやすくする。露出率<color=red>{amountPercent}%</color>。";
-                case 1: case 2: case 3: case 4: return $"敵の弱点を露出する。露出率<color=red>計{amountPercent}%</color>。";
-                default: return "";
-            }
+            return $"場の敵の弱点を露出し、受けるダメージを増加。露出率<color=red>{amountPercent:0.##}%</color>。";
         }
 
     }

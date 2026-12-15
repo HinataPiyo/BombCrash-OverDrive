@@ -244,22 +244,24 @@ public class EnemySpawnController : SceneSingleton<EnemySpawnController>, IResul
 
     #region EnemyGetter
     /// <summary>
-    /// 耐久力の低い敵を指定した数だけ取得する
+    /// 残りカウントの低い敵を指定した数だけ取得する
     /// </summary>
     /// <param name="getEnemyAmount">取得したい敵の数</param>
     /// <returns></returns>
-    public List<EnemyController> GetLowerDurabilityEnemies(int getEnemyAmount)
+    public List<EnemyController> GetLowerCountEnemies(int getEnemyAmount)
     {
-        List<EnemyController> lowerDurabilityEnemies = new List<EnemyController>();
-        // 耐久力の低い順に敵をソートする
-        spawnedEnemies.Sort((a, b) => a.Durability.CompareTo(b.Durability));
-        // ソートされたリストから指定された数だけ耐久力の低い敵を取得する
-        // Mathf.Minの使用方法：取得したい敵の数とスポーンされている敵の数を比較して、少ない方を上限としてループする
-        for (int i = 0; i < Mathf.Min(getEnemyAmount, spawnedEnemies.Count); i++)
+        List<EnemyController> sortedEnemies = new List<EnemyController>();
+        foreach (EnemyController enemy in spawnedEnemies)
         {
-            lowerDurabilityEnemies.Add(spawnedEnemies[i]);
+            if (enemy != null)
+                sortedEnemies.Add(enemy);
         }
-        return lowerDurabilityEnemies;
+        sortedEnemies.Sort((a, b) => a.ElapsedTime.CompareTo(b.ElapsedTime));
+
+        List<EnemyController> lowerCountEnemies = new List<EnemyController>();
+        for (int i = 0; i < Mathf.Min(getEnemyAmount, sortedEnemies.Count); i++)
+            lowerCountEnemies.Add(sortedEnemies[i]);
+        return lowerCountEnemies;
     }
 
     public List<EnemyController> GetNotCountStopEnemies(int getEnemyAmount)

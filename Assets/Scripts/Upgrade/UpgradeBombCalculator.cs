@@ -162,7 +162,7 @@ public class UpgradeBombCalculator
     public float GetExplosionRadiusByLevel() => ExplosionRadiusValues[ExplosionRadiusLevel.Value];
     public static readonly int[] ExplosionRadiusCost = { 350, 475, 650, 850, 850 };
     public int GetExplosionRadiusCost() => ExplosionRadiusCost[ExplosionRadiusLevel.Value];
-    public string GetStringExplosionRadius() => GetExplosionRadiusByLevel() + "m";
+    public string GetStringExplosionRadius() => $"{GetExplosionRadiusByLevel() * 2f:0.##}m";
 #endregion
 
     public void SetBombCharacteristic(BombCharacteristicSO so) => CharacteristicSO = so;

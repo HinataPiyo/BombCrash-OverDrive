@@ -22,14 +22,9 @@ namespace Skill.GravityNova
 
         public override string GetDescriptionByLevel(int skillLevel)
         {
-            float forcePercent = PullForce(skillLevel) * 100;
-            switch (skillLevel)
-            {
-                case 0: return "ランダムな位置に渦を発生させ敵を引き寄せる。その後爆発する。";
-                case 1: case 2: case 3: case 4:
-                    return $"引き寄せる力を<color=red>計{forcePercent}%</color>増加。効果範囲・威力強化。";
-                default: return "";
-            }
+            float diameter = circleTarget.ModifiedRadius(skillLevel) * 2f;
+            float force = PullForce(skillLevel);
+            return $"範囲<color=yellow>{diameter:0.##}m</color>の渦を発生させ敵を引き寄せて爆発。吸引力<color=red>{force:0.##}</color>。";
         }
     }
 }

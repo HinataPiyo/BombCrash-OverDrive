@@ -4,8 +4,8 @@ using Skill.Constants;
 namespace Skill.CountSnipe
 {
     /// <summary>
-    /// 敵のカウントが低いほどダメージが増加するスキル。
-    /// カウントが低い敵を狙う
+    /// 敵の残りカウントが低いほどダメージが増加するスキル。
+    /// 残りカウントが低い敵を狙う
     /// レベルが上がるにつれ狙える数が増える
     /// </summary>
     [CreateAssetMenu(fileName = "CountSnipe", menuName = "SkillData/CountSnipe")]
@@ -20,7 +20,7 @@ namespace Skill.CountSnipe
         public override string GetDescriptionByLevel(int skillLevel)
         {
             int count = multiEffect.GetMultiCount(skillLevel);
-            return $"カウントが低い敵を<color=red>{count}体</color>狙う。カウントが低いほど威力強化。";
+            return $"カウントの低い敵を<color=red>最大{count}体</color>狙う。カウントが低いほど威力上昇。";
         }
     }
 }

@@ -15,12 +15,10 @@ namespace Skill.CountSnipe
         public override void FireSkill()
         {
             int targetCount = data.MultiEffect.GetMultiCount(CurrentLevel.Value);   // 現在のレベルに応じた狙う敵の数を取得
-            List<EnemyController> targets = EnemySpawnController.Instance.GetLowerDurabilityEnemies(targetCount);   // カウントが低い敵を取得
+            List<EnemyController> targets = EnemySpawnController.Instance.GetLowerCountEnemies(targetCount);
             int count = 0;
             foreach (var target in targets)
             {
-                // ここでtargetに対してダメージを与える処理を実装する
-                // ダメージ量は、targetのカウントが低いほど増加するようにdataから計算して取得する
                 if (target != null)
                 {
                     float damage = CalculateDamage(target);
@@ -33,17 +31,14 @@ namespace Skill.CountSnipe
         }
 
         /// <summary>
-        /// ダメージの計算ロジック。
-        /// 例えば、data.Powerの基本ダメージに、
-        /// targetのカウントの逆数を掛けるなどして、
-        /// カウントが低いほどダメージが増加するようにする。
+        /// 残りカウントが低いほどダメージが増加する。
         /// </summary>
         /// <param name="target"></param>
         /// <returns></returns>
         float CalculateDamage(EnemyController target)
         {
             float baseDamage = data.Explosion.ModifiedStrength(GetBaseStrength(), CurrentLevel.Value);   // 基本ダメージを取得
-            float damageMultiplier = 1f / (target.Durability + 1);   // カウントが低いほどダメージが増加するように逆数を計算
+            float damageMultiplier = 1f / (Mathf.Max(0f, target.ElapsedTime) + 1f);
             return baseDamage * (1f + damageMultiplier);       // 最終的なダメージを計算して返す
         }
     }
