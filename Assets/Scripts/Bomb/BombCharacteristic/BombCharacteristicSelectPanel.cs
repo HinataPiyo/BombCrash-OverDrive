@@ -63,9 +63,7 @@ public class BombCharacteristicSelectPanel : MonoBehaviour
         selectedCharacteristic = characteristic;
         skillName.text = characteristic.characteristicName;
         skillDescription.text = characteristic.GetDescription();
-        bool hasEnoughScrap = ScrapResource.Has(selectedCharacteristic.releaseCost);
-        releaseButton.interactable = hasEnoughScrap;
-
+       
         UpdateUI();
     }
 
@@ -153,7 +151,19 @@ public class BombCharacteristicSelectPanel : MonoBehaviour
     // ボタンが有効かどうか
     bool IsButtonActive(State s)
     {
-        return s != State.Equipped;
+        // ロック中の場合、スクラップの量を確認する
+        if(s == State.Locked)
+        {
+            bool hasEnoughScrap = ScrapResource.Has(selectedCharacteristic.releaseCost);
+            releaseButton.interactable = hasEnoughScrap;
+
+            return hasEnoughScrap;
+        }
+        else
+        {
+            releaseButton.interactable = true;
+            return true;
+        }
     }
 
     // 解放時のコスト取得 解放済みなら表示しない

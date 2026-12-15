@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Audio;
 using UnityEngine.UI;
@@ -16,15 +17,40 @@ public class AudioSettingUIController : MonoBehaviour
     [SerializeField] AudioSetting[] settings;
     [SerializeField] AudioMixer mixer;
 
-    static readonly float DefaultVolume = 0.2f;
     public static event System.Action<AudioVolumeType, float> OnSaveAudio;
+
+    public static List<PlayerSaveData.AudioSettings> AudioInitialSettings = new List<PlayerSaveData.AudioSettings>()
+    {
+        new PlayerSaveData.AudioSettings() { type = AudioVolumeType.Master, volume = 0.8f },
+        new PlayerSaveData.AudioSettings() { type = AudioVolumeType.BGM, volume = 0.2f },
+        new PlayerSaveData.AudioSettings() { type = AudioVolumeType.SE, volume = 0.2f }
+    };
+
+    public static void InitializeMixer(AudioMixer audioMixer)
+    {
+        foreach(var setting in AudioInitialSettings)
+            SetMixerVolume(audioMixer, setting.type, GetSavedVolume(setting.type));
+    }
+
+    static float GetSavedVolume(AudioVolumeType type)
+    {
+        var init = AudioInitialSettings.Find(x => x.type == type);
+        return Mathf.Clamp01(PlayerPrefs.GetFloat(type.ToString(), init.volume));
+    }
+
+    static void SetMixerVolume(AudioMixer audioMixer, AudioVolumeType type, float volume)
+    {
+        float decibels = volume <= 0f ? -80f : Mathf.Max(-80f, Mathf.Log10(volume) * 20f);
+        if(!audioMixer.SetFloat(type.ToString(), decibels))
+            Debug.LogError($"Audio mixer parameter '{type}' was not found.", audioMixer);
+    }
 
     void Start()
     {
         foreach(var s in settings)
         {
-            s.slider.value = PlayerPrefs.GetFloat(s.type.ToString(), DefaultVolume);
-            mixer.SetFloat(s.type.ToString(), Mathf.Log10(s.slider.value) * 20);
+            s.slider.value = GetSavedVolume(s.type);
+            SetMixerVolume(mixer, s.type, s.slider.value);
 
             s.slider.onValueChanged.AddListener(v => UpdateVolume(s.type));
         }
@@ -37,7 +63,7 @@ public class AudioSettingUIController : MonoBehaviour
     void UpdateVolume(AudioVolumeType type)
     {
         var s = System.Array.Find(settings, x => x.type == type);
-        mixer.SetFloat(type.ToString(), Mathf.Log10(s.slider.value) * 20);
+        SetMixerVolume(mixer, type, s.slider.value);
         PlayerPrefs.SetFloat(type.ToString(), s.slider.value);
         OnSaveAudio?.Invoke(type, s.slider.value);
     }

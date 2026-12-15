@@ -15,12 +15,14 @@ public class GameManager : SceneSingleton<GameManager>
 
     public bool IsGamePaused => State != GameState.Playing;
 
-    List<PlayerSaveData.AudioSettings> audioSettings = new List<PlayerSaveData.AudioSettings>()
+    public List<PlayerSaveData.AudioSettings> audioSettings = new List<PlayerSaveData.AudioSettings>()
     {
-        new PlayerSaveData.AudioSettings() { type = AudioSettingUIController.AudioVolumeType.Master, volume = 0.2f },
-        new PlayerSaveData.AudioSettings() { type = AudioSettingUIController.AudioVolumeType.BGM, volume = 0.2f },
-        new PlayerSaveData.AudioSettings() { type = AudioSettingUIController.AudioVolumeType.SE, volume = 0.2f }
+        AudioSettingUIController.AudioInitialSettings[0],
+        AudioSettingUIController.AudioInitialSettings[1],
+        AudioSettingUIController.AudioInitialSettings[2]
     };
+
+    
 
     protected override void OnSingletonAwake()
     {
@@ -51,7 +53,7 @@ public class GameManager : SceneSingleton<GameManager>
     {
         int scrap = ScrapResource.Get();
 
-        PlayerSaveData data = new PlayerSaveData(scrap, RunCalculator.Bomb, audioSettings);
+        PlayerSaveData data = new PlayerSaveData(scrap, RunCalculator.Bomb, AudioSettingUIController.AudioInitialSettings);
         SaveManager.Save(data);
         canSaveDataLoad = false;        // 最新の状態なので読み込み不要のため
     }

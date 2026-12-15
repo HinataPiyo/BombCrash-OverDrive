@@ -24,6 +24,17 @@ public class AudioManager : SceneSingleton<AudioManager>
         bgmVolume = bgmAudioSource.volume;
     }
 
+    void Start()
+    {
+        if(bgmAudioSource.outputAudioMixerGroup == null)
+        {
+            Debug.LogError("BGM audio source has no output audio mixer group.", this);
+            return;
+        }
+
+        AudioSettingUIController.InitializeMixer(bgmAudioSource.outputAudioMixerGroup.audioMixer);
+    }
+
     public void PlaySE(SceneChangeManager.SceneName name, string tag)
     {
         AudioDataSO audioData = name == SceneChangeManager.SceneName.Home ? homeAudioData : battleAudioData;
@@ -248,6 +259,11 @@ public class AudioManager : SceneSingleton<AudioManager>
     public void UpgradeButtonClick()
     {
         PlaySE(SceneChangeManager.SceneName.Home, "UpgradeButtonClick");
+    }
+
+    public void SkillReroll()
+    {
+        PlaySE(SceneChangeManager.SceneName.Game, "SkillReroll");
     }
 
 }

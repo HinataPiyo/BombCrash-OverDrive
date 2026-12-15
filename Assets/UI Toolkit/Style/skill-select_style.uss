@@ -8,3 +8,20 @@
     border-top-color: rgb(200, 46, 46);
     border-bottom-color: rgb(200, 46, 46);
 }
+
+.reroll-button {
+    transition-duration: 0.5s;
+    transition-timing-function: ease-out-bounce;
+}
+
+.reroll-button:hover {
+    scale: 1.05 1.05;
+    transition-duration: 0.1s;
+    transition-timing-function: ease-out;
+}
+
+.reroll-button:active {
+    scale: 1 1;
+    transition-timing-function: ease-out-bounce;
+    transition-duration: 0.2s;
+}

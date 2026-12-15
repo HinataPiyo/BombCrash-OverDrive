@@ -7,16 +7,9 @@ using System.IO;
 public class PlayerSaveData
 {
     public int scrap;
-    public BombCharacteristicSO bombCharacteristic;
     public UpgradeBombCalculator upgradeBomb = new UpgradeBombCalculator();
     public List<AudioSettings> audioSettings = new List<AudioSettings>();
 
-    [Serializable]
-    public class BombUpgrade
-    {
-        public UpgradeBombCalculator.UpgradeType type;
-        public int level;
-    }
 
     [Serializable]
     public class AudioSettings
