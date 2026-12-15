@@ -17,6 +17,7 @@ public class SpawnScheduleSO : ScriptableObject
     [Header("ボス")]
     [SerializeField] EnemyDataSO bossData;
     [SerializeField] float bossSpawnInterval = 60f;
+    [SerializeField, Range(0f, 1f)] float bossGrowthDurability = 0.25f;
     
 
     /// <summary>
@@ -83,4 +84,9 @@ public class SpawnScheduleSO : ScriptableObject
     public EnemyDataSO GetBossData() => bossData;
 
     public float GetBossSpawnInterval() { return bossSpawnInterval; }
+
+    /// <summary>
+    /// 出現回数に応じて基本耐久力に増加分を加算する。初回の出現回数は1。
+    /// </summary>
+    public float GetBossDurability(float baseDurability, int spawnCount) => baseDurability * (1f + bossGrowthDurability * spawnCount);
 }

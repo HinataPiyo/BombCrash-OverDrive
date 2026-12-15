@@ -15,6 +15,8 @@ public class EnemyBossSummonEnemiesHandler : MonoBehaviour
     List<IMoveSpeedEffect> speedUpTargets = new List<IMoveSpeedEffect>();
     List<IAssinShield> shieldTargets = new List<IAssinShield>();
 
+
+
     void Awake()
     {
         ctrl = GetComponent<EnemyBossController>();
@@ -56,10 +58,15 @@ public class EnemyBossSummonEnemiesHandler : MonoBehaviour
 #region Shield
     public void ApplyShield()
     {
-        foreach(var e in ctrl.summoned)
+        int count = ctrl.GetShieldAssignCountBySummonCount();
+        shieldTargets.Clear();
+        for(int i = 0; i < count && i < ctrl.summoned.Count; i++)
         {
+            EnemyController e = ctrl.summoned[i];
             if(e == null) continue;
-            shieldTargets.AddRange(e.GetComponents<IAssinShield>());
+            
+            IAssinShield s = e.GetComponent<IAssinShield>();
+            if(s != null) shieldTargets.Add(s);
         }
         foreach(var s in shieldTargets) s.SetShield(true);
     }

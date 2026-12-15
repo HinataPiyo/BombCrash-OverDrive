@@ -98,7 +98,7 @@ public class SkillSelectPanel : PanelUIBehaviour
             Action callback = () =>
             {
                 Hide();
-                AudioManager.Instance.ButtonClick();
+                AudioManager.Instance.SkillSelected();
                 SkillType type = card.Logic.GetSkillData<SkillBaseSO>().SkillType;
                 skillHandler.AcquireSkill(type);
             };

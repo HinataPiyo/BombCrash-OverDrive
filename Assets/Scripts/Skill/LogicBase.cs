@@ -26,6 +26,10 @@ namespace Skill
         public Level CurrentLevel { get; protected set; } = new Level(0, SkillBaseSO.MaxLevel);
         public T GetSkillData<T>() where T : SkillBaseSO => Data as T;
 
+        void Awake()
+        {
+            elapsedTime = Data.cooldown;        // 初期化でクールダウン済みにする
+        }
 
         // 派生クラスで実装しCooldown()を呼び出し、HnadlerでUpdateCooldown()を呼び出す形にする
         public void UpdateCooldown() => Cooldown();

@@ -27,6 +27,12 @@ MonoBehaviour:
     clip: {fileID: 8300000, guid: 5f0a5c61516bf854397f42062538388c, type: 3}
   - tag: "\u30DC\u30B9\u6483\u7834"
     clip: {fileID: 8300000, guid: 2413417de9f34a048bf0ddbec91687ea, type: 3}
+  - tag: SkillReroll
+    clip: {fileID: 8300000, guid: afb74445df6eaf849a6c5e1cc8e095a2, type: 3}
+  - tag: LevelUp
+    clip: {fileID: 8300000, guid: 976368127334c7e4d9703711eec64c91, type: 3}
+  - tag: SkillSelected
+    clip: {fileID: 8300000, guid: 8d2ff668843b2844eb2908ddc6d7919d, type: 3}
   bgmClipDatas:
   - tag: Battle
     clip: {fileID: 8300000, guid: 7fe074d78616b014991cbcf037eefcee, type: 3}

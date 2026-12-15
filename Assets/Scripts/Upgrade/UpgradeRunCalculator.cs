@@ -51,10 +51,11 @@ public class UpgradeRunCalculator
     public void LevelUp()
     {
         PlayerCurrentLevel.LevelUp();
-        OnLevelUp?.Invoke();
 
-        if (Bomb.CharacteristicSO == null) return;
-        Bomb.BombCharacteristicLevelUp(PlayerCurrentLevel.Value);
+        if (Bomb.CharacteristicSO != null)
+            Bomb.BombCharacteristicLevelUp(PlayerCurrentLevel.Value);
+
+        OnLevelUp?.Invoke();
     }
 
     public void Reset()
@@ -63,5 +64,7 @@ public class UpgradeRunCalculator
         {
             PlayerCurrentLevel.Reset();
         }
+
+        if(Bomb != null) Bomb.ResetLevel();
     }
 }

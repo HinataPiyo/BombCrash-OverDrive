@@ -37,7 +37,7 @@ namespace GlobalConstants
         /// <param name="damage">ダメージ</param>
         /// <param name="mul">倍率</param>
         /// <returns>適用後の耐久</returns>
-        public static float GetApplyDamage(float maxDurability, float durability, float damage, float mul = 0f)
+        public static float GetDurabilityAfterDamage(float maxDurability, float durability, float damage, float mul = 0f)
         {
             return Mathf.Clamp(durability - damage * (1f + mul), 0f, maxDurability);
         }

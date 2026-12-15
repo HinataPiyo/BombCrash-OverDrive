@@ -6,13 +6,19 @@ public class SaveButton : MonoBehaviour
     [SerializeField] Button seveButton;
     [SerializeField] Button loadButton;
 
+    [SerializeField] TextUI text;
+
+    static readonly string SaveText = "セーブしました";
+    static readonly string LoadText = "ロードしました";
+
     void Start()
     {
         seveButton.onClick.AddListener(OnSave);
         loadButton.onClick.AddListener(OnLoad);
         RefreshLoadButton();
 
-        GameManager.Instance.OnSaveDataLoadBlocked += RefreshLoadButton;
+        GameManager.Instance.OnSaveAvailabilityChanged += RefreshLoadButton;
+        SaveManager.OnSaveStateChanged += RefreshLoadButton;
     }
 
     void OnDestroy()
@@ -20,11 +26,13 @@ public class SaveButton : MonoBehaviour
         if (seveButton != null) seveButton.onClick.RemoveListener(OnSave);
         if (loadButton != null) loadButton.onClick.RemoveListener(OnLoad);
         if(GameManager.Instance != null)
-            GameManager.Instance.OnSaveDataLoadBlocked -= RefreshLoadButton;
+            GameManager.Instance.OnSaveAvailabilityChanged -= RefreshLoadButton;
+        SaveManager.OnSaveStateChanged -= RefreshLoadButton;
     }
 
     void OnSave()
     {
+        PopUpText(SaveText);
         AudioManager.Instance.ButtonClick();
         GameManager.Instance.PlayerDataSave();
         RefreshLoadButton();
@@ -32,16 +40,22 @@ public class SaveButton : MonoBehaviour
 
     void OnLoad()
     {
+        PopUpText(LoadText);
         AudioManager.Instance.ButtonClick();
         GameManager.Instance.PlayerDataLoad();
         RefreshLoadButton();
     }
 
-    // セーブデータが無いときはLoadを押せないようにする
+    void PopUpText(string msg)
+    {
+        text.enabled = true;
+        text.SetText(msg);
+        text.GetComponent<Animator>().SetTrigger("popup");
+    }
+
     void RefreshLoadButton() 
     {
-        bool canLoad = GameManager.Instance.CanLoadPlayerData;
-        seveButton.interactable = !canLoad;     // ロードできないときは何かしら変更があったためSave可能
-        loadButton.interactable = canLoad;      // ロードできる場合は、何も変更していなくて、SaveDataがある場合に可能
+        seveButton.interactable = GameManager.Instance.CanSavePlayerData;
+        loadButton.interactable = GameManager.Instance.CanLoadPlayerData;
     }
 }

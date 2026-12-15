@@ -30,9 +30,9 @@ public class GameManager : SceneSingleton<GameManager>
     // ---
 
     // --- セーブ関連 ---
-    bool canSaveDataLoad = true;
-    public bool SaveDataLoadBlock() { canSaveDataLoad = false; OnSaveDataLoadBlocked?.Invoke(); return false; }
-    public event System.Action OnSaveDataLoadBlocked;
+    bool saveDataLoadedOrChanged;
+    public void MarkPlayerDataChanged() { saveDataLoadedOrChanged = true; OnSaveAvailabilityChanged?.Invoke(); }
+    public event System.Action OnSaveAvailabilityChanged;
     public List<PlayerSaveData.AudioSettings> audioSettings = new List<PlayerSaveData.AudioSettings>()
     {
         AudioSettingUIController.AudioInitialSettings[0],
@@ -71,6 +71,11 @@ public class GameManager : SceneSingleton<GameManager>
         AudioSettingUIController.OnSaveAudio -= OnSaveAudio;
         deviceInput.performed -= OnDeviceInput;
         deviceInput.Dispose();
+    }
+
+    void Start()
+    {
+        ScrapResource.Add(10000);
     }
 
     void Update()
@@ -145,9 +150,10 @@ public class GameManager : SceneSingleton<GameManager>
     }
 
     /// <summary>
-    /// セーブデータが無い、または未保存の変更がある場合は読み込めない（現在のデータを上書きしてしまうため）
+    /// セーブデータがあれば、現在の進行状況を上書きして読み込める
     /// </summary>
-    public bool CanLoadPlayerData => SaveManager.Exists() && canSaveDataLoad;
+    public bool CanLoadPlayerData => !SaveManager.IsSaving && SaveManager.Exists();
+    public bool CanSavePlayerData => !SaveManager.IsSaving && (!SaveManager.Exists() || saveDataLoadedOrChanged);
 
     /// <summary>
     /// プレイヤーデータを保存する
@@ -158,7 +164,7 @@ public class GameManager : SceneSingleton<GameManager>
 
         PlayerSaveData data = new PlayerSaveData(scrap, RunCalculator.Bomb, AudioSettingUIController.AudioInitialSettings);
         SaveManager.Save(data);
-        canSaveDataLoad = false;        // 最新の状態なので読み込み不要のため
+        MarkPlayerDataChanged();
     }
 
     /// <summary>
@@ -169,9 +175,11 @@ public class GameManager : SceneSingleton<GameManager>
         if (!CanLoadPlayerData) return;
 
         PlayerSaveData data = SaveManager.Load();
+        UpgradeBombCalculator bomb = data.RestoreBombUpgrades();
+        if (bomb == null) return;
         ScrapResource.Set(data.scrap);
-        RunCalculator.SetUpgradeBomb(data.upgradeBomb);
-        canSaveDataLoad = false;        // 読み込んだら次に読み込む必要がないため
+        RunCalculator.SetUpgradeBomb(bomb);
+        MarkPlayerDataChanged();
     }
 
     /// <summary>
@@ -186,6 +194,6 @@ public class GameManager : SceneSingleton<GameManager>
             if(s.type == type) s.volume = volume;
         }
 
-        SaveDataLoadBlock();       // セーブデータ読み込みブロック
+        MarkPlayerDataChanged();
     }
 }

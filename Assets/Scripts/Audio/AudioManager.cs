@@ -266,4 +266,14 @@ public class AudioManager : SceneSingleton<AudioManager>
         PlaySE(SceneChangeManager.SceneName.Game, "SkillReroll");
     }
 
+    public void OtomoSkillLevelUp()
+    {
+        PlaySE(SceneChangeManager.SceneName.Game, "LevelUp");
+    }
+
+    public void SkillSelected()
+    {
+        PlaySE(SceneChangeManager.SceneName.Game, "SkillSelected");
+    }
+
 }

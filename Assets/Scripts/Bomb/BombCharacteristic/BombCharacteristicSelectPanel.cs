@@ -78,10 +78,13 @@ public class BombCharacteristicSelectPanel : MonoBehaviour
         {
             case State.Unlocked:
                 AudioManager.Instance.ButtonClick();
+                foreach (var characteristic in new List<BombCharacteristicSO>(States.Keys))
+                {
+                    if (States[characteristic] == State.Equipped)
+                        States[characteristic] = State.Unlocked;
+                }
                 States[selectedCharacteristic] = State.Equipped;
                 UpdateEquippedIcon();
-                // 装着処理
-                GameManager.Instance.RunCalculator.Bomb.SetBombCharacteristic(selectedCharacteristic);
                 break;
             case State.Locked:
                 AudioManager.Instance.ReleaseButtonClick();
@@ -90,7 +93,7 @@ public class BombCharacteristicSelectPanel : MonoBehaviour
                 break;
         }
 
-        GameManager.Instance.SaveDataLoadBlock();       // セーブデータ読み込みブロック
+        GameManager.Instance.MarkPlayerDataChanged();
         UpdateUI();
     }
 
@@ -151,19 +154,8 @@ public class BombCharacteristicSelectPanel : MonoBehaviour
     // ボタンが有効かどうか
     bool IsButtonActive(State s)
     {
-        // ロック中の場合、スクラップの量を確認する
-        if(s == State.Locked)
-        {
-            bool hasEnoughScrap = ScrapResource.Has(selectedCharacteristic.releaseCost);
-            releaseButton.interactable = hasEnoughScrap;
-
-            return hasEnoughScrap;
-        }
-        else
-        {
-            releaseButton.interactable = true;
-            return true;
-        }
+        if (s == State.Equipped) return false;
+        return s != State.Locked || ScrapResource.Has(selectedCharacteristic.releaseCost);
     }
 
     // 解放時のコスト取得 解放済みなら表示しない

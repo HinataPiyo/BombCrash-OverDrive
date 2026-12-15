@@ -1,0 +1,548 @@
+fileFormatVersion: 2
+guid: 6b9fe62011d2abf4a80b688c0d05d655
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -6147946723905304211
+    second: deco_grid_dot-xlarge_white_01_01_512_0
+  - first:
+      213: 2444731262589164632
+    second: deco_grid_dot-xlarge_white_01_01_512_1
+  - first:
+      213: -5023088976936115000
+    second: deco_grid_dot-xlarge_white_01_01_512_2
+  - first:
+      213: -7388005694630856926
+    second: deco_grid_dot-xlarge_white_01_01_512_3
+  - first:
+      213: -7989170363982649453
+    second: deco_grid_dot-xlarge_white_01_01_512_4
+  - first:
+      213: -3205051939847694555
+    second: deco_grid_dot-xlarge_white_01_01_512_5
+  - first:
+      213: -9073327851294518562
+    second: deco_grid_dot-xlarge_white_01_01_512_6
+  - first:
+      213: -5445929594916813009
+    second: deco_grid_dot-xlarge_white_01_01_512_7
+  - first:
+      213: 7285738538689139950
+    second: deco_grid_dot-xlarge_white_01_01_512_8
+  - first:
+      213: -9134189063280101105
+    second: deco_grid_dot-xlarge_white_01_01_512_9
+  - first:
+      213: 3781793626761552573
+    second: deco_grid_dot-xlarge_white_01_01_512_10
+  - first:
+      213: -6975368451040134787
+    second: deco_grid_dot-xlarge_white_01_01_512_11
+  - first:
+      213: 1030160633401513114
+    second: deco_grid_dot-xlarge_white_01_01_512_12
+  - first:
+      213: 5115027596828153876
+    second: deco_grid_dot-xlarge_white_01_01_512_13
+  - first:
+      213: -2449727098729805241
+    second: deco_grid_dot-xlarge_white_01_01_512_14
+  - first:
+      213: 5944237779991918414
+    second: deco_grid_dot-xlarge_white_01_01_512_15
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 512
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: deco_grid_dot-xlarge_white_01_01_512_0
+      rect:
+        serializedVersion: 2
+        x: 55
+        y: 439
+        width: 18
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d69099f170b1eaaa0800000000000000
+      internalID: -6147946723905304211
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: deco_grid_dot-xlarge_white_01_01_512_1
+      rect:
+        serializedVersion: 2
+        x: 183
+        y: 439
+        width: 18
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85c5bed612e6de120800000000000000
+      internalID: 2444731262589164632
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: deco_grid_dot-xlarge_white_01_01_512_2
+      rect:
+        serializedVersion: 2
+        x: 311
+        y: 439
+        width: 18
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c4ea8e50376a4ab0800000000000000
+      internalID: -5023088976936115000
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: deco_grid_dot-xlarge_white_01_01_512_3
+      rect:
+        serializedVersion: 2
+        x: 439
+        y: 439
+        width: 18
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 227f6fcc6f7887990800000000000000
+      internalID: -7388005694630856926
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: deco_grid_dot-xlarge_white_01_01_512_4
+      rect:
+        serializedVersion: 2
+        x: 55
+        y: 311
+        width: 18
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3976cb4e1e3c02190800000000000000
+      internalID: -7989170363982649453
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: deco_grid_dot-xlarge_white_01_01_512_5
+      rect:
+        serializedVersion: 2
+        x: 183
+        y: 311
+        width: 18
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 52793b6ed3e5583d0800000000000000
+      internalID: -3205051939847694555
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: deco_grid_dot-xlarge_white_01_01_512_6
+      rect:
+        serializedVersion: 2
+        x: 311
+        y: 311
+        width: 18
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed29eec4460151280800000000000000
+      internalID: -9073327851294518562
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: deco_grid_dot-xlarge_white_01_01_512_7
+      rect:
+        serializedVersion: 2
+        x: 439
+        y: 311
+        width: 18
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f27423f13eb2c64b0800000000000000
+      internalID: -5445929594916813009
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: deco_grid_dot-xlarge_white_01_01_512_8
+      rect:
+        serializedVersion: 2
+        x: 55
+        y: 183
+        width: 18
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee490f479942c1560800000000000000
+      internalID: 7285738538689139950
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: deco_grid_dot-xlarge_white_01_01_512_9
+      rect:
+        serializedVersion: 2
+        x: 183
+        y: 183
+        width: 18
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f097ee32177dc3180800000000000000
+      internalID: -9134189063280101105
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: deco_grid_dot-xlarge_white_01_01_512_10
+      rect:
+        serializedVersion: 2
+        x: 311
+        y: 183
+        width: 18
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db265f84441ab7430800000000000000
+      internalID: 3781793626761552573
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: deco_grid_dot-xlarge_white_01_01_512_11
+      rect:
+        serializedVersion: 2
+        x: 439
+        y: 183
+        width: 18
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d793942d953823f90800000000000000
+      internalID: -6975368451040134787
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: deco_grid_dot-xlarge_white_01_01_512_12
+      rect:
+        serializedVersion: 2
+        x: 55
+        y: 55
+        width: 18
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a941d7753addb4e00800000000000000
+      internalID: 1030160633401513114
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: deco_grid_dot-xlarge_white_01_01_512_13
+      rect:
+        serializedVersion: 2
+        x: 183
+        y: 55
+        width: 18
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 418134daf7a3cf640800000000000000
+      internalID: 5115027596828153876
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: deco_grid_dot-xlarge_white_01_01_512_14
+      rect:
+        serializedVersion: 2
+        x: 311
+        y: 55
+        width: 18
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74acf83de22d00ed0800000000000000
+      internalID: -2449727098729805241
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: deco_grid_dot-xlarge_white_01_01_512_15
+      rect:
+        serializedVersion: 2
+        x: 439
+        y: 55
+        width: 18
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e47ffd854cc2e7250800000000000000
+      internalID: 5944237779991918414
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      deco_grid_dot-xlarge_white_01_01_512_0: -6147946723905304211
+      deco_grid_dot-xlarge_white_01_01_512_1: 2444731262589164632
+      deco_grid_dot-xlarge_white_01_01_512_10: 3781793626761552573
+      deco_grid_dot-xlarge_white_01_01_512_11: -6975368451040134787
+      deco_grid_dot-xlarge_white_01_01_512_12: 1030160633401513114
+      deco_grid_dot-xlarge_white_01_01_512_13: 5115027596828153876
+      deco_grid_dot-xlarge_white_01_01_512_14: -2449727098729805241
+      deco_grid_dot-xlarge_white_01_01_512_15: 5944237779991918414
+      deco_grid_dot-xlarge_white_01_01_512_2: -5023088976936115000
+      deco_grid_dot-xlarge_white_01_01_512_3: -7388005694630856926
+      deco_grid_dot-xlarge_white_01_01_512_4: -7989170363982649453
+      deco_grid_dot-xlarge_white_01_01_512_5: -3205051939847694555
+      deco_grid_dot-xlarge_white_01_01_512_6: -9073327851294518562
+      deco_grid_dot-xlarge_white_01_01_512_7: -5445929594916813009
+      deco_grid_dot-xlarge_white_01_01_512_8: 7285738538689139950
+      deco_grid_dot-xlarge_white_01_01_512_9: -9134189063280101105
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

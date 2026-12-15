@@ -140,6 +140,7 @@ public class ExpManager : SceneSingleton<ExpManager>, IResultable
         {
             CurrentExpAmount = 0;
             upgrader.LevelUp();
+            AudioManager.Instance.OtomoSkillLevelUp();
             Debug.Log("Required Exp for next level: " + GetRequiredExp(upgrader.PlayerCurrentLevel.Value));
         }
     }

@@ -20,7 +20,7 @@ MonoBehaviour:
   durationGrowthRate: 0
   spawnMargin: 0
   multiEffect:
-    <MultiCount>k__BackingField: 0100000003000000040000000600000008000000i
+    <MultiCount>k__BackingField: 0200000004000000050000000600000007000000i
   explosion:
     <Prefab>k__BackingField: {fileID: 3690568874182487512, guid: 916cf41768676bb46b1114297a864cd5, type: 3}
     <DetonateCount>k__BackingField: 1

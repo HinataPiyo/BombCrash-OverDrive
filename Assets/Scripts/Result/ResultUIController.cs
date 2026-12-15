@@ -66,6 +66,7 @@ public class ResultUIController : MonoBehaviour
         {
             IconUI icon = Instantiate(iconUIPrefab, killEnemyContent);
             icon.Initialize($"x{data.BossKills}", EnemySpawnController.Instance.GetBossData().sprite);
+            icons.Add(icon);
         }
 
         foreach (var skill in data.Skills)

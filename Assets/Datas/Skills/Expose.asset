@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: Expose
   m_EditorClassIdentifier: Assembly-CSharp::Skill.Expose.Data
   effect: {fileID: 8940267743367508787, guid: f56705e55255b0c448d75eed3b1cf74c, type: 3}
-  skillName: "\u5F31\u9732\u51FA\u70B9"
+  skillName: "\u5F31\u70B9\u9732\u51FA"
   icon: {fileID: 21300000, guid: 83d85ab7a072857448c33fd775191eb8, type: 3}
   cooldown: 6
   baseDuration: 3
   durationGrowthRate: 0.2
   spawnMargin: 0
-  exposeAmount: 0.05
+  exposeAmount: 0.25
   exposeGrowthRate: 0.5

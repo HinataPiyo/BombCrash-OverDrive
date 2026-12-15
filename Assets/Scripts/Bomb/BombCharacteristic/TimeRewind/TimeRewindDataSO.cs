@@ -35,7 +35,7 @@ public class TimeRewindDataSO : BombCharacteristicSO
             rate.Add(RewindRate(i) * 100);
             time.Add(RewindTime(i));
         }
-        return $"最初にヒットした敵の時間を確率で巻き戻す。"
+        return $"爆発範囲内の敵の時間を確率で巻き戻す。"
          + $"レベルごとに<color=red>({string.Join("/", time)})秒</color>。"
          + $"確率は<color=red>({string.Join("/", rate)})%</color>。";
     }

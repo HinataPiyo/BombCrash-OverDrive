@@ -101,16 +101,18 @@ public class UpgradeBombCalculator
     /// ----
 
 #region BombCharacteristicLevel
-    static readonly int BombCharacteristicLevelUpInterval = 1;
-    public int BombCharacteristicLevel { get; private set; } = 3;
+    static readonly int BombCharacteristicLevelUpInterval = 3;
+    public int BombCharacteristicLevel { get; private set; } = 0;
     public bool IsMaxBombCharacteristicLevel => BombCharacteristicLevel >= CharacteristicSO.GetMaxLevel();
     public void BombCharacteristicLevelUp(int current)
     {
         if(IsMaxBombCharacteristicLevel) return;
 
-        if(current % BombCharacteristicLevelUpInterval == 0)
+        if((current + 1) % BombCharacteristicLevelUpInterval == 0)
             BombCharacteristicLevel++;
     }
+
+    public void ResetLevel() { BombCharacteristicLevel = 0; }
 #endregion
 
 #region Strength

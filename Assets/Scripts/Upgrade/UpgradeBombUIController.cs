@@ -29,7 +29,7 @@ public class UpgradeBombUIController : MonoBehaviour
     public void ButtonOnClick(UpgradeBombCalculator.UpgradeType type)
     {
         // レベルアップ処理
-        GameManager.Instance.SaveDataLoadBlock();       // セーブデータ読み込みブロック
+        GameManager.Instance.MarkPlayerDataChanged();
         UpgradeBombCalculator bomb = GameManager.Instance.RunCalculator.Bomb;
         int cost = bomb.GetCost(type);
         ScrapResource.Sub(cost);

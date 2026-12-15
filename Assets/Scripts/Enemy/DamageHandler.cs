@@ -61,14 +61,20 @@ public class DamageHandler : MonoBehaviour, IAssinShield, IExposeEffect
             return;
         }
 
-        currentDurability = Enemy.GetApplyDamage(maxDurability, currentDurability, damage, percent_exposedEffect);
+        // 詳細なダメージ情報
+
+        float finalDamage = damage * (1f + percent_exposedEffect);
+        currentDurability = Enemy.GetDurabilityAfterDamage(maxDurability, currentDurability, finalDamage, percent_exposedEffect);
+
+        Debug.Log($"final damage: {finalDamage}, before damage {damage}, exposed {percent_exposedEffect}"
+                + $" / Dur current{currentDurability}/ max {maxDurability}");
         bool killedByThisHit = currentDurability <= 0f;
         if (killedByThisHit) IsDead = true;
 
         // 最近ダメージを受けたかどうか確認
         bool wasRecentlyDamaged = hasTakenDamage;
         lastDamageTime = Time.timeAsDouble;
-        m_onDamage?.Invoke(transform.position, damage, wasRecentlyDamaged);
+        m_onDamage?.Invoke(transform.position, finalDamage, wasRecentlyDamaged);
 
         if (killedByThisHit)
         {

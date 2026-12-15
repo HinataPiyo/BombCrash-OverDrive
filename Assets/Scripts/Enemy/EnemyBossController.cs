@@ -22,6 +22,14 @@ public class EnemyBossController : EnemyController
     [SerializeField] float idleTime = 1f;
     [SerializeField] float actionDuration = 1f;
     [SerializeField] float nextActionTime = 2f;
+
+    [SerializeField] int[] shieldAssignCount = { 1, 1, 2, 2, 3 };
+    public int GetShieldAssignCountBySummonCount() 
+    {
+        // 敵の数が想定数より多ければ最後の値を使う
+        if(summonCount >= shieldAssignCount.Length) summonCount = shieldAssignCount.Length - 1;
+        return shieldAssignCount[summonCount];
+    }
     BossState state = BossState.Idle;
     ActionType action = ActionType.None;
     int summonCount;

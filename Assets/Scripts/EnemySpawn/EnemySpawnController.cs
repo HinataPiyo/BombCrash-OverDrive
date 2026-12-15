@@ -164,13 +164,14 @@ public class EnemySpawnController : SceneSingleton<EnemySpawnController>, IResul
     /// <summary>
     /// 敵を生成する
     /// </summary>
-    EnemyController SpawnEnemy(EnemyType type = EnemyType.Normal)
+    EnemyController SpawnEnemy(EnemyType type = EnemyType.Normal, int bossSpawnCount = 0)
     {
         EnemyDataSO.CopyData data = new EnemyDataSO.CopyData(spawnSchedule.GetEnemyData(addedEnemyCount, type));
         Vector2 spawnPos;
         if (type == EnemyType.Boss)
         {
             spawnPos = SpawnArea.GetCenter();
+            data.durability = spawnSchedule.GetBossDurability(data.durability, bossSpawnCount);
         }
         else
         {
@@ -227,15 +228,15 @@ public class EnemySpawnController : SceneSingleton<EnemySpawnController>, IResul
         AudioManager.Instance.BossSpawnBgm();
         AudioManager.Instance.BossSpawn();
         boss_warningAnim.SetTrigger("StartBossWarning");
-        StartCoroutine(SpawnBossWithDelay());
         isBossSpawned = true;
         bossSpawnedCount++;
+        StartCoroutine(SpawnBossWithDelay(bossSpawnedCount));
     }
 
-    IEnumerator SpawnBossWithDelay()
+    IEnumerator SpawnBossWithDelay(int spawnCount)
     {
         yield return new WaitForSeconds(bossSpawnDelay);
-        SpawnEnemy(EnemyType.Boss);
+        SpawnEnemy(EnemyType.Boss, spawnCount);
         OnBossSpawn?.Invoke();
     }
 
