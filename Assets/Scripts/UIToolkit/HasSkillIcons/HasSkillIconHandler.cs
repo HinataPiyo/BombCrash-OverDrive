@@ -78,7 +78,8 @@ public class HasSkillIconHandler : PanelUIBehaviour
             }
             
             icons[i].Q<Image>().sprite = displayedSkills[i].GetSkillData<SkillBaseSO>().icon;
-            icons[i].Q<Label>().text = "Lv " + (displayedSkills[i].CurrentLevel.Value + 1);
+            var level = displayedSkills[i].CurrentLevel;
+            icons[i].Q<Label>().text = level.IsMax() ? UpgradeBombCalculator.MaxLevelText : "Lv " + (level.Value + 1);
             icons[i].style.display = DisplayStyle.Flex;
         }
     }
