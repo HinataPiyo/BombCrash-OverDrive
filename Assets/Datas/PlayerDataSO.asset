@@ -14,12 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerDataSO
   moveSpeed: 5
   aimVerticalSpeed: 5
-  throwPower: 8
-  throwDuration: 1
   bombPrefab: {fileID: 1325194240078632101, guid: 56cdfe063e9ee7c479208bec049c25c7, type: 3}
   explosionPrefab: {fileID: 7484248082165353392, guid: 9b2886afa325b314fbbf920db15d8e11, type: 3}
   bombCharacteristics:
-  - {fileID: 11400000, guid: 12f437d01f129944b902322f28844333, type: 2}
   - {fileID: 11400000, guid: 4d76a7bce93e1794088bf96651b7a0b2, type: 2}
   - {fileID: 11400000, guid: 31b045eb68f0efa409f574c84f992cce, type: 2}
-  explosionRadius: 0.7
+  - {fileID: 11400000, guid: 12f437d01f129944b902322f28844333, type: 2}
