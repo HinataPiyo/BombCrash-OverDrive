@@ -6,32 +6,36 @@ using UnityEngine.UIElements;
 public class ScoreCalculator : PanelUIBehaviour, IResultable
 {
     public static ScoreCalculator I { get; private set; }
-    [SerializeField] VisualTreeAsset scorePopup;
-    [SerializeField] PanelRenderer panel;
-    public int Score { get; private set; } = 0;
-    public static readonly int MaxScore = 100;    // 最大スコア
-
     static readonly WaitForSeconds PopupDuration = new WaitForSeconds(1f);
     static readonly WaitForSeconds ShortWait = new WaitForSeconds(0.3f);
-
-    VisualElement scoreContainer;
+    public int Score { get; private set; } = 0;
     readonly Dictionary<VisualElement, Label> popups = new Dictionary<VisualElement, Label>();
-    ResultManager resultManager;
+    public static readonly int MaxScorePerAcquisition = 100;        // 一度の取得での最大スコア
+
+
+    [SerializeField] VisualTreeAsset scorePopup;
+    [SerializeField] PanelRenderer panel;
+    
+    VisualElement scoreContainer;
+    Label score;
+
+    void ScoreUI() => score.text = $"スコア: {Score}";
+    public void OnResult() => ResultManager.Instance?.SetScore(Score);
     protected override PanelRenderer Panel => panel;
 
     void Awake()
     {
         if(I == null) I = this;
     }
+
     void Start()
     {
-        resultManager = ResultManager.Instance;
-        resultManager.OnTotalingResultData += OnResult;
+        ResultManager.Instance.OnTotalingResultData += OnResult;
     }
 
     void OnDestroy()
     {
-        if (resultManager != null) resultManager.OnTotalingResultData -= OnResult;
+        if (ResultManager.Instance != null) ResultManager.Instance.OnTotalingResultData -= OnResult;
         if (I == this) I = null;
     }
 
@@ -45,11 +49,15 @@ public class ScoreCalculator : PanelUIBehaviour, IResultable
         }
         popups.Clear();
         scoreContainer = null;
+        score = null;
     }
 
     protected override void OnUIReload(PanelRenderer _panel, VisualElement root, int version)
     {
         scoreContainer = root.Q("score-container");
+        score = root.Q<Label>("score-text");
+
+        ScoreUI();
     }
 
     /// <summary>
@@ -58,7 +66,7 @@ public class ScoreCalculator : PanelUIBehaviour, IResultable
     /// <param name="position">スコアを表示する位置</param>
     /// <param name="defaultDuration">敵のデフォルトの継続時間</param>
     /// <param name="brakeDuration">敵の継続時間（爆弾で破壊したときの時間）</param>
-    public void AddScore(Vector3 position, float defaultDuration, float brakeDuration)
+    public void AddScore(float defaultDuration, float brakeDuration)
     {
         int scoreToAdd = ScoreByDuration(defaultDuration, brakeDuration);
 
@@ -81,7 +89,7 @@ public class ScoreCalculator : PanelUIBehaviour, IResultable
         }
 
         Score += scoreToAdd;
-        BattleUIManager.I.ScoreUI(Score);
+        ScoreUI();
     }
 
     // ポップアップの初期化（idle付与）
@@ -108,11 +116,6 @@ public class ScoreCalculator : PanelUIBehaviour, IResultable
         label.UnregisterCallback<GeometryChangedEvent>(OnPopupGeometryChanged);
         popups.Remove(popup);
     }
-    
-    public void OnResult()
-    {
-        ResultManager.Instance.SetScore(Score);
-    }
 
     /// <summary>
     /// 経過時間に応じたスコアを計算する
@@ -125,16 +128,16 @@ public class ScoreCalculator : PanelUIBehaviour, IResultable
         if (defaultDuration <= 0f) return 0;
 
         float ratio = Mathf.Clamp01(brakeDuration / defaultDuration);   // 継続時間の比率を計算し、0から1の範囲にクランプする
-        int score = Mathf.RoundToInt(ratio * MaxScore);    // 比率に基づいてスコアを計算（最大100点）
+        int score = Mathf.RoundToInt(ratio * MaxScorePerAcquisition);    // 比率に基づいてスコアを計算（最大100点）
         return score;
     }
 
     public Color GetColorByScore(int score)
     {
-        if (score >= MaxScore) return Color.red;
-        else if (score >= MaxScore * 0.75) return Color.orange;
-        else if (score >= MaxScore * 0.5) return Color.yellow;
-        else if (score >= MaxScore * 0.25) return Color.green;
+        if (score >= MaxScorePerAcquisition) return Color.red;
+        else if (score >= MaxScorePerAcquisition * 0.75) return Color.orange;
+        else if (score >= MaxScorePerAcquisition * 0.5) return Color.yellow;
+        else if (score >= MaxScorePerAcquisition * 0.25) return Color.green;
         else return Color.gray;
     }
 }

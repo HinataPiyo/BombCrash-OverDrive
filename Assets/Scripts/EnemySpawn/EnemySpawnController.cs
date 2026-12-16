@@ -6,6 +6,8 @@ public class EnemySpawnController : SceneSingleton<EnemySpawnController>, IResul
 {
     [SerializeField] Transform enemySpawnArea;
     [SerializeField] SpawnScheduleSO spawnSchedule;
+    [Header("時間経過UI")]
+    [SerializeField] TimeUI timeUI;
     [Header("ダメージを受けたときのUI")]
     [SerializeField] TextUI damageUI;
     [SerializeField] Canvas displayCnavas;
@@ -81,11 +83,22 @@ public class EnemySpawnController : SceneSingleton<EnemySpawnController>, IResul
     public event System.Action OnBossSpawn;
     public event System.Action OnBossDie;
 
+        // --- イベント登録用メソッド ---
+    void NotifyDamage(Vector2 position, float damage, bool hasTakenDamage) => OnDamage?.Invoke(position, damage, hasTakenDamage);
+    void NotifyDie() => OnDie?.Invoke();
+    // ---
+
     protected override void OnSingletonAwake()
     {
         SpawnArea = new Area(enemySpawnArea);
-        // !テスト用に経過時間を進めておく（これにより開始直後から敵がスポーンする）
-        // ElapsedTime = 50f;
+    }
+
+    protected override void OnSingletonDestroy()
+    {
+        if (resultManager != null) resultManager.OnTotalingResultData -= OnResult;
+        foreach (EnemyController enemy in spawnedEnemies)
+            DetachEnemy(enemy);
+        DetachEnemy(timedOutEnemy);
     }
 
     public void OnResult()
@@ -95,19 +108,9 @@ public class EnemySpawnController : SceneSingleton<EnemySpawnController>, IResul
 
     void Start()
     {
-        // !test
-        // for(int i = 0; i < 50; i++)
-        // {
-        //     SpawnEnemy();
-        // }
-
         resultManager = ResultManager.Instance;
         resultManager.OnTotalingResultData += OnResult;
         OnDamage += SetDamageUI;
-
-
-        //! テスト
-        // if(initialBossSpawn) SpawnBoss();
     }
 
     void Update()
@@ -116,7 +119,7 @@ public class EnemySpawnController : SceneSingleton<EnemySpawnController>, IResul
 
         // ゲーム開始からの経過時間を更新する
         ElapsedTime += Time.deltaTime;
-        BattleUIManager.I.TimerUI(ElapsedTime);
+        timeUI.TimerUI(ElapsedTime);
 
         // ボス出現時間をチェック
         float bossInterval = spawnSchedule.GetBossSpawnInterval() * (bossSpawnedCount + 1);
@@ -190,17 +193,10 @@ public class EnemySpawnController : SceneSingleton<EnemySpawnController>, IResul
         return ctrl;
     }
 
-    void NotifyDamage(Vector2 position, float damage, bool hasTakenDamage) => OnDamage?.Invoke(position, damage, hasTakenDamage);
-    void NotifyDie() => OnDie?.Invoke();
-
-    protected override void OnSingletonDestroy()
-    {
-        if (resultManager != null) resultManager.OnTotalingResultData -= OnResult;
-        foreach (EnemyController enemy in spawnedEnemies)
-            DetachEnemy(enemy);
-        DetachEnemy(timedOutEnemy);
-    }
-
+    /// <summary>
+    /// 敵のイベントを解除する
+    /// </summary>
+    /// <param name="enemy">対象の敵</param>
     void DetachEnemy(EnemyController enemy)
     {
         if (enemy == null) return;
@@ -213,6 +209,11 @@ public class EnemySpawnController : SceneSingleton<EnemySpawnController>, IResul
 
     #region Boss
 
+    /// <summary>
+    /// ボスが召喚する敵を生成する
+    /// </summary>
+    /// <param name="summonCount">召喚する数</param>
+    /// <returns>生成した敵のリスト</returns>
     public List<EnemyController> BossOrderSummomEnemies(int summonCount)
     {
         List<EnemyController> list = new List<EnemyController>();
@@ -223,6 +224,9 @@ public class EnemySpawnController : SceneSingleton<EnemySpawnController>, IResul
         return list;
     }
 
+    /// <summary>
+    /// ボスを生成する処理
+    /// </summary>
     public void SpawnBoss()
     {
         AudioManager.Instance.BossSpawnBgm();
@@ -233,6 +237,10 @@ public class EnemySpawnController : SceneSingleton<EnemySpawnController>, IResul
         StartCoroutine(SpawnBossWithDelay(bossSpawnedCount));
     }
 
+    /// <summary>
+    /// ボスを遅延生成する
+    /// </summary>
+    /// <param name="spawnCount">生成するボスの数</param>
     IEnumerator SpawnBossWithDelay(int spawnCount)
     {
         yield return new WaitForSeconds(bossSpawnDelay);
@@ -264,6 +272,11 @@ public class EnemySpawnController : SceneSingleton<EnemySpawnController>, IResul
         return lowerCountEnemies;
     }
 
+    /// <summary>
+    /// カウントが止まっていない敵を取得する
+    /// </summary>
+    /// <param name="getEnemyAmount">取得する数</param>
+    /// <returns>敵のリスト</returns>
     public List<EnemyController> GetNotCountStopEnemies(int getEnemyAmount)
     {
         List<EnemyController> list = new List<EnemyController>();
@@ -276,6 +289,7 @@ public class EnemySpawnController : SceneSingleton<EnemySpawnController>, IResul
         return list;
     }
 
+    // 全ての敵を取得する
     public List<EnemyController> GetAllEnemies() => spawnedEnemies;
 
     #endregion
@@ -296,6 +310,10 @@ public class EnemySpawnController : SceneSingleton<EnemySpawnController>, IResul
     }
     
 
+    /// <summary>
+    /// 敵が破壊された時の処理
+    /// </summary>
+    /// <param name="enemy">破壊された敵</param>
     public void TargetDestroyed(EnemyController enemy)
     {
         spawnedEnemies.Remove(enemy);
@@ -307,6 +325,12 @@ public class EnemySpawnController : SceneSingleton<EnemySpawnController>, IResul
 
     #region UI
 
+    /// <summary>
+    /// ダメージUIを表示する
+    /// </summary>
+    /// </param>
+    /// <param name="damage">与えたダメージ</param>
+    /// <param name="hasTakenDamage">既にダメージを受けているか</param>
     void SetDamageUI(Vector2 pos, float damage, bool hasTakenDamage)
     {
         float offset = 1f;
@@ -316,6 +340,10 @@ public class EnemySpawnController : SceneSingleton<EnemySpawnController>, IResul
         ui.SetText(damage.ToString("F0"));
     }
 
+    /// <summary>
+    /// シールド破壊のUIを表示する
+    /// </summary>
+    /// <param name="pos">表示位置</param>
     void SetShieldBreakUI(Vector2 pos)
     {
         Instantiate(shieldBreakText, pos + Vector2.up * breakTextOffsetY, Quaternion.identity, displayCnavas.transform);

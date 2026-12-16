@@ -21,11 +21,14 @@ public class EnemyController : MonoBehaviour, IPlayerAffectable, ICountStopEffec
     protected List<IEnemyModule> modules = new List<IEnemyModule>();
     public float ElapsedTime { get; private set; } = 0f;
     public bool IsTimeUp { get; private set; } = false;
-    public float Durability => data.durability;   // 耐久値を外部から参照できるようにするプロパティ
+    public event System.Action OnDie;
+
+    // --- アタッチメントボム用のサイズ取得 ---
     public Vector2 Size => size;
 
-    public Vector2 WarpPos { get; private set; } = Vector2.zero;
-    public event System.Action OnDie;
+    // --- ボスの行動パターンにて使用する位置情報 ---
+    static readonly WaitForSeconds warpDuration = new WaitForSeconds(0.25f);
+    Vector2 warpPos = Vector2.zero;
 
     // 敵がプレイヤーから影響を受けているかのフラグとセッター ---
     public bool IsAffectedByPlayer { get; private set; } = false;
@@ -134,7 +137,7 @@ public class EnemyController : MonoBehaviour, IPlayerAffectable, ICountStopEffec
     /// </summary>
     protected virtual void DieAction()
     {
-        ScoreCalculator.I.AddScore(transform.position, data.duration, Mathf.CeilToInt(ElapsedTime));
+        ScoreCalculator.I.AddScore(data.duration, Mathf.CeilToInt(ElapsedTime));
         if(data.enemyType == EnemyType.Boss)
         {
             CameraShake.I.Shake(0.15f, 3f, 1f);
@@ -164,15 +167,15 @@ public class EnemyController : MonoBehaviour, IPlayerAffectable, ICountStopEffec
     #region Warp
     public void RandomPositionWarp(Vector2 warpPos)
     {
-        WarpPos = warpPos;
+        this.warpPos = warpPos;
         anim.SetTrigger("BeforeWarp");
         StartCoroutine(WarpCoroutine());
     }
 
     IEnumerator WarpCoroutine()
     {
-        yield return new WaitForSeconds(0.25f);
-        transform.position = WarpPos;
+        yield return warpDuration;
+        transform.position = warpPos;
     }
     #endregion
 
