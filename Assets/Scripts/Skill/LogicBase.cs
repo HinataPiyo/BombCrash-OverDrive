@@ -32,22 +32,25 @@ namespace Skill
         }
 
         // 派生クラスで実装しCooldown()を呼び出し、HnadlerでUpdateCooldown()を呼び出す形にする
-        public void UpdateCooldown() => Cooldown();
+        public bool UpdateCooldown() => Cooldown();
         protected float GetBaseStrength() => GameManager.Instance.RunCalculator.GetStrength();
 
         /// <summary>
         /// スキルのクールダウン処理
         /// </summary>
-        protected virtual void Cooldown()
+        protected virtual bool Cooldown()
         {
-            if (GameManager.Instance.IsGamePaused) return;
+            if (GameManager.Instance.IsGamePaused) return false;
 
             elapsedTime += Time.deltaTime;
             if (elapsedTime >= Data.cooldown)
             {
                 FireSkill();
                 elapsedTime = 0f;
+                return true;
             }
+            
+            return false;
         }
 
         public abstract void FireSkill();       // スキル発動の処理

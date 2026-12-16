@@ -79,7 +79,7 @@ public class GameManager : SceneSingleton<GameManager>
 
     void Start()
     {
-        ScrapResource.Add(10000);
+        // ScrapResource.Add(10000);
     }
 
     void Update()

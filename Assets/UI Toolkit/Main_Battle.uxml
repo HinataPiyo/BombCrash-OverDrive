@@ -27,17 +27,5 @@
             <ui:Instance template="Temp_IconWithLabel"/>
             <ui:Instance template="Temp_IconWithLabel"/>
         </ui:VisualElement>
-        <ui:VisualElement name="goto-home" style="position: absolute; height: 80px; width: 80px; top: 1%; right: 1%;">
-            <ui:Button style="aspect-ratio: 1; background-color: rgba(255, 255, 255, 0); background-image: url(&quot;project://database/Assets/Sprites/UI/BackButton_Icon.png?fileID=21300000&amp;guid=7026b24d8908363439ebcadffae59e17&amp;type=3#BackButton_Icon&quot;); flex-grow: 1; border-left-color: rgba(255, 255, 255, 0); border-right-color: rgba(255, 255, 255, 0); border-top-color: rgba(255, 255, 255, 0); border-bottom-color: rgba(255, 255, 255, 0); border-top-width: 0; border-right-width: 0; border-bottom-width: 0; border-left-width: 0;"/>
-        </ui:VisualElement>
-        <ui:VisualElement name="goto-home-confirmation" picking-mode="Ignore" style="display: flex; align-self: center; top: 250px;">
-            <ui:VisualElement style="flex-grow: 1; width: 700px; height: 355px; background-image: url(&quot;project://database/Assets/Sprites/UI/Panel_Normal_01.png?fileID=21300000&amp;guid=b4da0b8503b4c694589547de82f12ade&amp;type=3#Panel_Normal_01&quot;); -unity-slice-scale: 0.3px; padding-top: 90px; padding-right: 65px; padding-bottom: 47px; padding-left: 70px;">
-                <ui:Label text="本当にホームに戻りますか？" name="text" class="default-text" style="-unity-text-align: middle-center;"/>
-                <ui:VisualElement name="button-container" picking-mode="Ignore" style="flex-grow: 1; flex-direction: row; justify-content: space-around; align-items: center;">
-                    <ui:Button text="はい" name="yes-button" class="goto-home_button default-text" style="background-color: rgb(221, 82, 82); border-left-color: rgb(115, 27, 25); border-right-color: rgb(115, 27, 25); border-top-color: rgb(115, 27, 25); border-bottom-color: rgb(115, 27, 25); border-top-width: 6px; border-right-width: 6px; border-bottom-width: 6px; border-left-width: 6px; font-size: 40px;"/>
-                    <ui:Button text="いいえ" name="no-button" class="goto-home_button default-text" style="background-color: rgb(44, 64, 106); font-size: 40px; border-left-color: rgb(35, 32, 99); border-right-color: rgb(35, 32, 99); border-top-color: rgb(35, 32, 99); border-bottom-color: rgb(35, 32, 99); border-top-width: 3px; border-right-width: 3px; border-bottom-width: 3px; border-left-width: 3px;"/>
-                </ui:VisualElement>
-            </ui:VisualElement>
-        </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>

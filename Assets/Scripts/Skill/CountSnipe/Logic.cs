@@ -38,8 +38,7 @@ namespace Skill.CountSnipe
         float CalculateDamage(EnemyController target)
         {
             float baseDamage = data.Explosion.ModifiedStrength(GetBaseStrength(), CurrentLevel.Value);   // 基本ダメージを取得
-            float damageMultiplier = 1f / (Mathf.Max(0f, target.ElapsedTime) + 1f);
-            return baseDamage * (1f + damageMultiplier);       // 最終的なダメージを計算して返す
+            return baseDamage * data.DamageMultiplier(target.ElapsedTime);
         }
     }
 }

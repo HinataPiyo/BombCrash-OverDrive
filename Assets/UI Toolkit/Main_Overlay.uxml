@@ -3,7 +3,8 @@
     <ui:Template name="Temp_SkillSelect" src="project://database/Assets/UI%20Toolkit/Temp_SkillSelect.uxml?fileID=9197481963319205126&amp;guid=7322ff7adf7c0fc48ba358a5cc81c231&amp;type=3#Temp_SkillSelect"/>
     <Style src="project://database/Assets/UI%20Toolkit/Style/text_style.uss?fileID=7433441132597879392&amp;guid=4a97e3238253ed740aaee30efd77f9d2&amp;type=3#text_style"/>
     <Style src="project://database/Assets/UI%20Toolkit/Style/skill-select_style.uss?fileID=7433441132597879392&amp;guid=1988f7d17484fc74fb430ba955da98ce&amp;type=3#skill-select_style"/>
-    <ui:VisualElement name="level-up-panel" style="flex-grow: 1; align-items: center; border-top-width: 20px; border-right-width: 20px; border-bottom-width: 20px; border-left-width: 20px; border-left-color: rgb(0, 0, 0); border-right-color: rgb(0, 0, 0); border-top-color: rgb(0, 0, 0); border-bottom-color: rgb(0, 0, 0); background-color: rgba(0, 0, 0, 0.8); justify-content: flex-start; display: flex;">
+    <Style src="project://database/Assets/UI%20Toolkit/goto-home_button.uss?fileID=7433441132597879392&amp;guid=18717bba686880242800835b713c3cd8&amp;type=3#goto-home_button"/>
+    <ui:VisualElement name="level-up-panel" style="flex-grow: 1; align-items: center; border-top-width: 20px; border-right-width: 20px; border-bottom-width: 20px; border-left-width: 20px; border-left-color: rgb(0, 0, 0); border-right-color: rgb(0, 0, 0); border-top-color: rgb(0, 0, 0); border-bottom-color: rgb(0, 0, 0); background-color: rgba(0, 0, 0, 0.8); justify-content: flex-start; display: none;">
         <ui:VisualElement name="reroll-container" style="position: absolute; width: 200px; height: 86px; top: 93px; right: 163px; flex-direction: column;">
             <ui:Label text="残り 1回" class="default-text" style="color: rgb(255, 255, 255); font-size: 26px; -unity-font-definition: url(&quot;project://database/Assets/Fonts/Kosugi-Regular.ttf?fileID=12800000&amp;guid=e9fc421c995df1d41b21f1b19ad378f2&amp;type=3#Kosugi-Regular&quot;); -unity-text-align: upper-center; margin-bottom: 4px;"/>
             <ui:Button text="リロール" class="default-text reroll-button" style="font-size: 26px; -unity-font-definition: url(&quot;project://database/Assets/Fonts/WDXLLubrifontJPN-Regular.ttf?fileID=12800000&amp;guid=5757f7e69f035b24fb81e0cda9970865&amp;type=3#WDXLLubrifontJPN-Regular&quot;); background-color: rgba(233, 162, 63, 0.5); border-left-color: rgb(233, 177, 120); border-right-color: rgb(233, 177, 120); border-top-color: rgb(233, 177, 120); border-bottom-color: rgb(233, 177, 120); border-top-width: 3px; border-right-width: 3px; border-bottom-width: 3px; border-left-width: 3px; border-top-left-radius: 10px; border-top-right-radius: 10px; border-bottom-right-radius: 10px; border-bottom-left-radius: 10px; display: flex; flex-grow: 1;"/>
@@ -28,5 +29,21 @@
             </ui:VisualElement>
         </ui:VisualElement>
         <ui:Label text="プレイヤーのスキル解放まであと「レベル５」" name="player-skill-release-level-text" class="default-text-jp" style="color: rgb(245, 245, 245); font-size: 42px; -unity-text-align: middle-center; top: 25px; display: none;"/>
+    </ui:VisualElement>
+    <ui:Button name="goto-home" style="border-left-color: rgba(255, 255, 255, 0); border-right-color: rgba(255, 255, 255, 0); border-top-color: rgba(255, 255, 255, 0); border-bottom-color: rgba(255, 255, 255, 0); border-top-width: 0; border-right-width: 0; border-bottom-width: 0; border-left-width: 0; position: absolute; top: 0%; right: 0%; background-image: url(&quot;project://database/Assets/Sprites/UI/BackButton_Icon.png?fileID=21300000&amp;guid=7026b24d8908363439ebcadffae59e17&amp;type=3#BackButton_Icon&quot;); background-color: rgba(255, 255, 255, 0); width: 80px; height: 80px;"/>
+    <ui:VisualElement name="goto-home-confirmation" style="flex-grow: 1; background-color: rgba(0, 0, 0, 0.8); justify-content: center; align-items: center; display: none;">
+        <ui:VisualElement name="view" style="position: relative; width: 900px; height: 460px; background-image: url(&quot;project://database/Assets/Sprites/UI/Panel_Normal_01.png?fileID=21300000&amp;guid=b4da0b8503b4c694589547de82f12ade&amp;type=3#Panel_Normal_01&quot;); -unity-slice-scale: 0.3px; align-items: center;">
+            <ui:VisualElement name="title-container" style="background-image: url(&quot;project://database/Assets/Sprites/UI/Panel_04.png?fileID=21300000&amp;guid=ee5018cbf19c2454d93e639657eb2a0f&amp;type=3#Panel_04&quot;); height: 135px; width: 500px; top: -30px; justify-content: center; align-items: center;">
+                <ui:Label text="ホームに戻る" class="default-text" style="-unity-text-align: middle-center; color: rgb(255, 255, 255); font-size: 73px;"/>
+            </ui:VisualElement>
+            <ui:VisualElement name="content" style="height: 55%; width: 86%; align-items: center;">
+                <ui:Label text="本当にホームに戻りますか？" class="default-text"/>
+                <ui:Label text="スコア・報酬は入手できません。" class="default-text" style="color: rgb(255, 0, 0);"/>
+                <ui:VisualElement name="buttons" style="flex-direction: row; align-items: center; flex-grow: 1; width: 100%; justify-content: space-around;">
+                    <ui:Button text="はい" name="yes-button" class="goto-home_button default-text yes"/>
+                    <ui:Button text="いいえ" name="no-button" class="goto-home_button no default-text"/>
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>

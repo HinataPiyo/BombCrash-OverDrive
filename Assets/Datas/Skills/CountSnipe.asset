@@ -19,6 +19,7 @@ MonoBehaviour:
   baseDuration: 2
   durationGrowthRate: 0
   spawnMargin: 0
+  maxDamageBonus: 2
   multiEffect:
     <MultiCount>k__BackingField: 0200000004000000050000000600000007000000i
   explosion:

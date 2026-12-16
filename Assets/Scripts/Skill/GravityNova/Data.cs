@@ -24,7 +24,7 @@ namespace Skill.GravityNova
         {
             float diameter = circleTarget.ModifiedRadius(skillLevel) * 2f;
             float force = PullForce(skillLevel);
-            return $"範囲<color=yellow>{diameter:0.##}m</color>の渦を発生させ敵を引き寄せて爆発。吸引力<color=red>{force:0.##}</color>。";
+            return $"範囲<color=yellow>{diameter:0.##}m</color>の渦を発生させ敵を引き寄せて爆発。吸引力<color=red>{force:0.##}m/s</color>。";
         }
     }
 }

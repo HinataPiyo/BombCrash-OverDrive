@@ -5,10 +5,13 @@ public class PlayerMovement : MonoBehaviour
 {
     [SerializeField] PlayerInput playerInput;
     [SerializeField] Transform moveArea;
+
+    [Header("オトモ")]
     [SerializeField] Transform otomo;
     [SerializeField] float otomoMoveSpeed;
     [SerializeField] float otomoOffsetY = 0.2f;
-    SpriteRenderer spriteRenderer;
+    SpriteRenderer playerSprite;
+    SpriteRenderer otomoSprite;
     float minX;
     float maxX;
     float direction;
@@ -17,7 +20,8 @@ public class PlayerMovement : MonoBehaviour
 
     void Awake()
     {
-        spriteRenderer = GetComponentInChildren<SpriteRenderer>();
+        playerSprite = GetComponentInChildren<SpriteRenderer>();
+        otomoSprite = otomo.GetComponentInChildren<SpriteRenderer>();
 
         // 移動範囲をあらかじめ計算
         float halfWidth = moveArea.localScale.x / 2;
@@ -59,13 +63,15 @@ public class PlayerMovement : MonoBehaviour
 
     void Flip(float hor)
     {
-        if (hor > 0) spriteRenderer.flipX = true;
-        else if (hor < 0) spriteRenderer.flipX = false;
+        if (hor > 0) playerSprite.flipX = true;
+        else if (hor < 0) playerSprite.flipX = false;
     }
 
     void OtomoMove(Vector3 nextPos)
     {
         otomo.position = Vector3.Lerp(otomo.position, nextPos + Vector3.up * otomoOffsetY, otomoMoveSpeed * Time.deltaTime);
+        if(otomo.position.x > nextPos.x) otomoSprite.flipX = false;
+        else if(otomo.position.x < nextPos.x) otomoSprite.flipX = true;
     }
 }
 

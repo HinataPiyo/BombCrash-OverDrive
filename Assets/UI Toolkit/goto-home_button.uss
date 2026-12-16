@@ -4,4 +4,81 @@
 .goto-home_button {
     width: 236px;
     height: 67px;
+    -unity-text-align: middle-center;
+    font-size: 35px;
+    transition-duration: 0.2s;
+}
+
+.no.goto-home_button {
+    width: 236px;
+    height: 67px;
+    background-color: rgb(69, 81, 142);
+    border-left-color: rgb(13, 12, 53);
+    border-right-color: rgb(13, 12, 53);
+    border-top-color: rgb(13, 12, 53);
+    border-bottom-color: rgb(13, 12, 53);
+    border-top-width: 2px;
+    border-right-width: 2px;
+    border-bottom-width: 2px;
+    border-left-width: 2px;
+}
+
+.yes.goto-home_button {
+    width: 236px;
+    height: 67px;
+    -unity-text-align: middle-center;
+    font-size: 35px;
+    background-color: rgb(171, 56, 56);
+    border-left-color: rgb(82, 18, 18);
+    border-right-color: rgb(82, 18, 18);
+    border-top-color: rgb(82, 18, 18);
+    border-bottom-color: rgb(82, 18, 18);
+    border-top-width: 2px;
+    border-right-width: 2px;
+    border-bottom-width: 2px;
+    border-left-width: 2px;
+}
+
+.goto-home_button:hover {
+    width: 236px;
+    height: 67px;
+    -unity-text-align: middle-center;
+    font-size: 35px;
+    transition-duration: 0.1s;
+    transition-timing-function: ease-out;
+    scale: 1.05 1.05;
+    border-left-color: rgb(0, 0, 0);
+    border-right-color: rgb(0, 0, 0);
+    border-top-color: rgb(0, 0, 0);
+    border-bottom-color: rgb(0, 0, 0);
+    border-top-width: 3px;
+    border-right-width: 3px;
+    border-bottom-width: 3px;
+    border-left-width: 3px;
+    border-top-left-radius: 5px;
+    border-top-right-radius: 5px;
+    border-bottom-right-radius: 5px;
+    border-bottom-left-radius: 5px;
+}
+
+.goto-home_button:active {
+    width: 236px;
+    height: 67px;
+    -unity-text-align: middle-center;
+    font-size: 35px;
+    border-left-color: rgb(0, 0, 0);
+    border-right-color: rgb(0, 0, 0);
+    border-top-color: rgb(0, 0, 0);
+    border-bottom-color: rgb(0, 0, 0);
+    border-top-width: 5px;
+    border-right-width: 5px;
+    border-bottom-width: 5px;
+    border-left-width: 5px;
+    transition-duration: 0.1s;
+    transition-timing-function: ease-out;
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+    border-bottom-left-radius: 0;
+    scale: 0.98 0.98;
 }
