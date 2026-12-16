@@ -38,9 +38,9 @@ namespace Skill
         void Start()
         {
             // テスト: 本来はUIでスキルを選択する
-            AcquireSkill(SkillType.CountSnipe);
-            AcquireSkill(SkillType.GravityNova);
-            AcquireSkill(SkillType.Expose);
+            // AcquireSkill(SkillType.CountSnipe);
+            // AcquireSkill(SkillType.GravityNova);
+            // AcquireSkill(SkillType.Expose);
 
             resultManager = ResultManager.Instance;
             resultManager.OnTotalingResultData += OnResult;
