@@ -162,13 +162,19 @@ public class GameManager : SceneSingleton<GameManager>
     /// <summary>
     /// プレイヤーデータを保存する
     /// </summary>
+    public PlayerSaveData CreateSaveData()
+    {
+        PlayerSaveData data = new PlayerSaveData(ScrapResource.Get(), RunCalculator.Bomb, AudioSettingUIController.AudioInitialSettings);
+        data.bombCharacteristics = CharacteristicProgress.Capture();
+        return data;
+    }
+
+    /// <summary>
+    /// プレイヤーデータを保存する（現在の状態をセーブ）
+    /// </summary>
     public void PlayerDataSave()
     {
-        int scrap = ScrapResource.Get();
-
-        PlayerSaveData data = new PlayerSaveData(scrap, RunCalculator.Bomb, AudioSettingUIController.AudioInitialSettings);
-        data.bombCharacteristics = CharacteristicProgress.Capture();
-        SaveManager.Save(data);
+        SaveManager.Save(CreateSaveData());
         MarkPlayerDataChanged();
     }
 
@@ -179,7 +185,27 @@ public class GameManager : SceneSingleton<GameManager>
     {
         if (!CanLoadPlayerData) return false;
 
-        PlayerSaveData data = SaveManager.Load();
+        return ApplyPlayerData(SaveManager.Load());
+    }
+
+    /// <summary>
+    /// 引継ぎコードから復元したデータを適用し、保存する
+    /// </summary>
+    public bool ImportPlayerData(PlayerSaveData data)
+    {
+        if (SaveManager.IsSaving || data == null) return false;
+        if (!ApplyPlayerData(data)) return false;
+        PlayerDataSave();
+        return true;
+    }
+
+    /// <summary>
+    /// 引継ぎデータを適用する（保存も行う）
+    /// </summary>
+    /// <param name="data">適用するデータ</param>
+    /// <returns>成功したか</returns>
+    bool ApplyPlayerData(PlayerSaveData data)
+    {
         UpgradeBombCalculator bomb = data.RestoreBombUpgrades();
         if (bomb == null) return false;
         if (data.bombCharacteristics != null)
