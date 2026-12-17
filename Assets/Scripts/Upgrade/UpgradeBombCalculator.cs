@@ -166,4 +166,12 @@ public class UpgradeBombCalculator
 #endregion
 
     public void SetBombCharacteristic(BombCharacteristicSO so) => CharacteristicSO = so;
+
+    public void DebugMaxOutEvent()
+    {
+        // StrengthLevel = new Level(MaxLevelStrength, MaxLevelStrength);
+        // ThrowPowerLevel = new Level(MaxLevelThrowPower, MaxLevelThrowPower);
+        // ThrowDurationLevel = new Level(MaxLevelThrowDuration, MaxLevelThrowDuration);
+        // ExplosionRadiusLevel = new Level(MaxLevelExplosionRadius, MaxLevelExplosionRadius);
+    }
 }

@@ -37,13 +37,19 @@ namespace Skill
 
         void Start()
         {
-            // テスト: 本来はUIでスキルを選択する
-            // AcquireSkill(SkillType.CountSnipe);
-            // AcquireSkill(SkillType.GravityNova);
-            // AcquireSkill(SkillType.Expose);
-
             resultManager = ResultManager.Instance;
             resultManager.OnTotalingResultData += OnResult;
+            // DebugMaxOutEvent();     // !テスト
+        }
+
+        void DebugMaxOutEvent()
+        {
+            for(int i = 0; i <= SkillBaseSO.MaxLevel; i++)
+            {
+                AcquireSkill(SkillType.SlowField);
+                AcquireSkill(SkillType.CountSnipe);
+                AcquireSkill(SkillType.Expose);
+            }
         }
 
         void OnDestroy()

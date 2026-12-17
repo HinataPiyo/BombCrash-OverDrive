@@ -79,7 +79,7 @@ public class GameManager : SceneSingleton<GameManager>
 
     void Start()
     {
-        // ScrapResource.Add(10000);
+        // RunCalculator.Bomb.DebugMaxOutEvent();
     }
 
     void Update()

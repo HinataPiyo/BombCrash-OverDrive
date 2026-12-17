@@ -111,6 +111,8 @@ public class EnemySpawnController : SceneSingleton<EnemySpawnController>, IResul
         resultManager = ResultManager.Instance;
         resultManager.OnTotalingResultData += OnResult;
         OnDamage += SetDamageUI;
+
+        // ElapsedTime = 250;
     }
 
     void Update()
