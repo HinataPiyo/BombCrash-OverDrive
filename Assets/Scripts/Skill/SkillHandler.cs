@@ -46,9 +46,7 @@ namespace Skill
         {
             for(int i = 0; i <= SkillBaseSO.MaxLevel; i++)
             {
-                AcquireSkill(SkillType.SlowField);
-                AcquireSkill(SkillType.CountSnipe);
-                AcquireSkill(SkillType.Expose);
+                AcquireSkill(SkillType.TimeLock);
             }
         }
 

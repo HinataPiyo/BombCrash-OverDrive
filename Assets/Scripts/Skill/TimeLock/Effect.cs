@@ -9,6 +9,8 @@ namespace Skill.TimeLock
         float lockTime = 0f;
         Transform target;
         ICountStopEffect countStop;
+        bool isReleaseAnimation = false;
+        static readonly float releaseDelay = 0.25f;      // 解除アニメーション後
         
         public void Initialize(Data data, Level level, Transform target)
         {
@@ -33,8 +35,18 @@ namespace Skill.TimeLock
             elapsedTime += Time.deltaTime;
             Tracking();
 
-            if(elapsedTime >= lockTime)
+            if(elapsedTime >= lockTime + releaseDelay)
+            {
                 Deactivate();
+            }
+            else if(elapsedTime >= lockTime)
+            {
+                if(!isReleaseAnimation)
+                {
+                    base_Anim.SetTrigger("close");
+                    isReleaseAnimation = true;
+                }
+            }
         }
 
         void Tracking()
@@ -62,7 +74,6 @@ namespace Skill.TimeLock
         {
             if (!isActive) return;
             ReleaseTarget();
-            base_Anim.SetTrigger("close");
         }
 
         void OnDisable()
