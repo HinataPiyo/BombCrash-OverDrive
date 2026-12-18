@@ -26,6 +26,23 @@ public class ChainBomb : MonoBehaviour, IBomb
     
     public void Detonate(Transform firstHit)
     {
+        if (firstHit == null) return;
+
+        currentChainCount = 0;
+        line = null;
+        hitEnemies.Clear();
+
+        Collider2D firstHitCollider = firstHit.GetComponent<Collider2D>();
+        if (firstHitCollider != null)
+        {
+            hitEnemies.Add(firstHitCollider);
+        }
+
+        DetonateFrom(firstHit);
+    }
+
+    void DetonateFrom(Transform firstHit)
+    {
         int level = Upgrader.Bomb.BombCharacteristicLevel;
         // チェーン爆発の最大回数を超えていないか確認
         if (currentChainCount >= chainData.MultiEffect.GetMultiCount(level)) return;
@@ -47,7 +64,7 @@ public class ChainBomb : MonoBehaviour, IBomb
                 damageHandler.TakeDamage(Upgrader.GetStrength() * 0.5f);       // チェーン爆発のダメージは通常の75%とする例
                 currentChainCount++;
                 line.SetLinePosition(currentChainCount, hit.transform.position);
-                Detonate(hit.transform); // 再帰的にチェーン爆発を発生させる
+                DetonateFrom(hit.transform); // 再帰的にチェーン爆発を発生させる
                 Bomb.ExplosionEffect effect = Instantiate(chainData.ExplosionEffectPrefab, hit.transform.position, Quaternion.identity).GetComponent<Bomb.ExplosionEffect>();
                 effect.Initialize(chainData.ChainRadius(Upgrader.Bomb.BombCharacteristicLevel) * 0.25f, false); // チェーン爆発のエフェクトを生成（攻撃判定なし）
 
