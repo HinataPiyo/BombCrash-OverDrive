@@ -47,6 +47,8 @@ public class SpawnScheduleVisualizerWindow : EditorWindow
         public float estimatedReachableLevelAtEnd;
         public List<CandidateInfo> candidates;
         public bool hasBossSpawn;
+        public int bossInitialSummonCount;
+        public string bossSummonBreakdown;
     }
 
     private struct BossSpawnPreview
@@ -60,6 +62,9 @@ public class SpawnScheduleVisualizerWindow : EditorWindow
         public float scaledDurability;
         public float significantMultiplier;
         public int bossExpItemCount;
+        public int baseSummonCount;
+        public int initialSummonCount;
+        public string summonCycleSummary;
     }
 
     [MenuItem("Tools/Enemy Spawn Schedule Visualizer")]
@@ -143,7 +148,7 @@ public class SpawnScheduleVisualizerWindow : EditorWindow
 
         currentTab = (ViewTab)GUILayout.Toolbar(
             (int)currentTab,
-            new[] { "出現数＆間隔グラフ", "ボス耐久推移", "時間帯別 詳細テーブル" }
+            new[] { "出現数＆間隔グラフ", "ボス耐久＆召喚推移", "時間帯別 詳細テーブル" }
         );
 
         EditorGUILayout.Space(6f);
@@ -170,16 +175,12 @@ public class SpawnScheduleVisualizerWindow : EditorWindow
         var bossIntervalProp = soSerialized.FindProperty("bossSpawnInterval");
         var resetIntervalProp = soSerialized.FindProperty("spawnIntervalResetInterval");
         var resetDecrementProp = soSerialized.FindProperty("defaultSpawnIntervalDecrement");
-        var sigIntervalProp = soSerialized.FindProperty("significantlyDifficultyTimeInterval");
-        var sigIncrementProp = soSerialized.FindProperty("significantlyDifficultyIncrement");
 
         EnemyDataSO bossData = bossDataProp != null ? bossDataProp.objectReferenceValue as EnemyDataSO : null;
         string bossName = bossData != null ? bossData.name : "Boss (未設定)";
         float bossInterval = bossIntervalProp != null ? Mathf.Max(0.1f, bossIntervalProp.floatValue) : 60f;
         float resetInterval = resetIntervalProp != null ? Mathf.Max(0.01f, resetIntervalProp.floatValue) : 60f;
         float resetDecrement = resetDecrementProp != null ? Mathf.Max(0f, resetDecrementProp.floatValue) : 0.5f;
-        float sigInterval = sigIntervalProp != null ? Mathf.Max(0.01f, sigIntervalProp.floatValue) : 300f;
-        float sigIncrement = sigIncrementProp != null ? Mathf.Max(0f, sigIncrementProp.floatValue) : 0.5f;
 
         int totalSpawns = 0;
         int totalExpItems = 0;
@@ -195,13 +196,14 @@ public class SpawnScheduleVisualizerWindow : EditorWindow
         using (new EditorGUILayout.VerticalScope(EditorStyles.helpBox))
         {
             EditorGUILayout.LabelField(
-                $"通常敵: {enemyDataCount}種 ｜ ボス: {bossName} (間隔: {bossInterval:0.#}s / 出現予定: {bossPreviews.Count}回) ｜ 大幅難易度: {sigInterval:0.#}s毎 (+{sigIncrement:0.##}倍)",
+                $"通常敵: {enemyDataCount}種 ｜ ボス: {bossName} (間隔: {bossInterval:0.#}s / 出現予定: {bossPreviews.Count}回)",
                 EditorStyles.label
             );
             EditorGUILayout.LabelField(
                 $"周期リセット: {resetInterval:0.##}s毎 (基準 -{resetDecrement:0.##}s) ｜ 想定通常スポーン: 約{totalSpawns}体 ｜ 想定経験値: 約{totalExpItems}個 (到達Lv目安: Lv.{finalEstimatedLevel:0.#})",
                 EditorStyles.label
             );
+            EditorGUILayout.LabelField(targetSchedule.GetDifficultySummary(), EditorStyles.wordWrappedLabel);
         }
     }
 
@@ -233,7 +235,7 @@ public class SpawnScheduleVisualizerWindow : EditorWindow
                 Rect fillRect = new Rect(barRect.x, barRect.y, barRect.width * ratio, barRect.height);
                 EditorGUI.DrawRect(fillRect, fillColor);
 
-                string bossTag = b.hasBossSpawn ? " [BOSS]" : string.Empty;
+                string bossTag = b.hasBossSpawn ? $" [BOSS 召喚:{b.bossInitialSummonCount}体]" : string.Empty;
                 string resetTag = b.hasResetInBucket ? $" [RESET#{b.resetCountAtStart + 1}]" : string.Empty;
                 string sigTag = b.significantMultiplierAtStart > 1.01f ? $" [大幅x{b.significantMultiplierAtStart:0.##}]" : string.Empty;
 
@@ -276,6 +278,11 @@ public class SpawnScheduleVisualizerWindow : EditorWindow
                     EditorGUILayout.LabelField(
                         $"#{bp.spawnCount} {bp.bossName} — 発生: {bp.triggerTime:0.#}s (実出現: {bp.actualSpawnTime:0.#}s) ｜ 大幅倍率: x{bp.significantMultiplier:0.##}",
                         EditorStyles.boldLabel
+                    );
+
+                    EditorGUILayout.LabelField(
+                        $"召喚数: 初回 {bp.initialSummonCount}体 (基礎: {bp.baseSummonCount}) ｜ サイクル推移: {bp.summonCycleSummary}",
+                        EditorStyles.label
                     );
 
                     float hpRatio = Mathf.Clamp01(bp.scaledDurability / maxHp);
@@ -346,11 +353,46 @@ public class SpawnScheduleVisualizerWindow : EditorWindow
 
                     if (b.hasBossSpawn)
                     {
-                        EditorGUILayout.LabelField("★ この区間でボス出現予定", EditorStyles.boldLabel);
+                        EditorGUILayout.LabelField(
+                            $"★ ボス出現予定 — 初回召喚: {b.bossInitialSummonCount}体 ({b.bossSummonBreakdown})",
+                            EditorStyles.boldLabel
+                        );
                     }
                 }
             }
         }
+    }
+
+    private int ResolveBaseBossSummonCount(EnemyDataSO bossData)
+    {
+        EnemyBossController bossController = FindAnyObjectByType<EnemyBossController>();
+        if (bossController == null && bossData != null && bossData.enemyBasePrefab != null)
+        {
+            bossController = bossData.enemyBasePrefab.GetComponent<EnemyBossController>();
+        }
+
+        if (bossController != null)
+        {
+            var bossSo = new SerializedObject(bossController);
+            var baseSummonProp = bossSo.FindProperty("baseSummonCount");
+            if (baseSummonProp != null)
+            {
+                return Mathf.Max(0, baseSummonProp.intValue);
+            }
+        }
+
+        return 3; // EnemyBossController の既定値
+    }
+
+    private static string BuildSummonCycleSummary(SpawnScheduleSO schedule, int baseSummonCount, int bossSpawnCount, float elapsedTime)
+    {
+        var parts = new List<string>(3);
+        for (int cycle = 0; cycle < 3; cycle++)
+        {
+            int count = schedule.GetBossSummonCount(baseSummonCount, cycle, bossSpawnCount, elapsedTime);
+            parts.Add($"{cycle + 1}回目:{count}体");
+        }
+        return string.Join(" / ", parts);
     }
 
     private void Recalculate()
@@ -365,8 +407,6 @@ public class SpawnScheduleVisualizerWindow : EditorWindow
         var bossDataProp = soSerialized.FindProperty("bossData");
         var bossIntervalProp = soSerialized.FindProperty("bossSpawnInterval");
         var resetIntervalProp = soSerialized.FindProperty("spawnIntervalResetInterval");
-        var sigIntervalProp = soSerialized.FindProperty("significantlyDifficultyTimeInterval");
-        var sigIncrementProp = soSerialized.FindProperty("significantlyDifficultyIncrement");
 
         var controller = FindAnyObjectByType<EnemySpawnController>();
         var bossDelayProp = controller != null
@@ -379,13 +419,12 @@ public class SpawnScheduleVisualizerWindow : EditorWindow
 
         float bossInterval = bossIntervalProp != null ? Mathf.Max(0.1f, bossIntervalProp.floatValue) : 60f;
         float resetInterval = resetIntervalProp != null ? Mathf.Max(0.01f, resetIntervalProp.floatValue) : 60f;
-        float sigInterval = Mathf.Max(0.01f, sigIntervalProp != null ? sigIntervalProp.floatValue : 300f);
-        float sigIncrement = Mathf.Max(0f, sigIncrementProp != null ? sigIncrementProp.floatValue : 0.5f);
 
         EnemyDataSO bossData = bossDataProp != null ? bossDataProp.objectReferenceValue as EnemyDataSO : null;
         string bossName = bossData != null ? bossData.name : "Boss";
         Sprite bossSprite = bossData != null ? bossData.sprite : null;
         float bossBaseDurability = bossData != null ? bossData.durability : 100f;
+        int baseBossSummonCount = ResolveBaseBossSummonCount(bossData);
 
         // ボス出現リストの事前作成
         int bossCount = 0;
@@ -395,9 +434,10 @@ public class SpawnScheduleVisualizerWindow : EditorWindow
             if (triggerTime > totalSimulationTime) break;
 
             bossCount++;
-            int sigIncrements = Mathf.FloorToInt(triggerTime / sigInterval);
-            float sigMult = 1f + sigIncrement * sigIncrements;
+            float sigMult = targetSchedule.GetSignificantDifficultyMultiplier(triggerTime);
             float scaledHp = targetSchedule.GetBossDurability(bossBaseDurability, bossCount, triggerTime);
+            int initialSummon = targetSchedule.GetBossSummonCount(baseBossSummonCount, 0, bossCount, triggerTime);
+            string cycleSummary = BuildSummonCycleSummary(targetSchedule, baseBossSummonCount, bossCount, triggerTime);
 
             bossPreviews.Add(new BossSpawnPreview
             {
@@ -409,7 +449,10 @@ public class SpawnScheduleVisualizerWindow : EditorWindow
                 baseDurability = bossBaseDurability,
                 scaledDurability = scaledHp,
                 significantMultiplier = sigMult,
-                bossExpItemCount = ExpManager.BossExpSpawnAmoount
+                bossExpItemCount = ExpManager.BossExpSpawnAmoount,
+                baseSummonCount = baseBossSummonCount,
+                initialSummonCount = initialSummon,
+                summonCycleSummary = cycleSummary
             });
         }
 
@@ -426,8 +469,7 @@ public class SpawnScheduleVisualizerWindow : EditorWindow
 
             float intervalAtStart = targetSchedule.GetSpawnInterval(bucketStart);
             int resetCountAtStart = Mathf.FloorToInt(bucketStart / resetInterval);
-            int sigIncrementsAtStart = Mathf.FloorToInt(bucketStart / sigInterval);
-            float sigMultAtStart = 1f + sigIncrement * sigIncrementsAtStart;
+            float sigMultAtStart = targetSchedule.GetSignificantDifficultyMultiplier(bucketStart);
 
             targetSchedule.AddCheckEnemy(out int addedEnemyCount, bucketStart);
             int maxIndex = addedEnemyCount % enemyDataCount;
@@ -459,6 +501,8 @@ public class SpawnScheduleVisualizerWindow : EditorWindow
 
             int spawnsInBucket = 0;
             bool bossInBucket = false;
+            int bossInitialSummonInBucket = 0;
+            string bossSummonBreakdownInBucket = string.Empty;
             bool resetInBucket = false;
             int bucketExpItems = 0;
 
@@ -476,7 +520,10 @@ public class SpawnScheduleVisualizerWindow : EditorWindow
 
                 while (nextBossIndex < bossPreviews.Count && currentElapsed > bossPreviews[nextBossIndex].triggerTime)
                 {
+                    BossSpawnPreview bp = bossPreviews[nextBossIndex];
                     bossInBucket = true;
+                    bossInitialSummonInBucket = bp.initialSummonCount;
+                    bossSummonBreakdownInBucket = bp.summonCycleSummary;
                     bucketExpItems += Mathf.RoundToInt(ExpManager.BossExpSpawnAmoount * gainRate);
                     nextBossIndex++;
                 }
@@ -524,15 +571,15 @@ public class SpawnScheduleVisualizerWindow : EditorWindow
                 estimatedExpItemsInBucket = bucketExpItems,
                 estimatedReachableLevelAtEnd = reachableLevel,
                 candidates = candidateInfos,
-                hasBossSpawn = bossInBucket
+                hasBossSpawn = bossInBucket,
+                bossInitialSummonCount = bossInitialSummonInBucket,
+                bossSummonBreakdown = bossSummonBreakdownInBucket
             });
         }
     }
 
     private static float EstimateLevelFromExpCount(int totalExpItems)
     {
-        // ExpManager の AddExp() では、レベルアップごとに CurrentExpAmount を 0 にリセットし、
-        // ExpManager.GetRequiredExp(level) の経験値が必要になる仕様を近似
         int remainingExp = totalExpItems;
         int level = 0;
 

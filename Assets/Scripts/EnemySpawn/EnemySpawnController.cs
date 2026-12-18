@@ -39,6 +39,8 @@ public class EnemySpawnController : SceneSingleton<EnemySpawnController>, IResul
 
     public EnemyDataSO GetEnemyDataByType(MovementType type) => spawnSchedule.GetEnemyDataByType(type);
     public EnemyDataSO GetBossData() => spawnSchedule.GetBossData();
+    public int GetBossSummonCount(int baseSummonCount, int summonCycleCount, int bossSpawnCount, float elapsedTime)
+        => spawnSchedule.GetBossSummonCount(baseSummonCount, summonCycleCount, bossSpawnCount, elapsedTime);
 
     public class Area
     {
@@ -112,7 +114,7 @@ public class EnemySpawnController : SceneSingleton<EnemySpawnController>, IResul
         resultManager.OnTotalingResultData += OnResult;
         OnDamage += SetDamageUI;
 
-        // ElapsedTime = 250;
+        // ElapsedTime = 330;
     }
 
     void Update()
@@ -177,6 +179,9 @@ public class EnemySpawnController : SceneSingleton<EnemySpawnController>, IResul
         {
             spawnPos = SpawnArea.GetCenter();
             data.durability = spawnSchedule.GetBossDurability(data.durability, bossSpawnCount, ElapsedTime);
+            data.bossSpawnCount = bossSpawnCount;
+            data.bossElapsedTime = ElapsedTime;
+            Debug.Log($"<color=red>Boss Spawn: {bossSpawnCount} / Durability: {data.durability}</color>");
         }
         else
         {

@@ -138,7 +138,13 @@ public class EnemyBossController : EnemyController
     void SummonEnemies()
     {
         anim.SetTrigger("BossAction");
-        summoned = EnemySpawnController.Instance.BossOrderSummomEnemies(baseSummonCount + summonCount);
+        int summonAmount = baseSummonCount + summonCount;
+        summonAmount = EnemySpawnController.Instance.GetBossSummonCount(
+            baseSummonCount,
+            summonCount,
+            data.bossSpawnCount,
+            data.bossElapsedTime);
+        summoned = EnemySpawnController.Instance.BossOrderSummomEnemies(summonAmount);
         summonCount++;
     }
 

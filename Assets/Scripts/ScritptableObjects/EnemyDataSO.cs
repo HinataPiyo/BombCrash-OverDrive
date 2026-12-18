@@ -27,6 +27,8 @@ public class EnemyDataSO : ScriptableObject
         public float moveSpeedMin;
         public float moveSpeedMax;
         public float durability;
+        public int bossSpawnCount;
+        public float bossElapsedTime;
 
         public CopyData(EnemyDataSO data)
         {
@@ -38,6 +40,8 @@ public class EnemyDataSO : ScriptableObject
             moveSpeedMin = data.moveSpeedMin;
             moveSpeedMax = data.moveSpeedMax;
             durability = data.durability;
+            bossSpawnCount = 0;
+            bossElapsedTime = 0f;
         }
     }
 }
